@@ -24,7 +24,7 @@ title: 随笔
   {% for entry in entries %}
   <article class="journal-card" data-journal-entry data-category="{{ entry.category | escape }}" data-search="{{ entry.title | append: ' ' | append: entry.summary | append: ' ' | append: entry.content | strip_html | normalize_whitespace | escape }}">
     <div class="journal-card-copy">
-      <div class="journal-meta"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y.%m.%d' }}</time><span aria-hidden="true">/</span><span>{{ entry.category | escape }}</span></div>
+      <div class="journal-meta"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y-%m-%d' }}</time><span aria-hidden="true">/</span><span>{{ entry.category | escape }}</span></div>
       <h2><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h2>
       <p>{{ entry.summary | escape }}</p>
       <a class="journal-card-read" href="{{ entry.url | relative_url }}" data-j18n="read">读这篇随笔 →</a>

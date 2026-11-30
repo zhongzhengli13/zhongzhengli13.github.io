@@ -1,6 +1,6 @@
 <div class="timeline">
   <article class="timeline-item">
-    <time datetime="2026-11-10">2026.11.10 - Present</time>
+    <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – Present</span>
     <div>
       <h3>Perceptive Box-Traversal Tests with a Bipedal Robot</h3>
       <p>
@@ -11,7 +11,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.11.02</time>
+    <span class="timeline-date"><time datetime="2026-11-02">2026-11-02</time></span>
     <div>
       <h3>First CMG World Robot Mount Tai Climbing Competition</h3>
       <p>Participated in the <strong>humanoid racing event at the First CMG World Robot Mount Tai Climbing Competition</strong>, earning <strong>third place in the challenge race</strong>. A few regrets remain, to be made up for on the next climb.
@@ -26,7 +26,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.09.20 - 09.27</time>
+    <span class="timeline-date"><time datetime="2026-09-20">2026-09-20</time> – <time datetime="2026-09-27">2026-09-27</time></span>
     <div>
       <h3>Mathematical Modeling Competition</h3>
       <p>
@@ -37,7 +37,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.09 - Present</time>
+    <span class="timeline-date"><time datetime="2026-09">2026-09</time> – Present</span>
     <div>
       <h3>Simulating Perception-Guided Stepping on Pillars</h3>
       <p>Started testing foot placement and balance in MuJoCo as a humanoid robot steps from one pillar to the next.</p>
@@ -45,7 +45,7 @@
   </article>
 
   <article class="timeline-item">
-    <time datetime="2026-08-21">2026.08.21</time>
+    <span class="timeline-date"><time datetime="2026-08-21">2026-08-21</time></span>
     <div>
       <h3>🎉🎉 Open-sourced G1-Perceptive-Sim2Sim</h3>
       <p>
@@ -56,7 +56,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.06.18</time>
+    <span class="timeline-date"><time datetime="2026-06-18">2026-06-18</time></span>
     <div>
       <h3>B.Eng. Graduation</h3>
       <p>
@@ -72,7 +72,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.04 - Present</time>
+    <span class="timeline-date"><time datetime="2026-04">2026-04</time> – Present</span>
     <div>
       <h3>Perception-Integrated Locomotion Control</h3>
       <p>Started focusing on integrating perception and locomotion control for bipedal robots, aiming to achieve robust and adaptive walking in complex environments. The related demo is available under <a class="timeline-link" href="#projects">Projects</a>.</p>

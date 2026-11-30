@@ -101,8 +101,9 @@
 
 .academic-page .timeline { gap: 20px; }
 .academic-page .timeline::before, .academic-page .timeline-item::after { display: none; }
-.academic-page .timeline-item { grid-template-columns: 128px minmax(0, 1fr); gap: 22px; padding-left: 0; }
-.academic-page .timeline-item time { padding-top: 2px; color: var(--text-secondary); font-size: 15px; font-weight: 400; line-height: 1.7; }
+.academic-page .timeline-item { grid-template-columns: 180px minmax(0, 1fr); gap: 22px; padding-left: 0; }
+.academic-page .timeline-date { padding-top: 2px; color: var(--text-secondary); font-size: 15px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.academic-page .timeline-date time { color: inherit; font: inherit; white-space: nowrap; }
 .academic-page .timeline-item h3 { margin-bottom: 4px; font-size: 17px; font-weight: 400; line-height: 1.6; }
 .academic-page .timeline-item p { margin-bottom: 0; color: var(--text-secondary); font-size: 17px; line-height: 1.75; }
 .academic-page .timeline-item p strong { color: var(--text-primary); font-weight: 400; }
@@ -123,8 +124,8 @@
 .education-school { position: relative; padding-inline-start: 46px; }
 .education-school img { position: absolute; inset-block-start: 0; inset-inline-start: 0; width: 36px; height: 36px; object-fit: contain; border-radius: 50%; }
 .education-list strong, .honors-list strong { display: block; color: var(--text-primary); font-size: 16px; font-weight: 400; line-height: 1.65; }
-.education-list span, .honors-list span { display: block; margin-top: 3px; color: var(--text-secondary); font-size: 15px; line-height: 1.65; }
-.education-list time { flex-shrink: 0; color: var(--text-secondary); font-size: 15px; font-variant-numeric: tabular-nums; }
+.education-school span, .honors-list span { display: block; margin-top: 3px; color: var(--text-secondary); font-size: 15px; line-height: 1.65; }
+.education-years { flex-shrink: 0; color: var(--text-secondary); font-size: 15px; font-variant-numeric: tabular-nums; }
 .experience-grid .academic-details { margin-top: 18px; }
 .academic-details .honors-list { margin: 14px 0 0; }
 

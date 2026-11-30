@@ -1,6 +1,6 @@
 <div class="timeline">
   <article class="timeline-item">
-    <time datetime="2026-11-10">2026.11.10 - 至今</time>
+    <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – 至今</span>
     <div>
       <h3>双足机器人感知翻越箱体测试</h3>
       <p>
@@ -11,7 +11,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.11.02</time>
+    <span class="timeline-date"><time datetime="2026-11-02">2026-11-02</time></span>
     <div>
       <h3>首届CMG世界机器人登泰山大赛</h3>
       <p>参加<strong>首届CMG世界机器人登泰山大赛人形竞速项目</strong>，获得<strong>挑战赛第三名</strong>。有些遗憾，留待下次登山时再补上。
@@ -26,7 +26,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.09.20 - 09.27</time>
+    <span class="timeline-date"><time datetime="2026-09-20">2026-09-20</time> – <time datetime="2026-09-27">2026-09-27</time></span>
     <div>
       <h3>数学建模比赛</h3>
       <p>
@@ -37,7 +37,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.09 - 至今</time>
+    <span class="timeline-date"><time datetime="2026-09">2026-09</time> – 至今</span>
     <div>
       <h3>人形机器人感知梅花桩仿真</h3>
       <p>开始在 MuJoCo 中测试感知梅花桩任务，重点观察机器人在桩体间换步时的落脚与平衡。</p>
@@ -45,7 +45,7 @@
   </article>
 
   <article class="timeline-item">
-    <time datetime="2026-08-21">2026.08.21</time>
+    <span class="timeline-date"><time datetime="2026-08-21">2026-08-21</time></span>
     <div>
       <h3>🎉🎉 开源 G1-Perceptive-Sim2Sim</h3>
       <p>
@@ -56,7 +56,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.06.18</time>
+    <span class="timeline-date"><time datetime="2026-06-18">2026-06-18</time></span>
     <div>
       <h3>本科毕业</h3>
       <p>
@@ -72,7 +72,7 @@
   </article>
 
   <article class="timeline-item">
-    <time>2026.04 - 至今</time>
+    <span class="timeline-date"><time datetime="2026-04">2026-04</time> – 至今</span>
     <div>
       <h3>双足机器人感知与运控融合</h3>
       <p>开始聚焦双足机器人感知与运控融合，致力于实现复杂环境下的鲁棒自适应行走。相关 Demo 已在<a class="timeline-link" href="#projects">项目</a>中展示。</p>

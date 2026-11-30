@@ -5,7 +5,7 @@ layout: journal-shell
 <div class="journal-reading-layout">
   <article class="journal-post">
     <header class="journal-post-heading">
-      <div class="journal-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time><span aria-hidden="true">/</span><span>{{ page.category | escape }}</span></div>
+      <div class="journal-meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time><span aria-hidden="true">/</span><span>{{ page.category | escape }}</span></div>
       <h1>{{ page.title | escape }}</h1>
       {% if page.summary %}<p class="journal-post-summary">{{ page.summary | escape }}</p>{% endif %}
     </header>
