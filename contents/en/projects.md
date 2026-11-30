@@ -36,10 +36,10 @@
     <figure class="research-figure">
       <div class="research-stills">
         <button type="button" data-research-video="BV13v1VzdEzj" data-video-title="Perception-Guided Stepping on Pillars" aria-label="Play the stepping-pile simulation video">
-          <img src="static/assets/img/research/stepping-piles.jpg" width="640" height="576" alt="Frame from the stepping-pile simulation video, showing the robot placing a foot on a pillar" loading="lazy">
+          <img src="static/assets/img/research/stepping-piles-bilibili.jpg" width="1544" height="868" alt="Humanoid robot stepping on blue and orange pillars in the MuJoCo simulation" loading="lazy">
         </button>
       </div>
-      <figcaption>Stepping-pile simulation, frame from my video</figcaption>
+      <figcaption>Stepping-pile simulation, Bilibili video cover</figcaption>
     </figure>
     <div class="research-copy">
       <h3>Perception-Guided Stepping on Pillars</h3>

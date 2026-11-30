@@ -36,10 +36,10 @@
     <figure class="research-figure">
       <div class="research-stills">
         <button type="button" data-research-video="BV13v1VzdEzj" data-video-title="人形机器人感知梅花桩" aria-label="播放人形机器人感知梅花桩仿真视频">
-          <img src="static/assets/img/research/stepping-piles.jpg" width="640" height="576" alt="梅花桩仿真视频截图，机器人单脚落在桩体上" loading="lazy">
+          <img src="static/assets/img/research/stepping-piles-bilibili.jpg" width="1544" height="868" alt="人形机器人在 MuJoCo 仿真中踏上蓝色和橙色的梅花桩" loading="lazy">
         </button>
       </div>
-      <figcaption>梅花桩 MuJoCo 仿真，视频截图</figcaption>
+      <figcaption>梅花桩 MuJoCo 仿真，B 站视频封面</figcaption>
     </figure>
     <div class="research-copy">
       <h3>人形机器人感知梅花桩</h3>
