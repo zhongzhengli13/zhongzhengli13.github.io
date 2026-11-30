@@ -22,7 +22,7 @@ bundle install
 bundle exec jekyll serve --host 127.0.0.1 --port 4000
 ```
 
-打开 `http://127.0.0.1:4000/`。不要直接双击 HTML，或用普通静态服务器预览随笔；随笔列表和阅读页需要先经过 Jekyll 构建。原主页仍然保持原来的 Markdown 动态加载方式。
+打开 `http://127.0.0.1:4000/`。主页正文、随笔列表和阅读页都由 Jekyll 构建，可以用上述命令一起预览。
 
 ## GitHub 在线写作
 

@@ -1,0 +1,2 @@
+{%- capture section_source -%}{% include_relative {{ include.path }} %}{%- endcapture -%}
+{{ section_source | markdownify }}

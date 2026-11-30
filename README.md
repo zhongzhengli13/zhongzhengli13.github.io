@@ -17,7 +17,7 @@ I replaced this with mine.🙃
 
 This is an academic personal website template based on [bootstrap](https://github.com/StartBootstrap/startbootstrap-new-age).
 
-The template is designed to integrate Markdown files as content input.  There's no need to compile the webpage before deployment.  Upon loading, the Markdown files are automatically parsed and embedded into the page.
+Jekyll renders the homepage Markdown into HTML during the GitHub Pages build. Preview the built site with `bundle exec jekyll serve`.
 
 This template supports LaTeX formula input. You can use `$...$` and `\(...\)` as delimiters for inline-math, or use `$$...$$` and `\[...\]` as delimiters for display-math. Macros such as `\ref{...}`, `\eqref{...}`, and `\begin{equation}...\end{equation}` are also supported. See [MathJax](https://docs.mathjax.org/en/latest/index.html) for more details.
 
@@ -47,9 +47,9 @@ The directory structure is as follows:
     └── js
 ```
 
-(2) Modify the content of each section, which corresponds to `contents/*.md`.
+(2) Edit the Chinese homepage sections in `contents/*.md` and the English sections in `contents/en/*.md`.
 
-(3) Adjust the title, copyright information, and other text of the website in `contents/config.yml`
+(3) Edit the page title and copyright text in `index.html`.
 
 (4) Replace background image and photo with new ones for your web pages in `static/assets/img/`
 

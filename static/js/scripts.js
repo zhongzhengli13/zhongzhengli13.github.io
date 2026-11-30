@@ -1,8 +1,3 @@
-
-const content_dir = 'contents/'
-const config_file = 'config.yml'
-const section_names = ['home', 'projects', 'news', 'publications', 'awards']
-
 const i18n = {
     zh: {
         'nav-home': '关于',
@@ -22,9 +17,7 @@ const i18n = {
         'video-source': '在 B 站打开 ↗',
         'music-kicker': 'LISTENING CORNER',
         'music-title': '一小段音乐时间',
-        'music-empty': '在 scripts.js 的 musicTracks 中添加自己的音频链接后，即可开始播放。',
-        'content-error': '这部分内容暂时未能加载。',
-        'content-retry': '重新加载'
+        'music-empty': '在 scripts.js 的 musicTracks 中添加自己的音频链接后，即可开始播放。'
     },
     en: {
         'nav-home': 'About',
@@ -44,9 +37,7 @@ const i18n = {
         'video-source': 'Open on Bilibili ↗',
         'music-kicker': 'LISTENING CORNER',
         'music-title': 'A small playlist',
-        'music-empty': 'Add your own audio links to musicTracks in scripts.js to start listening.',
-        'content-error': 'This content could not be loaded.',
-        'content-retry': 'Try again'
+        'music-empty': 'Add your own audio links to musicTracks in scripts.js to start listening.'
     }
 }
 
@@ -59,13 +50,6 @@ function saveStorage(key, value) {
 }
 
 let currentLang = readStorage('lang') === 'en' ? 'en' : 'zh';
-let contentController = null;
-let contentGeneration = 0;
-let refreshNavigation = () => {};
-
-function getDir() {
-    return currentLang === 'en' ? content_dir + 'en/' : content_dir;
-}
 
 function applyI18n() {
     const strings = i18n[currentLang];
@@ -442,77 +426,30 @@ function initMascotDock() {
     updateThemeButton();
 }
 
-function loadContent() {
-    contentController?.abort();
-    contentController = new AbortController();
-    const signal = contentController.signal;
-    const generation = ++contentGeneration;
-    const directory = getDir();
-    const strings = i18n[currentLang];
-    const isCurrent = () => generation === contentGeneration;
-    const fetchText = async filename => {
-        const response = await fetch(directory + filename, { signal, cache: 'no-cache' });
-        if (!response.ok) throw new Error(`Unable to load ${filename}: HTTP ${response.status}`);
-        return response.text();
-    };
-    closeHoverGalleries();
-    applyI18n();
+window.addEventListener('DOMContentLoaded', () => {
+    const homeSections = [...document.querySelectorAll('template[data-home-section]')].map(template => {
+        const target = document.getElementById(template.dataset.homeSection);
+        return { target, html: { zh: target.innerHTML, en: template.innerHTML } };
+    });
+    let renderedLang = 'zh';
+    let refreshNavigation = () => {};
 
-    fetchText(config_file)
-        .then(text => {
-            if (!isCurrent()) return;
-            const yml = jsyaml.load(text);
-            Object.keys(yml).forEach(key => {
-                const target = document.getElementById(key);
-                if (!target) return;
-                let val = yml[key];
-                if (val === 'COPYRIGHT_PLACEHOLDER') {
-                    const year = new Date().getFullYear();
-                    val = `&copy; Zhongzheng Li 2022-${year}. All Rights Reserved.`;
-                }
-                target.innerHTML = val ?? '';
-            })
-        })
-        .catch(error => { if (isCurrent() && error.name !== 'AbortError') console.error(error); });
-
-    marked.use({ mangle: false, headerIds: false })
-    section_names.forEach(name => {
-        const target = document.getElementById(name + '-md');
-        target.setAttribute('aria-busy', 'true');
-        fetchText(name + '.md')
-            .then(markdown => {
-                if (!isCurrent()) return;
-                const html = marked.parse(markdown);
+    function renderHomeContent() {
+        if (renderedLang !== currentLang) {
+            closeHoverGalleries();
+            homeSections.forEach(({ target, html }) => {
                 window.MathJax?.typesetClear?.([target]);
-                target.innerHTML = html;
-                target.setAttribute('aria-busy', 'false');
-                // Load MathJax only if math content is detected
-                if (/\$|\\\(|\\\[/.test(markdown) && typeof loadMathJax === 'function') {
-                    loadMathJax(target);
-                }
-                initHoverGalleries();
-                refreshNavigation();
-            })
-            .catch(error => {
-                if (!isCurrent() || error.name === 'AbortError') return;
-                console.error(error);
-                window.MathJax?.typesetClear?.([target]);
-                const message = document.createElement('p');
-                message.textContent = strings['content-error'];
-                const retry = document.createElement('button');
-                retry.type = 'button';
-                retry.className = 'btn btn-outline-primary';
-                retry.textContent = strings['content-retry'];
-                retry.addEventListener('click', loadContent);
-                target.replaceChildren(message, retry);
-                target.setAttribute('aria-busy', 'false');
-                refreshNavigation();
+                target.innerHTML = html[currentLang];
             });
-    })
-}
-
-
-window.addEventListener('DOMContentLoaded', event => {
+            renderedLang = currentLang;
+        }
+        applyI18n();
+        initHoverGalleries();
+        homeSections.forEach(({ target }) => {
+            if (/\$|\\\(|\\\[/.test(target.textContent)) window.loadMathJax?.(target);
+        });
+        refreshNavigation();
+    }
 
     // Track the section under the header, including short sections at page end.
     const mainNav = document.body.querySelector('#mainNav');
@@ -522,12 +459,9 @@ window.addEventListener('DOMContentLoaded', event => {
             .filter(item => item.section);
         refreshNavigation = () => {
             let active = sections[0];
-            const ready = section_names.every(name => document.getElementById(name + '-md').getAttribute('aria-busy') === 'false');
-            if (ready) {
-                const cutoff = mainNav.offsetHeight + 96;
-                sections.forEach(item => { if (item.section.getBoundingClientRect().top <= cutoff) active = item; });
-                if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) active = sections[sections.length - 1];
-            }
+            const cutoff = mainNav.offsetHeight + 96;
+            sections.forEach(item => { if (item.section.getBoundingClientRect().top <= cutoff) active = item; });
+            if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) active = sections[sections.length - 1];
             sections.forEach(item => {
                 item.link.classList.toggle('active', item === active);
                 if (item === active) item.link.setAttribute('aria-current', 'location');
@@ -563,7 +497,7 @@ window.addEventListener('DOMContentLoaded', event => {
         if (videoDialog?.open) videoDialog.close();
         currentLang = currentLang === 'zh' ? 'en' : 'zh';
         saveStorage('lang', currentLang);
-        loadContent();
+        renderHomeContent();
     });
 
     document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
@@ -613,5 +547,6 @@ window.addEventListener('DOMContentLoaded', event => {
     initMascotDock();
     initMusicPlayer();
     initResearchVideos();
-    loadContent();
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    renderHomeContent();
 });

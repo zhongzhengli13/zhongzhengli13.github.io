@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="zh-CN" class="academic-document">
 
@@ -76,9 +78,6 @@
     <!-- Bootstrap core JS-->
     <script defer type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Markdown -->
-    <script defer type="text/javascript" src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
     <!-- Mathematics (loaded on demand when math content is detected) -->
     <script>
         (() => {
@@ -117,8 +116,7 @@
     </script>
 
     <!-- Core JS-->
-    <script defer type="text/javascript" src="static/js/scripts.js?v=academic-4"></script>
-    <script defer type="text/javascript" src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+    <script defer type="text/javascript" src="static/js/scripts.js?v=academic-5"></script>
 
 </head>
 
@@ -153,7 +151,9 @@
                     <div class="academic-bio">
                         <h1 id="home-subtitle">Zhongzheng Li <span class="academic-name-cn">李中政</span></h1>
                         <p class="academic-affiliation" data-i18n="affiliation">硕士研究生 · 山东大学</p>
-                        <div class="main-body" id="home-md"></div>
+                        <div class="main-body" id="home-md">
+                            {% include home-section.html path="contents/home.md" %}
+                        </div>
                     </div>
                     <figure class="academic-portrait" id="avatar">
                         <a class="profile-photo" href="static/assets/img/taishan/img_5939.jpg" data-profile-photo aria-label="查看完整合影 · View full photo">
@@ -167,25 +167,33 @@
         <section class="academic-section" id="projects" aria-labelledby="projects-subtitle">
             <div class="container px-5">
                 <header class="academic-section-heading"><h2 id="projects-subtitle">研究项目</h2></header>
-                <div class="main-body" id="projects-md"></div>
+                <div class="main-body" id="projects-md">
+                    {% include home-section.html path="contents/projects.md" %}
+                </div>
             </div>
         </section>
         <section class="academic-section" id="publications" aria-labelledby="publications-subtitle">
             <div class="container px-5">
                 <header class="academic-section-heading"><h2 id="publications-subtitle">论文</h2></header>
-                <div class="main-body" id="publications-md"></div>
+                <div class="main-body" id="publications-md">
+                    {% include home-section.html path="contents/publications.md" %}
+                </div>
             </div>
         </section>
         <section class="academic-section" id="news" aria-labelledby="news-subtitle">
             <div class="container px-5">
                 <header class="academic-section-heading"><h2 id="news-subtitle">近期动态</h2></header>
-                <div class="main-body" id="news-md"></div>
+                <div class="main-body" id="news-md">
+                    {% include home-section.html path="contents/news.md" %}
+                </div>
             </div>
         </section>
         <section class="academic-section academic-background" id="awards" aria-labelledby="awards-subtitle">
             <div class="container px-5">
                 <header class="academic-section-heading"><h2 id="awards-subtitle">教育与荣誉</h2></header>
-                <div class="main-body" id="awards-md"></div>
+                <div class="main-body" id="awards-md">
+                    {% include home-section.html path="contents/awards.md" %}
+                </div>
             </div>
         </section>
     </main>
@@ -197,11 +205,18 @@
     <footer class="academic-footer">
         <div class="container px-5">
             <div class="academic-footer-main">
-                <div id="copyright-text">© Zhongzheng Li</div>
+                <div id="copyright-text">© Zhongzheng Li 2022-<span id="copyright-year">{{ site.time | date: '%Y' }}</span>. All Rights Reserved.</div>
                 <div class="academic-footer-links"><a href="mailto:878954714@qq.com">Email</a><a id="github-link" href="https://github.com/zhongzhengli13">GitHub</a><a href="journal/" data-i18n="nav-journal">随笔</a><a id="license-link" href="https://github.com/zhongzhengli13/zhongzhengli13.github.io/blob/main/LICENSE">License</a></div>
             </div>
             <details class="academic-visitors"><summary data-i18n="visitor-map">访客足迹</summary><div class="academic-visitor-map"><script defer type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=080808&amp;w=292&amp;t=tt&amp;d=g4A50Suh3Js4J9r0BiD_QS-N1bzpbXUPVJRvB4aQ-lQ&amp;co=ffffff&amp;cmo=3acc3a&amp;cmn=ff5353&amp;ct=808080"></script></div></details>
         </div>
     </footer>
+    {% assign homepage_sections = 'home projects publications news awards' | split: ' ' %}
+    {% for section in homepage_sections %}
+        {% assign section_path = section | prepend: 'contents/en/' | append: '.md' %}
+        <template data-home-section="{{ section }}-md">
+            {% include home-section.html path=section_path %}
+        </template>
+    {% endfor %}
 </body>
 </html>
