@@ -55,6 +55,8 @@
       <p>
         Received my B.Eng. degree in Computer Science and Technology from Inner Mongolia Agricultural University.
         <span class="hover-gallery" data-images='["static/assets/img/graduation_1.jpg","static/assets/img/graduation_2.jpg","static/assets/img/graduation_3.jpg"]'><button type="button" class="hover-gallery-trigger" aria-expanded="false">View graduation photos</button></span>
+        <span class="timeline-link-divider" aria-hidden="true">·</span>
+        <a href="journal/undergraduate-thesis-acknowledgments/" hreflang="zh-CN">Thesis acknowledgments (Chinese)</a>
       </p>
     </div>
   </article>

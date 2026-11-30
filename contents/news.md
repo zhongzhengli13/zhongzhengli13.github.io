@@ -55,6 +55,8 @@
       <p>
         毕业于内蒙古农业大学计算机科学与技术专业。
         <span class="hover-gallery" data-images='["static/assets/img/graduation_1.jpg","static/assets/img/graduation_2.jpg","static/assets/img/graduation_3.jpg"]'><button type="button" class="hover-gallery-trigger" aria-expanded="false">查看毕业照片</button></span>
+        <span class="timeline-link-divider" aria-hidden="true">·</span>
+        <a href="journal/undergraduate-thesis-acknowledgments/">阅读本科毕业论文致谢</a>
       </p>
     </div>
   </article>
