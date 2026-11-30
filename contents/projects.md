@@ -33,11 +33,21 @@
     </div>
   </article>
   <article class="research-entry">
-    <figure class="research-figure"><img src="static/assets/img/research/stepping-piles.jpg" width="640" height="576" alt="梅花桩仿真视频截图，机器人单脚落在桩体上" loading="lazy"><figcaption>梅花桩 MuJoCo 仿真，视频截图</figcaption></figure>
+    <figure class="research-figure">
+      <div class="research-stills">
+        <button type="button" data-research-video="BV13v1VzdEzj" data-video-title="人形机器人感知梅花桩" aria-label="播放人形机器人感知梅花桩仿真视频">
+          <img src="static/assets/img/research/stepping-piles.jpg" width="640" height="576" alt="梅花桩仿真视频截图，机器人单脚落在桩体上" loading="lazy">
+        </button>
+      </div>
+      <figcaption>梅花桩 MuJoCo 仿真，视频截图</figcaption>
+    </figure>
     <div class="research-copy">
       <h3>人形机器人感知梅花桩</h3>
       <p>在 MuJoCo 中开展感知梅花桩任务，探索人形机器人如何利用桩体位置信息，在有限的支撑面上准确落脚、保持平衡。</p>
-      <div class="research-links"><a href="https://www.xiaohongshu.com/discovery/item/6ad6e701000000002901b37f?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABjJLuYzMzWblSaQl3Y5L58JSZ1BrztBbP7JHcbGZUp6s=&amp;xsec_source=pc_share" target="_blank" rel="noopener noreferrer">MuJoCo 仿真演示 ↗</a></div>
+      <div class="research-links">
+        <button type="button" data-research-video="BV13v1VzdEzj" data-video-title="人形机器人感知梅花桩">观看仿真视频</button>
+        <a href="https://www.xiaohongshu.com/discovery/item/6ad6e701000000002901b37f?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABjJLuYzMzWblSaQl3Y5L58JSZ1BrztBbP7JHcbGZUp6s=&amp;xsec_source=pc_share" target="_blank" rel="noopener noreferrer">小红书演示 ↗</a>
+      </div>
       <details class="academic-details"><summary>项目说明</summary><dl>
         <div><dt>任务设置</dt><dd>机器人需要根据桩体位置调整落脚点，依次踏上相邻的桩体。</dd></div>
         <div><dt>当前进展</dt><dd>正在进行仿真测试，重点观察落脚位置和换步时的平衡。</dd></div>
