@@ -2,7 +2,7 @@
   <div class="paper-year">2025</div>
   <div class="paper-copy">
     <h3>QRSRNet: Structure-Aware and Recognition-Enhanced Super-Resolution for Degraded QR Code Images</h3>
-    <p class="paper-authors"><strong>Zhongzheng Li</strong>（独著）</p>
+    <p class="paper-authors"><strong>Zhongzheng Li</strong></p>
     <p class="paper-venue">International Conference on Evolutionary Algorithms and Computer Vision, 2025. <span>Accepted · EI</span></p>
     <p class="paper-summary">面向退化二维码图像的超分辨率重建，关注二维码结构恢复与识别能力。</p>
     <div class="paper-links"><a href="https://github.com/zhongzhengli13/QRSuperResolutionNet-for-qrcode" target="_blank" rel="noopener">Code</a>
