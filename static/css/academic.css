@@ -106,9 +106,15 @@
 .academic-page .timeline-item h3 { margin-bottom: 4px; font-size: 17px; font-weight: 400; line-height: 1.6; }
 .academic-page .timeline-item p { margin-bottom: 0; color: var(--text-secondary); font-size: 17px; line-height: 1.75; }
 .academic-page .timeline-item p strong { color: var(--text-primary); font-weight: 400; }
-.academic-page .timeline-links, .academic-page .timeline-item .hover-gallery-trigger { font-size: 15px; }
-.academic-page .timeline-item .hover-gallery { margin-left: 4px; }
-.academic-page .timeline-links > .hover-gallery { margin-left: 0; }
+.timeline-links { margin-inline-start: 0.45em; }
+.timeline-links > .timeline-link,
+.timeline-links > .hover-gallery,
+.timeline-link-item { display: inline-block; max-inline-size: 100%; }
+.academic-page .timeline-link { color: var(--link-color); font-size: 15px; text-decoration: none; text-underline-offset: 3px; }
+.academic-page button.timeline-link { padding: 0; border: 0; background: transparent; cursor: pointer; }
+.academic-page .timeline-link:is(:hover, :focus-visible) { text-decoration: underline; }
+.timeline-link-divider { margin-inline: 0.25em 0.45em; color: var(--text-secondary); opacity: 0.6; }
+.timeline-link-arrow { display: inline-block; margin-inline-start: 0.25em; }
 
 .experience-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 54px; }
 .experience-grid h3 { margin: 0 0 18px; font-size: 17px; font-weight: 400; }

@@ -788,38 +788,6 @@ section + section::before {
     to { opacity: 1; transform: translateY(0); }
 }
 
-.hover-gallery {
-    display: inline;
-    margin-left: 8px;
-}
-
-.hover-gallery-trigger {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    font: inherit;
-    color: var(--link-color);
-    cursor: pointer;
-    border-bottom: 1px dashed var(--link-color);
-    font-size: 0.9rem;
-    transition: border-bottom-color 0.2s;
-    white-space: nowrap;
-}
-
-.hover-gallery-trigger:hover {
-    border-bottom-style: solid;
-}
-
-.timeline-links { display: inline-flex; align-items: baseline; gap: 0.55rem; margin-left: 8px; font-size: 0.9rem; white-space: nowrap; }
-.timeline-links > .hover-gallery { margin-left: 0; }
-.timeline-links .hover-gallery-trigger,
-.timeline-video-link { border-bottom: 1px dashed var(--link-color); color: var(--link-color); font: inherit; line-height: 1.5; text-decoration: none; }
-.timeline-links .hover-gallery-trigger:hover,
-.timeline-video-link:hover { border-bottom-style: solid; color: var(--link-color); }
-.timeline-video-link:focus-visible { outline: 3px solid var(--h-title-color); outline-offset: 4px; }
-.timeline-link-divider { color: var(--text-secondary); opacity: 0.6; }
-.timeline-video-link svg { width: 10px; height: 10px; margin-left: 3px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-
 .hover-gallery-popup {
     position: fixed;
     background: var(--bg-primary);
@@ -859,7 +827,6 @@ section + section::before {
 
 .gallery-photo img { display: block; }
 
-.hover-gallery-trigger:focus-visible,
 .gallery-photo:focus-visible,
 .lightbox-close:focus-visible {
     outline: 3px solid var(--h-title-color);
