@@ -1,7 +1,7 @@
 ---
 title: 本科毕业论文致谢
 slug: undergraduate-thesis-acknowledgments
-date: 2026-11-30 00:00:00 +0800
+date: 2026-06-18 00:00:00 +0800
 category: 生活
 summary: 2022 年秋 — 2026 年夏
 ---
