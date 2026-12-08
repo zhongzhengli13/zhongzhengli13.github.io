@@ -88,6 +88,7 @@
     background: var(--nav-bg);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    border-top: 2px solid var(--accent-color);
     border-bottom: 1px solid var(--border-color);
     transition: box-shadow 0.2s ease, background-color 0.2s ease;
 }

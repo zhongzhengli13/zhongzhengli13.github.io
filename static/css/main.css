@@ -3,18 +3,18 @@
 :root[data-theme="light"] {
     color-scheme: light;
     --font-sans: "Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-    --bg-primary: #fbfaf7;
-    --bg-secondary: #f2f0ea;
-    --nav-bg: rgba(251, 250, 247, 0.88);
-    --panel-bg: rgba(251, 250, 247, 0.94);
-    --text-primary: #1f2321;
-    --text-secondary: #5c625e;
-    --border-color: #e4e1d8;
-    --link-color: #166a58;
-    --link-hover: #0f4e40;
-    --accent-color: #166a58;
-    --accent-soft: rgba(22, 106, 88, 0.09);
-    --shadow-color: rgba(31, 35, 33, 0.09);
+    --bg-primary: #fcfbfa;
+    --bg-secondary: #f4f1ee;
+    --nav-bg: rgba(252, 251, 250, 0.9);
+    --panel-bg: rgba(252, 251, 250, 0.95);
+    --text-primary: #1f1d1d;
+    --text-secondary: #615b5b;
+    --border-color: #e6e0dc;
+    --link-color: #9b1b26;
+    --link-hover: #741019;
+    --accent-color: #9b1b26;
+    --accent-soft: rgba(155, 27, 38, 0.08);
+    --shadow-color: rgba(31, 29, 29, 0.09);
     /* Legacy token aliases kept in sync for journal/admin compatibility */
     --accent-green: var(--accent-color);
     --h-title-color: var(--accent-color);
@@ -22,18 +22,18 @@
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg-primary: #171918;
-    --bg-secondary: #202321;
-    --nav-bg: rgba(23, 25, 24, 0.88);
-    --panel-bg: rgba(30, 34, 32, 0.94);
-    --text-primary: #ecebe6;
-    --text-secondary: #9fa6a1;
-    --border-color: #2f3431;
-    --link-color: #6bc4ad;
-    --link-hover: #8fd8c5;
-    --accent-color: #6bc4ad;
-    --accent-soft: rgba(107, 196, 173, 0.13);
-    --shadow-color: rgba(0, 0, 0, 0.45);
+    --bg-primary: #171616;
+    --bg-secondary: #211f1f;
+    --nav-bg: rgba(23, 22, 22, 0.9);
+    --panel-bg: rgba(33, 31, 31, 0.95);
+    --text-primary: #efecea;
+    --text-secondary: #a69f9f;
+    --border-color: #322e2e;
+    --link-color: #e27d84;
+    --link-hover: #f09da3;
+    --accent-color: #e27d84;
+    --accent-soft: rgba(226, 125, 132, 0.14);
+    --shadow-color: rgba(0, 0, 0, 0.46);
     --accent-green: var(--accent-color);
     --h-title-color: var(--accent-color);
 }
@@ -41,18 +41,18 @@
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --bg-primary: #171918;
-        --bg-secondary: #202321;
-        --nav-bg: rgba(23, 25, 24, 0.88);
-        --panel-bg: rgba(30, 34, 32, 0.94);
-        --text-primary: #ecebe6;
-        --text-secondary: #9fa6a1;
-        --border-color: #2f3431;
-        --link-color: #6bc4ad;
-        --link-hover: #8fd8c5;
-        --accent-color: #6bc4ad;
-        --accent-soft: rgba(107, 196, 173, 0.13);
-        --shadow-color: rgba(0, 0, 0, 0.45);
+        --bg-primary: #171616;
+        --bg-secondary: #211f1f;
+        --nav-bg: rgba(23, 22, 22, 0.9);
+        --panel-bg: rgba(33, 31, 31, 0.95);
+        --text-primary: #efecea;
+        --text-secondary: #a69f9f;
+        --border-color: #322e2e;
+        --link-color: #e27d84;
+        --link-hover: #f09da3;
+        --accent-color: #e27d84;
+        --accent-soft: rgba(226, 125, 132, 0.14);
+        --shadow-color: rgba(0, 0, 0, 0.46);
         --accent-green: var(--accent-color);
         --h-title-color: var(--accent-color);
     }
