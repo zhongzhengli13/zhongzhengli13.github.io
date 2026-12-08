@@ -203,6 +203,15 @@
     background: var(--bg-secondary);
 }
 
+.journal-write-link {
+    display: inline-block;
+    padding: 8px 0;
+}
+
+.journal-write-link:hover {
+    color: var(--link-color);
+}
+
 .journal-main {
     min-width: 0;
     padding: 68px clamp(28px, 5vw, 84px) 24px;
@@ -843,7 +852,8 @@
         font-size: 12.5px;
     }
 
-    .journal-sidebar-bottom p {
+    .journal-sidebar-bottom p,
+    .journal-write-link {
         display: none;
     }
 

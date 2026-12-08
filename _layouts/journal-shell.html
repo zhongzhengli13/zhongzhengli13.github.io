@@ -52,11 +52,12 @@
           <button type="button" id="journal-lang" aria-label="Switch interface to English">EN</button>
         </div>
         <p>© {{ site.time | date: '%Y' }} Zhongzheng Li</p>
+        <a class="journal-write-link" href="{{ '/admin/' | relative_url }}" data-j18n="write">写随笔 ↗</a>
       </div>
     </aside>
     <main id="journal-main" class="journal-main" tabindex="-1">
       {{ content }}
-      <footer class="journal-footer"><span data-j18n="footer">日常有迹，来日可寻。</span><div><a href="{{ '/' | relative_url }}" data-j18n="backHome">返回主页 ↗</a></div></footer>
+      <footer class="journal-footer"><span data-j18n="footer">日常有迹，来日可寻。</span><div><a href="{{ '/admin/' | relative_url }}" data-j18n="write">写随笔 ↗</a><span aria-hidden="true"> · </span><a href="{{ '/' | relative_url }}" data-j18n="backHome">返回主页 ↗</a></div></footer>
     </main>
   </div>
   <dialog class="journal-lightbox" id="journal-lightbox" aria-label="照片查看器" data-j18n-aria="photoViewer">
