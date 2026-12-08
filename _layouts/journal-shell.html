@@ -9,18 +9,26 @@
   <meta property="og:description" content="{{ page.summary | default: '研究之外，记下生活。' | escape }}">
   <meta property="og:type" content="{% if page.collection == 'journal' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% if page.cover %}<meta property="og:image" content="{{ page.cover | absolute_url }}">{% endif %}
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="{{ page.cover | default: '/static/assets/img/taishan/img_5939.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | escape }} · Zhongzheng Li">
+  <meta name="twitter:description" content="{{ page.summary | default: '研究之外，记下生活。' | escape }}">
+  <meta name="twitter:image" content="{{ page.cover | default: '/static/assets/img/taishan/img_5939.jpg' | absolute_url }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" href="{{ '/static/assets/favicon.ico' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/static/assets/apple-touch-icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.2.8/wght.css" rel="stylesheet">
   <script>
     try {
       const theme = localStorage.getItem('theme');
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="{{ '/static/css/main.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/static/css/journal.css' | relative_url }}">
-  <script defer src="{{ '/static/js/journal.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/static/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ '/static/css/journal.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/static/js/journal.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body class="journal-page">
   <a class="journal-skip" href="#journal-main" data-j18n="skip">跳到正文</a>
@@ -32,23 +40,23 @@
         <strong>Zhongzheng Li</strong>
         <span class="journal-chinese-name">李中政</span>
       </a>
-      <p class="journal-sidebar-note" data-j18n="asideNote">研究之外，<br>记下生活。</p>
+      <p class="journal-sidebar-note" data-j18n="asideNote">研究之外，
+记下生活。</p>
       <nav class="journal-nav">
         <a href="{{ '/' | relative_url }}"><span aria-hidden="true">↗</span><span data-j18n="home">学术主页</span></a>
         <a href="{{ '/journal/' | relative_url }}" class="is-current" aria-current="{% if page.collection == 'journal' %}true{% else %}page{% endif %}"><span aria-hidden="true">✎</span><span data-j18n="journal">随笔</span></a>
       </nav>
       <div class="journal-sidebar-bottom">
         <div class="journal-controls">
-          <button type="button" id="journal-theme" aria-label="切换深浅色">◐</button>
+          <button type="button" id="journal-theme" aria-label="切换深浅色" aria-pressed="false">◐</button>
           <button type="button" id="journal-lang" aria-label="Switch interface to English">EN</button>
         </div>
         <p>© {{ site.time | date: '%Y' }} Zhongzheng Li</p>
-        <a class="journal-write-link" href="{{ '/admin/' | relative_url }}" data-j18n="write">写随笔 ↗</a>
       </div>
     </aside>
     <main id="journal-main" class="journal-main" tabindex="-1">
       {{ content }}
-      <footer class="journal-footer"><span data-j18n="footer">日常有迹，来日可寻。</span><div><a href="{{ '/admin/' | relative_url }}" data-j18n="write">写随笔 ↗</a><span aria-hidden="true"> · </span><a href="{{ '/' | relative_url }}" data-j18n="backHome">返回主页 ↗</a></div></footer>
+      <footer class="journal-footer"><span data-j18n="footer">日常有迹，来日可寻。</span><div><a href="{{ '/' | relative_url }}" data-j18n="backHome">返回主页 ↗</a></div></footer>
     </main>
   </div>
   <dialog class="journal-lightbox" id="journal-lightbox" aria-label="照片查看器" data-j18n-aria="photoViewer">

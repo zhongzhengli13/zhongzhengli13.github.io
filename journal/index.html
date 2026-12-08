@@ -3,6 +3,7 @@ layout: journal-shell
 title: 随笔
 ---
 {% assign entries = site.journal | where_exp: 'entry', 'entry.published != false' | sort: 'date' | reverse %}
+{% assign categories = entries | map: 'category' | uniq | sort %}
 <header class="journal-heading">
   <p class="journal-eyebrow">NOTES ALONG THE WAY</p>
   <h1 data-j18n="journal">随笔</h1>
@@ -10,11 +11,12 @@ title: 随笔
 </header>
 <div class="journal-tools" hidden id="journal-tools">
   <label class="journal-search"><span aria-hidden="true">⌕</span><span class="sr-only" data-j18n="searchLabel">搜索随笔</span><input type="search" id="journal-search" placeholder="搜索标题或正文…" autocomplete="off" data-j18n-placeholder="searchPlaceholder"><kbd>/</kbd></label>
+  {% if categories.size > 1 %}
   <div class="journal-filters" role="group" aria-label="按分类筛选" data-j18n-aria="filterLabel">
     <button type="button" data-category="" aria-pressed="true" data-j18n="all">全部</button>
-    {% assign categories = entries | map: 'category' | uniq | sort %}
     {% for category in categories %}<button type="button" data-category="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>{% endfor %}
   </div>
+  {% endif %}
 </div>
 <div class="journal-results-bar">
   <p class="journal-results" id="journal-results" aria-live="polite" aria-atomic="true">{{ entries.size }} 篇记录</p>
@@ -22,14 +24,16 @@ title: 随笔
 </div>
 <div class="journal-entries">
   {% for entry in entries %}
-  <article class="journal-card" data-journal-entry data-category="{{ entry.category | escape }}" data-search="{{ entry.title | append: ' ' | append: entry.summary | append: ' ' | append: entry.content | strip_html | normalize_whitespace | escape }}">
+  {% assign entry_tags = entry.tags | join: ' ' %}
+  {% assign entry_excerpt = entry.content | strip_html | normalize_whitespace | truncate: 600 %}
+  <article class="journal-card" data-journal-entry data-category="{{ entry.category | escape }}" data-search="{{ entry.title | append: ' ' | append: entry.summary | append: ' ' | append: entry_tags | append: ' ' | append: entry_excerpt | escape }}">
     <div class="journal-card-copy">
       <div class="journal-meta"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y-%m-%d' }}</time><span aria-hidden="true">/</span><span>{{ entry.category | escape }}</span></div>
       <h2><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h2>
       <p>{{ entry.summary | escape }}</p>
       <a class="journal-card-read" href="{{ entry.url | relative_url }}" data-j18n="read">读这篇随笔 →</a>
     </div>
-    {% if entry.cover %}<a class="journal-card-cover" href="{{ entry.url | relative_url }}" aria-label="{{ entry.title | escape }}" tabindex="-1"><img src="{{ entry.cover | relative_url }}" alt="{{ entry.cover_alt | default: entry.title | escape }}" width="640" height="480" loading="lazy"></a>{% endif %}
+    {% if entry.cover %}<a class="journal-card-cover" href="{{ entry.url | relative_url }}" aria-label="{{ entry.title | escape }}" tabindex="-1"><img src="{{ entry.cover | relative_url }}" alt="{{ entry.cover_alt | default: entry.title | escape }}" width="640" height="480" loading="lazy" decoding="async"></a>{% endif %}
   </article>
   {% endfor %}
 </div>

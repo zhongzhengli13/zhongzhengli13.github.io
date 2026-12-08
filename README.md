@@ -1,71 +1,34 @@
+# Zhongzheng Li · 个人学术主页
 
+在线地址：<https://zhongzhengli13.github.io/>（英文直达：<https://zhongzhengli13.github.io/?lang=en>）
 
-# A simple Github Pages template for academic personal website.
+基于 Jekyll 与 GitHub Pages 构建的个人学术主页与随笔站点，支持中英文切换、深浅色主题、图片灯箱、B 站研究视频弹窗以及按需加载的 MathJax 公式渲染。
 
-## 随笔
+## 目录结构
 
-随笔页面位于 `/journal/`，每篇文章保存在 `_journal/` 中，使用 Jekyll 自动生成列表和阅读页。在线编辑入口为 `/admin/`，通过 Cloudflare Workers 接入 GitHub 登录，并支持 Decap 体验模式和本地编辑。详见 [随笔写作说明](docs/journal-writing.md)。
-
-## Preview
-
-I replaced this with mine.🙃
-
-![image-20251010074727093](https://lzz-1340752507.cos.ap-shanghai.myqcloud.com/lzz/image-20251010074727093.png)
-
-
-## Introduction
-
-This is an academic personal website template based on [bootstrap](https://github.com/StartBootstrap/startbootstrap-new-age).
-
-Jekyll renders the homepage Markdown into HTML during the GitHub Pages build. Preview the built site with `bundle exec jekyll serve`.
-
-This template supports LaTeX formula input. You can use `$...$` and `\(...\)` as delimiters for inline-math, or use `$$...$$` and `\[...\]` as delimiters for display-math. Macros such as `\ref{...}`, `\eqref{...}`, and `\begin{equation}...\end{equation}` are also supported. See [MathJax](https://docs.mathjax.org/en/latest/index.html) for more details.
-
-:milky_way: Demo: https://senli1073.github.io/   --->very nice!!!
-
-
-## Getting Start
-### 1. Fork this repository
-The repository name should be `<username>.github.io`, which will also be your website's URL.
-
-
-### 2. Edit page content
-
-(1) Go to the folder where you want to store your project, and clone the new repository:
-```
-git clone https://github.com/<username>/<username>.github.io.git
-```
-The directory structure is as follows:
-
-```.
+```text
 .
-├── contents
-└── static
-    ├── assets
-    │   └── img
-    ├── css
-    └── js
+├── index.html               # 学术主页入口（Jekyll 预渲染中英文内容）
+├── 404.html                 # 自定义 404 页面
+├── contents/                # 中文主页板块（en/ 为对应英文内容）
+├── _journal/                # 随笔 Markdown 文章
+├── _layouts/ & journal/     # 随笔列表与阅读页模板
+├── admin/ & services/       # Decap CMS 后台与 Cloudflare Workers GitHub OAuth 服务
+├── static/
+│   ├── assets/img/          # 压缩去 EXIF 后的展示图片与图库缩略图
+│   ├── css/                 # main.css（共享配色令牌）、academic.css、journal.css、admin.css
+│   └── js/                  # scripts.js、journal.js、admin.js
+└── docs/                    # 随笔写作说明与首页图片来源记录
 ```
 
-(2) Edit the Chinese homepage sections in `contents/*.md` and the English sections in `contents/en/*.md`.
+## 本地预览
 
-(3) Edit the page title and copyright text in `index.html`.
-
-(4) Replace background image and photo with new ones for your web pages in `static/assets/img/`
-
-(5) Push it: 
-```
-git commit -am 'init'
-git push
+```bash
+bundle exec jekyll serve
 ```
 
-
-### 3. Enjoy
-
-Fire up a browser and go to `https://<username>.github.io`
-
-
+在线写随笔入口为 `/admin/`，配置与本地编辑说明见 [docs/journal-writing.md](docs/journal-writing.md)。
 
 ## License
 
-Copyright Sen Li, 2023. Licensed under an MIT license. You can copy and mess with this template.
+初始模板致谢 [senli1073/senli1073.github.io](https://github.com/senli1073/senli1073.github.io)（MIT License）。详见 [LICENSE](LICENSE)。

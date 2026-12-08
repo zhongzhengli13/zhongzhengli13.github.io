@@ -1,5 +1,8 @@
 const i18n = {
     zh: {
+        'page-title': '李中政 · Zhongzheng Li | 人形机器人',
+        'nav-aria': '主导航',
+        'menu-aria': '切换导航菜单',
         'nav-home': '关于',
         'nav-projects': '研究',
         'nav-news': '动态',
@@ -13,13 +16,14 @@ const i18n = {
         'skip-content': '跳到正文',
         'affiliation': '硕士研究生 · 山东大学',
         'portrait-caption': '泰山机器人比赛 · 2026',
+        'portrait-alt': '李中政与人形机器人在泰山机器人比赛现场合影',
         'visitor-map': '访客足迹',
-        'video-source': '在 B 站打开 ↗',
-        'music-kicker': 'LISTENING CORNER',
-        'music-title': '一小段音乐时间',
-        'music-empty': '在 scripts.js 的 musicTracks 中添加自己的音频链接后，即可开始播放。'
+        'video-source': '在 B 站打开 ↗'
     },
     en: {
+        'page-title': 'Zhongzheng Li | Humanoid Robotics',
+        'nav-aria': 'Main navigation',
+        'menu-aria': 'Toggle navigation',
         'nav-home': 'About',
         'nav-projects': 'Research',
         'nav-news': 'News',
@@ -33,13 +37,13 @@ const i18n = {
         'skip-content': 'Skip to content',
         'affiliation': "Master's student · Shandong University",
         'portrait-caption': 'Mount Tai robot competition · 2026',
+        'portrait-alt': 'Zhongzheng Li with a humanoid robot at the Mount Tai competition',
         'visitor-map': 'Visitor map',
-        'video-source': 'Open on Bilibili ↗',
-        'music-kicker': 'LISTENING CORNER',
-        'music-title': 'A small playlist',
-        'music-empty': 'Add your own audio links to musicTracks in scripts.js to start listening.'
+        'video-source': 'Open on Bilibili ↗'
     }
-}
+};
+
+const MATH_PATTERN = /\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?:^|[^\\])\$[^$\s][^$\n]*?\$/;
 
 function readStorage(key) {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -49,72 +53,42 @@ function saveStorage(key, value) {
     try { localStorage.setItem(key, value); } catch {}
 }
 
-let currentLang = readStorage('lang') === 'en' ? 'en' : 'zh';
+function detectInitialLang() {
+    const param = new URLSearchParams(window.location.search).get('lang');
+    if (param === 'en' || param === 'zh') {
+        saveStorage('lang', param);
+        return param;
+    }
+    return readStorage('lang') === 'en' ? 'en' : 'zh';
+}
+
+let currentLang = detectInitialLang();
 
 function applyI18n() {
     const strings = i18n[currentLang];
+    document.title = strings['page-title'];
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (strings[key]) el.textContent = strings[key];
     });
     ['projects-subtitle', 'news-subtitle', 'publications-subtitle', 'awards-subtitle'].forEach(id => {
         const el = document.getElementById(id);
-        if (el && strings[id]) el.innerHTML = strings[id];
+        if (el && strings[id]) el.textContent = strings[id];
     });
-    document.getElementById('lang-toggle').textContent = currentLang === 'zh' ? 'EN' : '中';
-    document.getElementById('lang-toggle').setAttribute('aria-label', currentLang === 'zh' ? 'Switch to English' : '切换为中文');
+    const nav = document.getElementById('mainNav');
+    if (nav) nav.setAttribute('aria-label', strings['nav-aria']);
+    const toggler = document.getElementById('navbar-toggler');
+    if (toggler) toggler.setAttribute('aria-label', strings['menu-aria']);
+    const portraitImg = document.querySelector('#avatar img');
+    if (portraitImg) portraitImg.alt = strings['portrait-alt'];
+
+    const langButton = document.getElementById('lang-toggle');
+    if (langButton) {
+        langButton.textContent = currentLang === 'zh' ? 'EN' : '中';
+        langButton.setAttribute('aria-label', currentLang === 'zh' ? 'Switch to English' : '切换为中文');
+    }
     document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
     updateThemeButton();
-}
-
-// Add only music you own or are licensed to redistribute. Example:
-// { title: 'Track title', artist: 'Artist', src: 'static/assets/audio/track.mp3' }
-const musicTracks = [
-    { title: '我记得', artist: '赵雷', src: 'static/assets/audio/zhao-lei-i-remember.mp3' }
-];
-
-function initMusicPlayer() {
-    const dock = document.getElementById('mascot-dock');
-    const button = dock?.querySelector('[data-dock-music]');
-    const player = document.getElementById('music-player');
-    const close = player?.querySelector('[data-music-close]');
-    const audio = document.getElementById('music-audio');
-    const list = document.getElementById('music-track-list');
-    const empty = player?.querySelector('.music-empty');
-    if (!dock || !button || !player || !close || !audio || !list || !empty) return;
-
-    const setOpen = (isOpen) => {
-        player.classList.toggle('is-open', isOpen);
-        player.setAttribute('aria-hidden', String(!isOpen));
-        button.setAttribute('aria-expanded', String(isOpen));
-    };
-
-    musicTracks.forEach((track, index) => {
-        const item = document.createElement('button');
-        item.className = 'music-track';
-        item.type = 'button';
-        item.innerHTML = `<i class="bi bi-play-fill"></i><span><strong>${track.title}</strong><small>${track.artist || ''}</small></span>`;
-        item.addEventListener('click', () => {
-            const sameTrack = audio.src === new URL(track.src, window.location.href).href;
-            document.querySelectorAll('.music-track').forEach(el => el.classList.remove('is-playing'));
-            if (sameTrack && !audio.paused) {
-                audio.pause();
-                return;
-            }
-            if (!sameTrack) audio.src = track.src;
-            audio.play().then(() => item.classList.add('is-playing')).catch(() => {});
-        });
-        list.appendChild(item);
-    });
-    empty.hidden = musicTracks.length > 0;
-
-    button.addEventListener('click', (event) => {
-        event.stopPropagation();
-        setOpen(!player.classList.contains('is-open'));
-    });
-    close.addEventListener('click', () => setOpen(false));
-    player.addEventListener('click', event => event.stopPropagation());
-    document.addEventListener('click', () => setOpen(false));
 }
 
 function showCvToast() {
@@ -129,7 +103,11 @@ function showCvToast() {
     const tip = document.createElement('div');
     tip.className = 'cv-toast';
     tip.setAttribute('role', 'status');
-    tip.innerHTML = `<strong>${title}</strong><span>${msg}</span>`;
+    const heading = document.createElement('strong');
+    heading.textContent = title;
+    const detail = document.createElement('span');
+    detail.textContent = msg;
+    tip.append(heading, detail);
     document.body.appendChild(tip);
 
     setTimeout(() => {
@@ -151,6 +129,9 @@ function initHoverGalleries() {
 
         const trigger = gallery.querySelector('.hover-gallery-trigger');
         const images = JSON.parse(gallery.getAttribute('data-images'));
+        const thumbs = gallery.hasAttribute('data-thumbs')
+            ? JSON.parse(gallery.getAttribute('data-thumbs'))
+            : images;
         const galleryLabel = gallery.dataset.galleryLabel || (currentLang === 'en' ? 'Graduation photos' : '毕业照片');
         let popup = null;
         let hideTimeout = null;
@@ -170,18 +151,22 @@ function initHoverGalleries() {
             popup.setAttribute('role', 'group');
             popup.setAttribute('aria-label', galleryLabel);
             trigger.setAttribute('aria-controls', popup.id);
-            images.forEach((src, index) => {
+            images.forEach((fullSrc, index) => {
+                const thumbSrc = thumbs[index] || fullSrc;
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'gallery-photo';
                 const label = `${galleryLabel} ${index + 1}`;
                 button.setAttribute('aria-label', label);
                 const img = document.createElement('img');
-                img.src = src;
+                img.src = thumbSrc;
                 img.alt = label;
+                img.width = 96;
+                img.height = 96;
                 img.loading = 'lazy';
+                img.decoding = 'async';
                 button.appendChild(img);
-                button.addEventListener('click', () => openLightbox(src, label));
+                button.addEventListener('click', () => openLightbox(fullSrc, label));
                 popup.appendChild(button);
             });
             popup.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
@@ -207,7 +192,7 @@ function initHoverGalleries() {
             clearTimeout(hideTimeout);
             hideTimeout = setTimeout(() => {
                 const focused = document.activeElement;
-                if (!gallery.contains(focused) || !focused.matches(':focus-visible')) closePopup();
+                if (!focused || !gallery.contains(focused) || !focused.matches(':focus-visible')) closePopup();
             }, 300);
         }
 
@@ -215,14 +200,14 @@ function initHoverGalleries() {
             if (window.matchMedia('(hover: hover)').matches) showPopup();
         });
         trigger.addEventListener('mouseleave', hidePopup);
-        trigger.addEventListener('click', event => {
-            // Mouse users keep the hover interaction; touch and keyboard can pin it open.
-            if (event.detail > 0 && window.matchMedia('(hover: hover)').matches) {
+        trigger.addEventListener('click', () => {
+            if (pinned) {
+                closePopup();
+            } else {
+                closeHoverGalleries();
+                pinned = true;
                 showPopup();
-                return;
             }
-            if (pinned) closePopup();
-            else { pinned = true; showPopup(); }
         });
         gallery.addEventListener('focusin', showPopup);
         gallery.addEventListener('focusout', hidePopup);
@@ -247,14 +232,15 @@ function openLightbox(src, alt) {
             if (event.target === overlay) overlay.close();
         });
         overlay.addEventListener('close', () => {
-            document.body.style.overflow = overlay.dataset.previousOverflow;
+            document.body.style.overflow = overlay.dataset.previousOverflow || '';
         });
         document.body.appendChild(overlay);
     }
     overlay.setAttribute('aria-label', currentLang === 'en' ? 'Photo viewer' : '照片查看器');
     overlay.querySelector('button').setAttribute('aria-label', currentLang === 'en' ? 'Close photo' : '关闭照片');
-    overlay.querySelector('img').src = src;
-    overlay.querySelector('img').alt = alt;
+    const img = overlay.querySelector('img');
+    img.src = src;
+    img.alt = alt;
     if (!overlay.open) {
         overlay.dataset.previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
@@ -270,13 +256,11 @@ function getActiveTheme() {
 
 function updateThemeButton() {
     const isDark = getActiveTheme() === 'dark';
-    document.querySelectorAll('[data-dock-theme], [data-theme-toggle]').forEach(button => {
-        const icon = button.querySelector('i');
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => {
         button.setAttribute('aria-label', currentLang === 'zh'
             ? (isDark ? '切换为浅色模式' : '切换为深色模式')
             : (isDark ? 'Switch to light mode' : 'Switch to dark mode'));
         button.setAttribute('aria-pressed', String(isDark));
-        if (icon) icon.className = isDark ? 'bi bi-sun' : 'bi bi-moon-stars';
     });
 }
 
@@ -318,112 +302,57 @@ function initResearchVideos() {
     });
 }
 
-function initMascotDock() {
-    const dock = document.getElementById('mascot-dock');
-    if (!dock) return;
+function initVisitorMap() {
+    const details = document.getElementById('visitor-map-details');
+    const slot = document.getElementById('visitor-map-slot');
+    if (!details || !slot) return;
+    let loaded = false;
+    details.addEventListener('toggle', () => {
+        if (!details.open || loaded) return;
+        loaded = true;
+        const script = document.createElement('script');
+        script.id = 'mapmyvisitors';
+        script.src = slot.dataset.mapSrc;
+        script.async = true;
+        slot.appendChild(script);
+    });
+}
 
-    const toggle = dock.querySelector('.mascot-toggle');
-    const mascotImage = dock.querySelector('.mascot-toggle img');
-    const fallback = dock.querySelector('.mascot-fallback');
+function initResponsiveNav() {
+    const toggler = document.getElementById('navbar-toggler');
+    const menu = document.getElementById('navbarResponsive');
+    if (!toggler || !menu) return;
 
-    if (mascotImage && fallback) {
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const idleSource = mascotImage.dataset.petIdle;
-        const actions = ['waving', 'waiting', 'running', 'running-right', 'running-left', 'jumping', 'review', 'failed'];
-        let hovered = false;
-        let focused = false;
-        let failed = false;
-        let currentAction = 'idle';
-        let previousAction = null;
-        let nextActionTimer = null;
-        let finishActionTimer = null;
+    const setOpen = (isOpen) => {
+        menu.classList.toggle('is-open', isOpen);
+        toggler.setAttribute('aria-expanded', String(isOpen));
+    };
 
-        const updatePet = () => {
-            if (failed) return;
-            const source = reducedMotion.matches ? mascotImage.dataset.petStill
-                : idleSource.replace(/idle\.webp$/, currentAction + '.webp');
-            if (mascotImage.getAttribute('src') !== source) mascotImage.src = source;
-        };
-        const clearTimers = () => {
-            clearTimeout(nextActionTimer);
-            clearTimeout(finishActionTimer);
-        };
-        const scheduleAction = () => {
-            clearTimeout(nextActionTimer);
-            if (failed || reducedMotion.matches || document.hidden || hovered || focused) return;
-            nextActionTimer = setTimeout(() => {
-                if (dock.classList.contains('is-open')) {
-                    scheduleAction();
-                    return;
-                }
-                const choices = actions.filter(action => action !== previousAction);
-                currentAction = choices[Math.floor(Math.random() * choices.length)];
-                previousAction = currentAction;
-                updatePet();
-                finishActionTimer = setTimeout(() => {
-                    currentAction = 'idle';
-                    updatePet();
-                    scheduleAction();
-                }, 2500 + Math.random() * 1500);
-            }, 8000 + Math.random() * 8000);
-        };
-        const resetPet = () => {
-            clearTimers();
-            currentAction = hovered || focused ? 'waving' : 'idle';
-            updatePet();
-            scheduleAction();
-        };
-        dock.addEventListener('mouseenter', () => { hovered = true; resetPet(); });
-        dock.addEventListener('mouseleave', () => { hovered = false; resetPet(); });
-        dock.addEventListener('focusin', () => { focused = true; resetPet(); });
-        dock.addEventListener('focusout', event => {
-            focused = dock.contains(event.relatedTarget);
-            resetPet();
-        });
-        reducedMotion.addEventListener('change', resetPet);
-        document.addEventListener('visibilitychange', resetPet);
-        const showFallback = () => {
-            failed = true;
-            clearTimers();
-            mascotImage.hidden = true;
-            fallback.hidden = false;
-        };
-        mascotImage.addEventListener('error', showFallback);
-        if (mascotImage.complete && mascotImage.naturalWidth === 0) showFallback();
-        resetPet();
-    }
-
-    toggle.addEventListener('click', (event) => {
+    toggler.addEventListener('click', event => {
         event.stopPropagation();
-        const isOpen = dock.classList.toggle('is-open');
-        toggle.setAttribute('aria-expanded', String(isOpen));
+        setOpen(!menu.classList.contains('is-open'));
     });
 
-    dock.querySelector('[data-dock-theme]').addEventListener('click', (event) => {
-        event.stopPropagation();
-        const nextTheme = getActiveTheme() === 'dark' ? 'light' : 'dark';
-        setTheme(nextTheme);
+    menu.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => setOpen(false));
     });
 
-    dock.querySelector('[data-dock-top]').addEventListener('click', (event) => {
-        event.stopPropagation();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        dock.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
+    document.addEventListener('click', event => {
+        if (menu.classList.contains('is-open') && !event.target.closest('#mainNav')) {
+            setOpen(false);
+        }
     });
 
-    document.addEventListener('click', () => {
-        dock.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+            setOpen(false);
+            toggler.focus();
+        }
     });
 
-    document.addEventListener('keydown', (event) => {
-        if (event.key !== 'Escape') return;
-        dock.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 860 && menu.classList.contains('is-open')) setOpen(false);
     });
-
-    updateThemeButton();
 }
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -446,57 +375,63 @@ window.addEventListener('DOMContentLoaded', () => {
         applyI18n();
         initHoverGalleries();
         homeSections.forEach(({ target }) => {
-            if (/\$|\\\(|\\\[/.test(target.textContent)) window.loadMathJax?.(target);
+            if (MATH_PATTERN.test(target.textContent)) window.loadMathJax?.(target);
         });
         refreshNavigation();
     }
 
-    // Track the section under the header, including short sections at page end.
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
-        const sections = [...mainNav.querySelectorAll('.nav-link[href^="#"]')]
+    // Track active section, header shadow, and hover-gallery positioning in a single throttled listener.
+    const mainNav = document.getElementById('mainNav');
+    const sections = mainNav
+        ? [...mainNav.querySelectorAll('.nav-link[href^="#"]')]
             .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
-            .filter(item => item.section);
-        refreshNavigation = () => {
-            let active = sections[0];
-            const cutoff = mainNav.offsetHeight + 96;
-            sections.forEach(item => { if (item.section.getBoundingClientRect().top <= cutoff) active = item; });
-            if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) active = sections[sections.length - 1];
-            sections.forEach(item => {
-                item.link.classList.toggle('active', item === active);
-                if (item === active) item.link.setAttribute('aria-current', 'location');
-                else item.link.removeAttribute('aria-current');
-            });
-        };
-        let scheduled = false;
-        window.addEventListener('scroll', () => {
-            if (scheduled) return;
-            scheduled = true;
-            requestAnimationFrame(() => { refreshNavigation(); scheduled = false; });
-        }, { passive: true });
-        window.addEventListener('resize', refreshNavigation);
-        refreshNavigation();
-    }
+            .filter(item => item.section)
+        : [];
 
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none' && document.getElementById('navbarResponsive').classList.contains('show')) {
-                navbarToggler.click();
-            }
+    refreshNavigation = () => {
+        if (!mainNav || !sections.length) return;
+        let active = sections[0];
+        const cutoff = mainNav.offsetHeight + 96;
+        sections.forEach(item => { if (item.section.getBoundingClientRect().top <= cutoff) active = item; });
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+            active = sections[sections.length - 1];
+        }
+        sections.forEach(item => {
+            item.link.classList.toggle('active', item === active);
+            if (item === active) item.link.setAttribute('aria-current', 'location');
+            else item.link.removeAttribute('aria-current');
         });
+        mainNav.classList.toggle('scrolled', window.scrollY > 32);
+    };
+
+    let scrollScheduled = false;
+    window.addEventListener('scroll', () => {
+        if (scrollScheduled) return;
+        scrollScheduled = true;
+        requestAnimationFrame(() => {
+            refreshNavigation();
+            document.querySelectorAll('.hover-gallery').forEach(gallery => {
+                gallery.dispatchEvent(new Event('galleryreposition'));
+            });
+            scrollScheduled = false;
+        });
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        refreshNavigation();
+        closeHoverGalleries();
     });
 
-    // Language toggle
-    document.getElementById('lang-toggle').addEventListener('click', () => {
+    // Language toggle with shareable ?lang=en URL syncing
+    document.getElementById('lang-toggle')?.addEventListener('click', () => {
         const videoDialog = document.getElementById('research-video-dialog');
         if (videoDialog?.open) videoDialog.close();
         currentLang = currentLang === 'zh' ? 'en' : 'zh';
         saveStorage('lang', currentLang);
+        const url = new URL(window.location.href);
+        if (currentLang === 'en') url.searchParams.set('lang', 'en');
+        else url.searchParams.delete('lang');
+        window.history.replaceState(null, '', url);
         renderHomeContent();
     });
 
@@ -504,7 +439,7 @@ window.addEventListener('DOMContentLoaded', () => {
         setTheme(getActiveTheme() === 'dark' ? 'light' : 'dark');
     });
 
-    document.addEventListener('click', (event) => {
+    document.addEventListener('click', event => {
         const photo = event.target.closest('[data-profile-photo]');
         if (photo && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
             event.preventDefault();
@@ -512,41 +447,28 @@ window.addEventListener('DOMContentLoaded', () => {
             return;
         }
         const cvTrigger = event.target.closest('[data-cv-toast]');
-        if (!cvTrigger) return;
-        event.preventDefault();
-        showCvToast();
-    });
-
-    // Navbar scroll background
-    const header = document.querySelector('.header');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
+        if (cvTrigger) {
+            event.preventDefault();
+            showCvToast();
+            return;
         }
-    });
-
-    document.addEventListener('click', event => {
-        if (!event.target.closest('.hover-gallery, .lightbox-overlay')) closeHoverGalleries();
-    });
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !document.querySelector('.lightbox-overlay[open]')) {
-            const gallery = document.activeElement.closest('.hover-gallery');
-            gallery?.querySelector('.hover-gallery-trigger').focus();
+        if (!event.target.closest('.hover-gallery, .lightbox-overlay')) {
             closeHoverGalleries();
         }
     });
-    window.addEventListener('resize', closeHoverGalleries);
-    window.addEventListener('scroll', () => {
-        document.querySelectorAll('.hover-gallery').forEach(gallery => {
-            gallery.dispatchEvent(new Event('galleryreposition'));
-        });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !document.querySelector('.lightbox-overlay[open]')) {
+            const gallery = document.activeElement?.closest?.('.hover-gallery');
+            gallery?.querySelector('.hover-gallery-trigger')?.focus();
+            closeHoverGalleries();
+        }
     });
 
-    initMascotDock();
-    initMusicPlayer();
+    initResponsiveNav();
     initResearchVideos();
-    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    initVisitorMap();
+    const yearEl = document.getElementById('copyright-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
     renderHomeContent();
 });

@@ -6,6 +6,13 @@
   <meta name="robots" content="noindex, nofollow">
   <title>随笔编辑 · Zhongzheng Li</title>
   <link rel="icon" href="/static/assets/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/assets/apple-touch-icon.png">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="/static/css/main.css">
   <link rel="stylesheet" href="/static/css/admin.css">
   <script>window.CMS_MANUAL_INIT = true;</script>

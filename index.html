@@ -5,27 +5,33 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="Zhongzheng Li - Graduate student at Shandong University researching learning-based control for humanoid robots, perceptive locomotion, and sim-to-real transfer." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="李中政（Zhongzheng Li）— 山东大学硕士研究生，研究人形机器人感知与运动控制、强化学习及 Sim-to-Real 迁移。" />
     <meta name="author" content="Zhongzheng Li" />
-    <meta name="keywords" content="Zhongzheng Li, 李中政, Humanoid Robotics, Perceptive Locomotion, Reinforcement Learning, Sim-to-Real, Whole-Body Control, Shandong University" />
-    <meta property="og:title" content="Zhongzheng Li's Homepage" />
-    <meta property="og:description" content="Learning-based control for humanoid robots, with a focus on perceptive locomotion and sim-to-real transfer." />
+    <meta name="keywords" content="李中政, Zhongzheng Li, 人形机器人, Humanoid Robotics, Perceptive Locomotion, Reinforcement Learning, Sim-to-Real, Whole-Body Control, 山东大学, Shandong University" />
+    <meta property="og:title" content="李中政 · Zhongzheng Li | 人形机器人研究" />
+    <meta property="og:description" content="山东大学硕士研究生，研究人形机器人感知与运动控制、强化学习及 Sim-to-Real 迁移。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://zhongzhengli13.github.io/" />
     <meta property="og:image" content="https://zhongzhengli13.github.io/static/assets/img/taishan/img_5939.jpg" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="zh_CN" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Zhongzheng Li's Homepage" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1600" />
+    <meta property="og:image:alt" content="李中政与人形机器人在首届 CMG 世界机器人登泰山大赛现场合影" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="李中政 · Zhongzheng Li | Humanoid Robotics" />
     <meta name="twitter:description" content="Learning-based control for humanoid robots, with a focus on perceptive locomotion and sim-to-real transfer." />
     <meta name="twitter:image" content="https://zhongzhengli13.github.io/static/assets/img/taishan/img_5939.jpg" />
     <link rel="canonical" href="https://zhongzhengli13.github.io/" />
-    <title id="title">Zhongzheng Li | Humanoid Robotics</title>
+    <title id="title">李中政 · Zhongzheng Li | 人形机器人</title>
     <script>
         try {
             const theme = localStorage.getItem('theme');
             if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+            const paramLang = new URLSearchParams(location.search).get('lang');
+            const initialLang = paramLang === 'en' || paramLang === 'zh' ? paramLang : (localStorage.getItem('lang') === 'en' ? 'en' : 'zh');
+            document.documentElement.lang = initialLang === 'en' ? 'en' : 'zh-CN';
         } catch {}
     </script>
 
@@ -36,7 +42,7 @@
         "@type": "Person",
         "name": "Zhongzheng Li",
         "alternateName": "李中政",
-        "url": "https://zhongzhengli13.github.io",
+        "url": "https://zhongzhengli13.github.io/",
         "image": "https://zhongzhengli13.github.io/static/assets/img/taishan/img_5939.jpg",
         "jobTitle": "Graduate Student",
         "affiliation": {
@@ -49,34 +55,26 @@
         },
         "sameAs": [
             "https://github.com/zhongzhengli13",
-            "https://www.cnblogs.com/zhongzhengli",
-            "https://space.bilibili.com/519084825"
+            "https://space.bilibili.com/519084825",
+            "https://www.xiaohongshu.com/user/profile/672107ab000000001c018c76",
+            "https://www.cnblogs.com/zhongzhengli"
         ],
-        "email": "878954714@qq.com",
+        "email": "mailto:878954714@qq.com",
         "knowsAbout": ["Humanoid Robotics", "Perceptive Locomotion", "Reinforcement Learning", "Sim-to-Real Transfer", "Whole-Body Control"]
     }
     </script>
 
-    <!-- Icon -->
+    <!-- Icons -->
     <link rel="icon" type="image/x-icon" href="static/assets/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="static/assets/apple-touch-icon.png" />
 
-    <!-- Bootstrap icons-->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" />
-
-    <!-- Versioned webfonts; font-display: swap keeps text readable while loading. -->
+    <!-- Lightweight Latin variable webfont; CJK uses native system fonts for fast loading -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.2.8/wght.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.2.8/wght-italic.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.2.8/400.css" rel="stylesheet" />
-    <link href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.2.8/500.css" rel="stylesheet" />
 
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link type="text/css" href="static/css/styles.css" rel="stylesheet" />
-    <link type="text/css" href="static/css/main.css?v=timeline-links" rel="stylesheet" />
-    <link type="text/css" href="static/css/academic.css?v=academic-13" rel="stylesheet" />
-
-    <!-- Bootstrap core JS-->
-    <script defer type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="static/css/main.css?v={{ site.time | date: '%s' }}" />
+    <link rel="stylesheet" href="static/css/academic.css?v={{ site.time | date: '%s' }}" />
 
     <!-- Mathematics (loaded on demand when math content is detected) -->
     <script>
@@ -115,24 +113,23 @@
         })();
     </script>
 
-    <!-- Core JS-->
-    <script defer type="text/javascript" src="static/js/scripts.js?v=academic-5"></script>
-
+    <!-- Core JS -->
+    <script defer src="static/js/scripts.js?v={{ site.time | date: '%s' }}"></script>
 </head>
 
 <body id="page-top" class="academic-page">
     <a class="academic-skip" href="#home" data-i18n="skip-content">跳到正文</a>
-    <nav class="header navbar navbar-expand-lg navbar-light" id="mainNav" aria-label="Main navigation">
-        <div class="container px-5 academic-nav-inner">
+    <nav class="academic-nav" id="mainNav" aria-label="主导航">
+        <div class="academic-container academic-nav-inner">
             <a id="page-top-title" class="navbar-brand" href="#page-top">Zhongzheng Li</a>
             <div class="academic-controls">
                 <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch to English">EN</button>
-                <button class="academic-theme" type="button" data-theme-toggle aria-label="切换深浅色">◐</button>
+                <button class="academic-theme" type="button" data-theme-toggle aria-label="切换深浅色" aria-pressed="false">◐</button>
             </div>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <button class="navbar-toggler" type="button" id="navbar-toggler" aria-controls="navbarResponsive" aria-expanded="false" aria-label="切换导航菜单">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             </button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
+            <div class="navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav">
                     <li class="nav-item"><a class="nav-link" href="#home" data-i18n="nav-home">关于</a></li>
                     <li class="nav-item"><a class="nav-link" href="#projects" data-i18n="nav-projects">研究</a></li>
@@ -146,7 +143,7 @@
     </nav>
     <main class="academic-main">
         <section class="academic-intro" id="home" aria-labelledby="home-subtitle">
-            <div class="container px-5">
+            <div class="academic-container">
                 <div class="academic-profile">
                     <div class="academic-bio">
                         <h1 id="home-subtitle">Zhongzheng Li <span class="academic-name-cn">李中政</span></h1>
@@ -157,7 +154,7 @@
                     </div>
                     <figure class="academic-portrait" id="avatar">
                         <a class="profile-photo" href="static/assets/img/taishan/img_5939.jpg" data-profile-photo aria-label="查看完整合影 · View full photo">
-                            <img src="static/assets/img/taishan/img_5939.jpg" width="3024" height="4032" alt="Zhongzheng Li with a humanoid robot at the Mount Tai competition" fetchpriority="high" decoding="async">
+                            <img src="static/assets/img/taishan/portrait-hero.jpg" width="640" height="800" alt="李中政与人形机器人在泰山机器人比赛现场合影" fetchpriority="high" decoding="async">
                         </a>
                         <figcaption data-i18n="portrait-caption">泰山机器人比赛 · 2026</figcaption>
                     </figure>
@@ -165,7 +162,7 @@
             </div>
         </section>
         <section class="academic-section" id="projects" aria-labelledby="projects-subtitle">
-            <div class="container px-5">
+            <div class="academic-container">
                 <header class="academic-section-heading"><h2 id="projects-subtitle">研究项目</h2></header>
                 <div class="main-body" id="projects-md">
                     {% include home-section.html path="contents/projects.md" %}
@@ -173,7 +170,7 @@
             </div>
         </section>
         <section class="academic-section" id="publications" aria-labelledby="publications-subtitle">
-            <div class="container px-5">
+            <div class="academic-container">
                 <header class="academic-section-heading"><h2 id="publications-subtitle">论文</h2></header>
                 <div class="main-body" id="publications-md">
                     {% include home-section.html path="contents/publications.md" %}
@@ -181,7 +178,7 @@
             </div>
         </section>
         <section class="academic-section" id="news" aria-labelledby="news-subtitle">
-            <div class="container px-5">
+            <div class="academic-container">
                 <header class="academic-section-heading"><h2 id="news-subtitle">近期动态</h2></header>
                 <div class="main-body" id="news-md">
                     {% include home-section.html path="contents/news.md" %}
@@ -189,7 +186,7 @@
             </div>
         </section>
         <section class="academic-section academic-background" id="awards" aria-labelledby="awards-subtitle">
-            <div class="container px-5">
+            <div class="academic-container">
                 <header class="academic-section-heading"><h2 id="awards-subtitle">教育与荣誉</h2></header>
                 <div class="main-body" id="awards-md">
                     {% include home-section.html path="contents/awards.md" %}
@@ -203,12 +200,15 @@
         <p><a id="research-video-source" target="_blank" rel="noopener noreferrer" data-i18n="video-source">在 B 站打开 ↗</a></p>
     </dialog>
     <footer class="academic-footer">
-        <div class="container px-5">
+        <div class="academic-container">
             <div class="academic-footer-main">
-                <div id="copyright-text">© Zhongzheng Li 2022-<span id="copyright-year">{{ site.time | date: '%Y' }}</span>. All Rights Reserved.</div>
-                <div class="academic-footer-links"><a href="mailto:878954714@qq.com">Email</a><a id="github-link" href="https://github.com/zhongzhengli13">GitHub</a><a href="journal/" data-i18n="nav-journal">随笔</a><a id="license-link" href="https://github.com/zhongzhengli13/zhongzhengli13.github.io/blob/main/LICENSE">License</a></div>
+                <div id="copyright-text">© Zhongzheng Li 2022–<span id="copyright-year">{{ site.time | date: '%Y' }}</span>. All Rights Reserved.</div>
+                <div class="academic-footer-links"><a href="mailto:878954714@qq.com">Email</a><a id="github-link" href="https://github.com/zhongzhengli13" target="_blank" rel="noopener noreferrer">GitHub</a><a href="journal/" data-i18n="nav-journal">随笔</a><a id="license-link" href="https://github.com/zhongzhengli13/zhongzhengli13.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a></div>
             </div>
-            <details class="academic-visitors"><summary data-i18n="visitor-map">访客足迹</summary><div class="academic-visitor-map"><script defer type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=080808&amp;w=292&amp;t=tt&amp;d=g4A50Suh3Js4J9r0BiD_QS-N1bzpbXUPVJRvB4aQ-lQ&amp;co=ffffff&amp;cmo=3acc3a&amp;cmn=ff5353&amp;ct=808080"></script></div></details>
+            <details class="academic-visitors" id="visitor-map-details">
+                <summary data-i18n="visitor-map">访客足迹</summary>
+                <div class="academic-visitor-map" id="visitor-map-slot" data-map-src="https://mapmyvisitors.com/map.js?cl=080808&amp;w=292&amp;t=tt&amp;d=g4A50Suh3Js4J9r0BiD_QS-N1bzpbXUPVJRvB4aQ-lQ&amp;co=ffffff&amp;cmo=3acc3a&amp;cmn=ff5353&amp;ct=808080"></div>
+            </details>
         </div>
     </footer>
     {% assign homepage_sections = 'home projects publications news awards' | split: ' ' %}

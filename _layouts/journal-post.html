@@ -9,9 +9,35 @@ layout: journal-shell
       <h1>{{ page.title | escape }}</h1>
       {% if page.summary %}<p class="journal-post-summary">{{ page.summary | escape }}</p>{% endif %}
     </header>
+    {% if page.cover %}
+    <figure class="journal-post-cover">
+      <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}" decoding="async">
+    </figure>
+    {% endif %}
     <div class="journal-prose" id="journal-prose">{{ content }}</div>
     {% if page.tags.size > 0 %}<div class="journal-post-tags">{% for tag in page.tags %}<span># {{ tag | escape }}</span>{% endfor %}</div>{% endif %}
     <div class="journal-post-end"><span aria-hidden="true">—</span><span data-j18n="postEnd">记于此，待续。</span></div>
+    {% assign sorted_entries = site.journal | where_exp: 'entry', 'entry.published != false' | sort: 'date' %}
+    {% assign prev_entry = nil %}
+    {% assign next_entry = nil %}
+    {% for entry in sorted_entries %}
+      {% if entry.url == page.url %}
+        {% assign prev_index = forloop.index0 | minus: 1 %}
+        {% assign next_index = forloop.index0 | plus: 1 %}
+        {% if prev_index >= 0 %}{% assign prev_entry = sorted_entries[prev_index] %}{% endif %}
+        {% if next_index < sorted_entries.size %}{% assign next_entry = sorted_entries[next_index] %}{% endif %}
+      {% endif %}
+    {% endfor %}
+    {% if prev_entry or next_entry %}
+    <nav class="journal-post-nav" aria-label="相邻随笔" data-j18n-aria="postNav">
+      {% if prev_entry %}
+      <a class="is-prev" href="{{ prev_entry.url | relative_url }}"><small data-j18n="prevPost">← 上一篇</small><span>{{ prev_entry.title | escape }}</span></a>
+      {% endif %}
+      {% if next_entry %}
+      <a class="is-next" href="{{ next_entry.url | relative_url }}"><small data-j18n="nextPost">下一篇 →</small><span>{{ next_entry.title | escape }}</span></a>
+      {% endif %}
+    </nav>
+    {% endif %}
     <a class="journal-back" href="{{ '/journal/' | relative_url }}" data-j18n="backJournal">← 全部随笔</a>
   </article>
   <aside class="journal-toc" id="journal-toc" hidden><strong data-j18n="toc">本篇目录</strong><nav aria-label="本篇目录" data-j18n-aria="toc"></nav></aside>

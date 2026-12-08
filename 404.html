@@ -1,0 +1,42 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · Zhongzheng Li</title>
+  <link rel="icon" href="{{ '/static/assets/favicon.ico' | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/static/assets/apple-touch-icon.png' | relative_url }}">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/static/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <style>
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 32px 24px; background: var(--bg-primary); color: var(--text-primary); font-family: var(--font-sans); line-height: 1.75; }
+    .not-found { max-width: 460px; }
+    .not-found-code { margin: 0 0 8px; color: var(--accent-color); font-size: 13px; font-weight: 600; letter-spacing: 0.2em; }
+    .not-found h1 { margin: 0 0 12px; font-size: 28px; font-weight: 600; line-height: 1.4; }
+    .not-found p { margin: 0 0 24px; color: var(--text-secondary); font-size: 16px; }
+    .not-found-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 15.5px; }
+    .not-found-links a { color: var(--link-color); text-decoration: none; text-underline-offset: 3px; }
+    .not-found-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="not-found">
+    <p class="not-found-code">404</p>
+    <h1>页面未找到</h1>
+    <p>你访问的链接可能已移动或不存在。The requested page could not be found.</p>
+    <div class="not-found-links">
+      <a href="{{ '/' | relative_url }}">返回学术主页 →</a>
+      <a href="{{ '/journal/' | relative_url }}">浏览随笔 →</a>
+    </div>
+  </main>
+</body>
+</html>
