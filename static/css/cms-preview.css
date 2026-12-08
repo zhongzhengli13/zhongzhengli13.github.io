@@ -1,6 +1,6 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-    color: #1c1f24;
+    color: #1f2321;
     line-height: 1.9;
     padding: 24px;
     max-width: 760px;
@@ -16,7 +16,7 @@ img {
 
 pre {
     overflow: auto;
-    background: #f5f7fa;
+    background: #f2f0ea;
     padding: 16px;
     border-radius: 6px;
 }
@@ -24,10 +24,10 @@ pre {
 blockquote {
     margin: 20px 0;
     padding-left: 18px;
-    border-left: 3px solid #165ea0;
-    color: #57606a;
+    border-left: 3px solid #166a58;
+    color: #5c625e;
 }
 
 a {
-    color: #165ea0;
+    color: #166a58;
 }

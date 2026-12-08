@@ -55,7 +55,7 @@
   <article class="timeline-item">
     <span class="timeline-date"><time datetime="2026-08-21">2026-08-21</time></span>
     <div>
-      <h3>开源 G1-Perceptive-Sim2Sim</h3>
+      <h3>🎉🎉 开源 G1-Perceptive-Sim2Sim</h3>
       <p>
         开源了配合 Instinct 使用的 Sim2Sim 示例，可在 MuJoCo 中快速验证宇树 G1 的策略。
         <span class="timeline-links"><a class="timeline-link" href="https://github.com/zhongzhengli13/G1-Perceptive-Sim2Sim" target="_blank" rel="noopener noreferrer">查看 GitHub 仓库<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>

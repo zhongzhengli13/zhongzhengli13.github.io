@@ -70,16 +70,4 @@
       </dl></details>
     </div>
   </article>
-  <article class="research-entry research-entry--oss" id="g1-perceptive-sim2sim">
-    <div class="research-copy">
-      <div class="research-oss-header">
-        <h3>G1-Perceptive-Sim2Sim</h3>
-        <span class="research-badge">Open Source</span>
-      </div>
-      <p>An open-source MuJoCo Sim2Sim validation repository for quickly testing perceptive Unitree G1 locomotion policies trained with Instinct.</p>
-      <div class="research-links">
-        <a href="https://github.com/zhongzhengli13/G1-Perceptive-Sim2Sim" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
-      </div>
-    </div>
-  </article>
 </div>

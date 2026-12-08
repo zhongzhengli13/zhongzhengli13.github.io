@@ -3,16 +3,18 @@
 :root[data-theme="light"] {
     color-scheme: light;
     --font-sans: "Source Sans 3 Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-    --bg-primary: #ffffff;
-    --bg-secondary: #f5f7fa;
-    --panel-bg: rgba(255, 255, 255, 0.94);
-    --text-primary: #1c1f24;
-    --text-secondary: #57606a;
-    --border-color: #e4e7ec;
-    --link-color: #165ea0;
-    --accent-color: #165ea0;
-    --accent-soft: rgba(22, 94, 160, 0.08);
-    --shadow-color: rgba(15, 23, 42, 0.12);
+    --bg-primary: #fbfaf7;
+    --bg-secondary: #f2f0ea;
+    --nav-bg: rgba(251, 250, 247, 0.88);
+    --panel-bg: rgba(251, 250, 247, 0.94);
+    --text-primary: #1f2321;
+    --text-secondary: #5c625e;
+    --border-color: #e4e1d8;
+    --link-color: #166a58;
+    --link-hover: #0f4e40;
+    --accent-color: #166a58;
+    --accent-soft: rgba(22, 106, 88, 0.09);
+    --shadow-color: rgba(31, 35, 33, 0.09);
     /* Legacy token aliases kept in sync for journal/admin compatibility */
     --accent-green: var(--accent-color);
     --h-title-color: var(--accent-color);
@@ -20,16 +22,18 @@
 
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg-primary: #14171c;
-    --bg-secondary: #1d222a;
-    --panel-bg: rgba(29, 34, 42, 0.94);
-    --text-primary: #edf0f5;
-    --text-secondary: #9aa4b2;
-    --border-color: #2b313c;
-    --link-color: #7eb6f2;
-    --accent-color: #7eb6f2;
-    --accent-soft: rgba(126, 182, 242, 0.12);
-    --shadow-color: rgba(0, 0, 0, 0.48);
+    --bg-primary: #171918;
+    --bg-secondary: #202321;
+    --nav-bg: rgba(23, 25, 24, 0.88);
+    --panel-bg: rgba(30, 34, 32, 0.94);
+    --text-primary: #ecebe6;
+    --text-secondary: #9fa6a1;
+    --border-color: #2f3431;
+    --link-color: #6bc4ad;
+    --link-hover: #8fd8c5;
+    --accent-color: #6bc4ad;
+    --accent-soft: rgba(107, 196, 173, 0.13);
+    --shadow-color: rgba(0, 0, 0, 0.45);
     --accent-green: var(--accent-color);
     --h-title-color: var(--accent-color);
 }
@@ -37,16 +41,18 @@
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --bg-primary: #14171c;
-        --bg-secondary: #1d222a;
-        --panel-bg: rgba(29, 34, 42, 0.94);
-        --text-primary: #edf0f5;
-        --text-secondary: #9aa4b2;
-        --border-color: #2b313c;
-        --link-color: #7eb6f2;
-        --accent-color: #7eb6f2;
-        --accent-soft: rgba(126, 182, 242, 0.12);
-        --shadow-color: rgba(0, 0, 0, 0.48);
+        --bg-primary: #171918;
+        --bg-secondary: #202321;
+        --nav-bg: rgba(23, 25, 24, 0.88);
+        --panel-bg: rgba(30, 34, 32, 0.94);
+        --text-primary: #ecebe6;
+        --text-secondary: #9fa6a1;
+        --border-color: #2f3431;
+        --link-color: #6bc4ad;
+        --link-hover: #8fd8c5;
+        --accent-color: #6bc4ad;
+        --accent-soft: rgba(107, 196, 173, 0.13);
+        --shadow-color: rgba(0, 0, 0, 0.45);
         --accent-green: var(--accent-color);
         --h-title-color: var(--accent-color);
     }

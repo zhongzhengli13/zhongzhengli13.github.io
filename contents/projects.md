@@ -70,16 +70,4 @@
       </dl></details>
     </div>
   </article>
-  <article class="research-entry research-entry--oss" id="g1-perceptive-sim2sim">
-    <div class="research-copy">
-      <div class="research-oss-header">
-        <h3>G1-Perceptive-Sim2Sim</h3>
-        <span class="research-badge">开源项目</span>
-      </div>
-      <p>面向宇树 G1 人形机器人的 MuJoCo Sim2Sim 验证示例，可配合 Instinct 流程快速迁移并测试感知运动策略。</p>
-      <div class="research-links">
-        <a href="https://github.com/zhongzhengli13/G1-Perceptive-Sim2Sim" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
-      </div>
-    </div>
-  </article>
 </div>
