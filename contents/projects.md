@@ -42,7 +42,7 @@
       </div>
       <details class="academic-details"><summary>项目说明</summary><dl>
         <div><dt>方法</dt><dd>以强化学习训练运动控制策略，融合环境感知，并通过真机部署与调试迭代策略。</dd></div>
-        <div><dt>个人贡献</dt><dd>负责从策略训练到真机部署与调试的完整流程。真机调试初期获得协助，后续调试与迭代由我独立完成。</dd></div>
+        <div><dt>个人贡献</dt><dd>负责从策略训练到真机部署与调试的完整流程。真机调试初期获得协助，后续调试与迭代由我独立完成。我的贡献占 99%。</dd></div>
         <div><dt>演示说明</dt><dd>多地形视频展示连续地形切换（视频简介注明样机腿部硬件状态会造成一定晃动和偏移）；楼梯视频展示台阶落脚与上下楼平衡。</dd></div>
       </dl><p class="research-direct-links"><a href="https://www.bilibili.com/video/BV1Xubj6GEFr/" target="_blank" rel="noopener noreferrer">多地形视频 ↗</a><a href="https://www.bilibili.com/video/BV1Eh8X6oEHT/" target="_blank" rel="noopener noreferrer">楼梯视频 ↗</a></p></details>
     </div>

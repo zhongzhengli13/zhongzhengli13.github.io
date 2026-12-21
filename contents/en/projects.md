@@ -42,7 +42,7 @@
       </div>
       <details class="academic-details"><summary>Details</summary><dl>
         <div><dt>Approach</dt><dd>Train locomotion policies with reinforcement learning, integrate perception, and iterate through deployment and debugging on the real robot.</dd></div>
-        <div><dt>My contribution</dt><dd>I carried out the full workflow from policy training to real-robot deployment and debugging. I received assistance during the initial debugging stage and independently handled subsequent debugging and iterations.</dd></div>
+        <div><dt>My contribution</dt><dd>I carried out the full workflow from policy training to real-robot deployment and debugging. I received assistance during the initial debugging stage and independently handled subsequent debugging and iterations. I contributed 99% of the work.</dd></div>
         <div><dt>Demo notes</dt><dd>The multi-terrain video shows continuous terrain transitions (as noted in the video description, a hardware leg issue introduces slight wobble and drift). The stair video demonstrates foot placement and balance during ascent and descent.</dd></div>
       </dl><p class="research-direct-links"><a href="https://www.bilibili.com/video/BV1Xubj6GEFr/" target="_blank" rel="noopener noreferrer">Multi-terrain video ↗</a><a href="https://www.bilibili.com/video/BV1Eh8X6oEHT/" target="_blank" rel="noopener noreferrer">Stair video ↗</a></p></details>
     </div>
