@@ -51,14 +51,14 @@
     <figure class="research-figure">
       <div class="research-stills">
         <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="人形机器人感知梅花桩" aria-label="播放人形机器人感知梅花桩实机测试视频">
-          <img src="static/assets/img/research/stepping-piles-bilibili.jpg" width="960" height="540" alt="人形机器人在 MuJoCo 仿真中踏上蓝色和橙色的梅花桩" loading="lazy" decoding="async">
+          <img src="static/assets/img/research/stepping-piles-real.jpg" width="1080" height="607" alt="双足机器人踩在木质梅花桩上" loading="lazy" decoding="async">
         </button>
       </div>
-      <figcaption>梅花桩 MuJoCo 仿真，B 站视频封面</figcaption>
+      <figcaption>梅花桩实机测试，B 站视频封面</figcaption>
     </figure>
     <div class="research-copy">
       <h3>人形机器人感知梅花桩</h3>
-      <p>在 MuJoCo 中开展感知梅花桩任务，探索人形机器人如何利用桩体位置信息，在有限的支撑面上准确落脚、保持平衡。</p>
+      <p>开展人形机器人感知梅花桩的仿真与实机测试，探索如何利用桩体位置信息，在有限的支撑面上准确落脚、保持平衡。</p>
       <div class="research-links">
         <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="人形机器人感知梅花桩">观看实机测试视频</button>
         <a href="https://www.bilibili.com/video/BV15yCXzKEjh/" target="_blank" rel="noopener noreferrer">B 站原视频 ↗</a>

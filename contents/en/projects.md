@@ -51,14 +51,14 @@
     <figure class="research-figure">
       <div class="research-stills">
         <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Stepping Stones" aria-label="Play the stepping-stone test on the physical robot">
-          <img src="static/assets/img/research/stepping-piles-bilibili.jpg" width="960" height="540" alt="Humanoid robot stepping across blue and orange stepping stones in MuJoCo simulation" loading="lazy" decoding="async">
+          <img src="static/assets/img/research/stepping-piles-real.jpg" width="1080" height="607" alt="Bipedal robot stepping onto wooden stepping stones" loading="lazy" decoding="async">
         </button>
       </div>
-      <figcaption>Stepping-stones simulation in MuJoCo, Bilibili video cover</figcaption>
+      <figcaption>Real-robot stepping-stone test, Bilibili video cover</figcaption>
     </figure>
     <div class="research-copy">
       <h3>Perception-Guided Stepping Stones</h3>
-      <p>I use MuJoCo to study how a humanoid robot can leverage stepping-stone positions to place its feet accurately and maintain balance on narrow support surfaces.</p>
+      <p>I study how a humanoid robot uses stepping-stone positions to place its feet accurately and maintain balance on narrow support surfaces, with tests in MuJoCo and on the physical robot.</p>
       <div class="research-links">
         <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Stepping Stones">Watch the real-robot test</button>
         <a href="https://www.bilibili.com/video/BV15yCXzKEjh/" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
