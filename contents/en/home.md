@@ -1,5 +1,5 @@
 <p>I am a master's student at Shandong University. I received my bachelor's degree in Computer Science and Technology from Inner Mongolia Agricultural University.</p>
-<p>My research focuses on perception and locomotion control for humanoid robots. I study how to integrate terrain perception into reinforcement learning policies so robots can adapt their gait to changing environments and walk stably over challenging terrain. I also study how to transfer locomotion policies from simulation to real robots, where I test their stability and ability to adapt to different terrain.</p>
+<p>My research focuses on perceptive humanoid locomotion and sim-to-real transfer. I aim to use reinforcement learning to enable humanoid robots to perform a range of whole-body skills autonomously and reliably in complex environments. My current work integrates terrain perception into locomotion policies and evaluates their stability and adaptability on physical robots.</p>
 <div class="academic-links" aria-label="Contact and profiles">
   <a href="https://github.com/zhongzhengli13" target="_blank" rel="noopener">GitHub</a>
   <a href="https://space.bilibili.com/519084825" target="_blank" rel="noopener">Bilibili</a>
