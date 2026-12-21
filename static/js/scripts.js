@@ -280,8 +280,12 @@ function initResearchVideos() {
         document.body.style.overflow = previousOverflow;
     });
     document.addEventListener('click', event => {
-        const button = event.target.closest('[data-research-video]');
-        if (!button || dialog.open) return;
+        const trigger = event.target.closest('[data-research-video], [data-play-research-cover]');
+        if (!trigger || dialog.open) return;
+        const button = trigger.hasAttribute('data-play-research-cover')
+            ? trigger.closest('.research-entry')?.querySelector('[data-research-cover]:not([hidden]) [data-research-video]')
+            : trigger;
+        if (!button) return;
         const bvid = button.dataset.researchVideo;
         if (!/^BV[0-9A-Za-z]{10}$/.test(bvid)) return;
         const title = button.dataset.videoTitle;

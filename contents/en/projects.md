@@ -21,8 +21,11 @@
       </div>
     </div>
     <div class="research-copy">
-      <h3>Perception-Integrated Bipedal Locomotion</h3>
+      <h3>Perception-Integrated Humanoid Locomotion</h3>
       <p>I study depth-perception-based reinforcement learning for locomotion control on the Unitree G1 humanoid robot. I completed the full workflow from simulation training and Sim2Sim validation to Sim2Real deployment, enabling the robot to adapt to complex terrain and climb and descend stairs.</p>
+      <div class="research-links">
+        <button type="button" data-play-research-cover>Watch demo video</button>
+      </div>
       <details class="academic-details"><summary>Details</summary><dl>
         <div><dt>Approach</dt><dd>Train locomotion policies with reinforcement learning, integrate perception, and iterate through deployment and debugging on the real robot.</dd></div>
         <div><dt>My contribution</dt><dd>I independently handled policy training, deployment on the physical robot, and subsequent debugging and iteration.</dd></div>
@@ -33,17 +36,17 @@
   <article class="research-entry" id="perceptive-box-traversal">
     <figure class="research-figure">
       <div class="research-stills">
-        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a bipedal robot" aria-label="Play the bipedal box traversal test video">
+        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a humanoid robot" aria-label="Play the humanoid box traversal test video">
           <img src="static/assets/img/research/box-traversal.jpg" width="852" height="480" alt="A bipedal robot using its arms for support as it traverses two adjacent boxes" loading="lazy" decoding="async">
         </button>
       </div>
       <figcaption>Box traversal test, frame from my video</figcaption>
     </figure>
     <div class="research-copy">
-      <h3>Perceptive Box Traversal with a Bipedal Robot</h3>
+      <h3>Perceptive Box Traversal with a Humanoid Robot</h3>
       <p>I am testing perception and locomotion control for a bipedal robot to traverse box obstacles. This project is currently in the testing stage.</p>
       <div class="research-links">
-        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a bipedal robot">Watch test video</button>
+        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a humanoid robot">Watch test video</button>
         <a href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
       </div>
       <details class="academic-details"><summary>Details</summary><dl>
@@ -55,17 +58,17 @@
   <article class="research-entry">
     <figure class="research-figure">
       <div class="research-stills">
-        <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Stepping Stones" aria-label="Play the stepping-stone test on the physical robot">
+        <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Humanoid Locomotion on Stepping Stones" aria-label="Play the stepping-stone test on the physical robot">
           <img src="static/assets/img/research/stepping-piles-real.jpg" width="1080" height="607" alt="Bipedal robot stepping onto wooden stepping stones" loading="lazy" decoding="async">
         </button>
       </div>
       <figcaption>Real-robot stepping-stone test, Bilibili video cover</figcaption>
     </figure>
     <div class="research-copy">
-      <h3>Perception-Guided Stepping Stones</h3>
+      <h3>Perception-Guided Humanoid Locomotion on Stepping Stones</h3>
       <p>I study how a humanoid robot uses stepping-stone positions to place its feet accurately and maintain balance on narrow support surfaces, with tests in MuJoCo and on the physical robot.</p>
       <div class="research-links">
-        <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Stepping Stones">Watch the real-robot test</button>
+        <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Humanoid Locomotion on Stepping Stones">Watch the real-robot test</button>
         <a href="https://www.bilibili.com/video/BV15yCXzKEjh/" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
         <a href="https://www.xiaohongshu.com/discovery/item/6ad6e701000000002901b37f?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABjJLuYzMzWblSaQl3Y5L58JSZ1BrztBbP7JHcbGZUp6s=&amp;xsec_source=pc_share" target="_blank" rel="noopener noreferrer">Xiaohongshu demo ↗</a>
       </div>

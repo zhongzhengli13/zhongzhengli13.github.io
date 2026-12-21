@@ -21,8 +21,11 @@
       </div>
     </div>
     <div class="research-copy">
-      <h3>感知—运控融合的双足机器人</h3>
+      <h3>感知—运控融合的人形机器人</h3>
       <p>基于 Unitree G1 人形机器人，研究深度感知驱动的强化学习运动控制方法，完成从仿真训练、Sim2Sim 验证到 Sim2Real 真机部署的完整流程，实现复杂地形适应与上下楼梯运动。</p>
+      <div class="research-links">
+        <button type="button" data-play-research-cover>观看演示视频</button>
+      </div>
       <details class="academic-details"><summary>项目说明</summary><dl>
         <div><dt>方法</dt><dd>以强化学习训练运动控制策略，融合环境感知，并通过真机部署与调试迭代策略。</dd></div>
         <div><dt>个人贡献</dt><dd>独立负责策略训练、真机部署及后续调试与迭代。</dd></div>
@@ -33,17 +36,17 @@
   <article class="research-entry" id="perceptive-box-traversal">
     <figure class="research-figure">
       <div class="research-stills">
-        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="双足机器人感知翻越箱体" aria-label="播放双足机器人感知翻越箱体测试视频">
+        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="人形机器人感知翻越箱体" aria-label="播放人形机器人感知翻越箱体测试视频">
           <img src="static/assets/img/research/box-traversal.jpg" width="852" height="480" alt="双足机器人撑在两个相邻的箱体上，正在翻越箱体" loading="lazy" decoding="async">
         </button>
       </div>
       <figcaption>翻越箱体测试，视频截图</figcaption>
     </figure>
     <div class="research-copy">
-      <h3>双足机器人感知翻越箱体</h3>
+      <h3>人形机器人感知翻越箱体</h3>
       <p>围绕箱体障碍开展双足机器人感知与运动控制测试，探索机器人翻越箱体的能力。目前仍处于测试阶段。</p>
       <div class="research-links">
-        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="双足机器人感知翻越箱体">观看测试视频</button>
+        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="人形机器人感知翻越箱体">观看测试视频</button>
         <a href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">B 站原视频 ↗</a>
       </div>
       <details class="academic-details"><summary>项目说明</summary><dl>
