@@ -1,26 +1,4 @@
 <div class="research-list">
-  <article class="research-entry" id="perceptive-box-traversal">
-    <figure class="research-figure">
-      <div class="research-stills">
-        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="双足机器人感知翻越箱体" aria-label="播放双足机器人感知翻越箱体测试视频">
-          <img src="static/assets/img/research/box-traversal.jpg" width="852" height="480" alt="双足机器人撑在两个相邻的箱体上，正在翻越箱体" loading="lazy" decoding="async">
-        </button>
-      </div>
-      <figcaption>翻越箱体测试，视频截图</figcaption>
-    </figure>
-    <div class="research-copy">
-      <h3>双足机器人感知翻越箱体</h3>
-      <p>围绕箱体障碍开展双足机器人感知与运动控制测试，探索机器人翻越箱体的能力。目前仍处于测试阶段。</p>
-      <div class="research-links">
-        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="双足机器人感知翻越箱体">观看测试视频</button>
-        <a href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">B 站原视频 ↗</a>
-      </div>
-      <details class="academic-details"><summary>项目说明</summary><dl>
-        <div><dt>任务目标</dt><dd>结合环境感知信息，引导双足机器人在较高箱体障碍前完成攀爬与翻越动作。</dd></div>
-        <div><dt>当前进展</dt><dd>已完成初步策略测试与实机尝试，正在持续优化翻越稳定性与动作流畅度。</dd></div>
-      </dl></details>
-    </div>
-  </article>
   <article class="research-entry">
     <div class="research-figure" data-research-covers>
       <div class="research-stills">
@@ -50,6 +28,28 @@
         <div><dt>个人贡献</dt><dd>独立负责策略训练、真机部署及后续调试与迭代。</dd></div>
         <div><dt>演示说明</dt><dd>多地形视频展示连续地形切换（视频简介注明样机腿部硬件状态会造成一定晃动和偏移）；楼梯视频展示台阶落脚与上下楼平衡。</dd></div>
       </dl><p class="research-direct-links"><a href="https://www.bilibili.com/video/BV1Xubj6GEFr/" target="_blank" rel="noopener noreferrer">多地形视频 ↗</a><a href="https://www.bilibili.com/video/BV1Eh8X6oEHT/" target="_blank" rel="noopener noreferrer">楼梯视频 ↗</a></p></details>
+    </div>
+  </article>
+  <article class="research-entry" id="perceptive-box-traversal">
+    <figure class="research-figure">
+      <div class="research-stills">
+        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="双足机器人感知翻越箱体" aria-label="播放双足机器人感知翻越箱体测试视频">
+          <img src="static/assets/img/research/box-traversal.jpg" width="852" height="480" alt="双足机器人撑在两个相邻的箱体上，正在翻越箱体" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <figcaption>翻越箱体测试，视频截图</figcaption>
+    </figure>
+    <div class="research-copy">
+      <h3>双足机器人感知翻越箱体</h3>
+      <p>围绕箱体障碍开展双足机器人感知与运动控制测试，探索机器人翻越箱体的能力。目前仍处于测试阶段。</p>
+      <div class="research-links">
+        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="双足机器人感知翻越箱体">观看测试视频</button>
+        <a href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">B 站原视频 ↗</a>
+      </div>
+      <details class="academic-details"><summary>项目说明</summary><dl>
+        <div><dt>任务目标</dt><dd>结合环境感知信息，引导双足机器人在较高箱体障碍前完成攀爬与翻越动作。</dd></div>
+        <div><dt>当前进展</dt><dd>已完成初步策略测试与实机尝试，正在持续优化翻越稳定性与动作流畅度。</dd></div>
+      </dl></details>
     </div>
   </article>
   <article class="research-entry">

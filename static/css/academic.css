@@ -354,14 +354,14 @@
 .research-cover-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 10px;
+    gap: 4px 16px;
+    margin-top: 4px;
 }
 
 .research-cover-options button {
-    padding: 6px 12px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
     background: transparent;
     color: var(--text-secondary);
     font: inherit;
@@ -369,10 +369,11 @@
     cursor: pointer;
 }
 
+.research-cover-options button:hover,
 .research-cover-options button[aria-pressed="true"] {
-    border-color: var(--accent-color);
     color: var(--link-color);
-    background: var(--bg-secondary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 .research-figure {

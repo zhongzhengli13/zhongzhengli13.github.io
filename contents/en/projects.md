@@ -1,26 +1,4 @@
 <div class="research-list">
-  <article class="research-entry" id="perceptive-box-traversal">
-    <figure class="research-figure">
-      <div class="research-stills">
-        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a bipedal robot" aria-label="Play the bipedal box traversal test video">
-          <img src="static/assets/img/research/box-traversal.jpg" width="852" height="480" alt="A bipedal robot using its arms for support as it traverses two adjacent boxes" loading="lazy" decoding="async">
-        </button>
-      </div>
-      <figcaption>Box traversal test, frame from my video</figcaption>
-    </figure>
-    <div class="research-copy">
-      <h3>Perceptive Box Traversal with a Bipedal Robot</h3>
-      <p>I am testing perception and locomotion control for a bipedal robot to traverse box obstacles. This project is currently in the testing stage.</p>
-      <div class="research-links">
-        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a bipedal robot">Watch test video</button>
-        <a href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
-      </div>
-      <details class="academic-details"><summary>Details</summary><dl>
-        <div><dt>Objective</dt><dd>Combine terrain perception with locomotion control so a bipedal robot can climb over and traverse elevated box obstacles.</dd></div>
-        <div><dt>Current progress</dt><dd>Initial policy tests and hardware trials are underway, with ongoing work on traversal stability and motion smoothness.</dd></div>
-      </dl></details>
-    </div>
-  </article>
   <article class="research-entry">
     <div class="research-figure" data-research-covers>
       <div class="research-stills">
@@ -50,6 +28,28 @@
         <div><dt>My contribution</dt><dd>I independently handled policy training, deployment on the physical robot, and subsequent debugging and iteration.</dd></div>
         <div><dt>Demo notes</dt><dd>The multi-terrain video shows continuous terrain transitions (as noted in the video description, a hardware leg issue introduces slight wobble and drift). The stair video demonstrates foot placement and balance during ascent and descent.</dd></div>
       </dl><p class="research-direct-links"><a href="https://www.bilibili.com/video/BV1Xubj6GEFr/" target="_blank" rel="noopener noreferrer">Multi-terrain video ↗</a><a href="https://www.bilibili.com/video/BV1Eh8X6oEHT/" target="_blank" rel="noopener noreferrer">Stair video ↗</a></p></details>
+    </div>
+  </article>
+  <article class="research-entry" id="perceptive-box-traversal">
+    <figure class="research-figure">
+      <div class="research-stills">
+        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a bipedal robot" aria-label="Play the bipedal box traversal test video">
+          <img src="static/assets/img/research/box-traversal.jpg" width="852" height="480" alt="A bipedal robot using its arms for support as it traverses two adjacent boxes" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <figcaption>Box traversal test, frame from my video</figcaption>
+    </figure>
+    <div class="research-copy">
+      <h3>Perceptive Box Traversal with a Bipedal Robot</h3>
+      <p>I am testing perception and locomotion control for a bipedal robot to traverse box obstacles. This project is currently in the testing stage.</p>
+      <div class="research-links">
+        <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a bipedal robot">Watch test video</button>
+        <a href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
+      </div>
+      <details class="academic-details"><summary>Details</summary><dl>
+        <div><dt>Objective</dt><dd>Combine terrain perception with locomotion control so a bipedal robot can climb over and traverse elevated box obstacles.</dd></div>
+        <div><dt>Current progress</dt><dd>Initial policy tests and hardware trials are underway, with ongoing work on traversal stability and motion smoothness.</dd></div>
+      </dl></details>
     </div>
   </article>
   <article class="research-entry">
