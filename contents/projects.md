@@ -21,25 +21,16 @@
       </dl></details>
     </div>
   </article>
-  <article class="research-entry research-entry--switchable">
-    <div class="research-copy">
-      <h3>感知—运控融合的双足机器人</h3>
-      <p>基于 Unitree G1 人形机器人，研究深度感知驱动的强化学习运动控制方法，完成从仿真训练、Sim2Sim 验证到 Sim2Real 真机部署的完整流程，实现复杂地形适应与上下楼梯运动。</p>
-      <details class="academic-details"><summary>项目说明</summary><dl>
-        <div><dt>方法</dt><dd>以强化学习训练运动控制策略，融合环境感知，并通过真机部署与调试迭代策略。</dd></div>
-        <div><dt>个人贡献</dt><dd>独立负责策略训练、真机部署及后续调试与迭代。</dd></div>
-        <div><dt>演示说明</dt><dd>多地形视频展示连续地形切换（视频简介注明样机腿部硬件状态会造成一定晃动和偏移）；楼梯视频展示台阶落脚与上下楼平衡。</dd></div>
-      </dl><p class="research-direct-links"><a href="https://www.bilibili.com/video/BV1Xubj6GEFr/" target="_blank" rel="noopener noreferrer">多地形视频 ↗</a><a href="https://www.bilibili.com/video/BV1Eh8X6oEHT/" target="_blank" rel="noopener noreferrer">楼梯视频 ↗</a></p></details>
-    </div>
-    <div class="research-covers" data-research-covers>
+  <article class="research-entry">
+    <div class="research-figure" data-research-covers>
       <div class="research-stills">
-        <figure class="research-figure" data-research-cover="terrain">
+        <figure data-research-cover="terrain">
           <button type="button" data-research-video="BV1Xubj6GEFr" data-video-title="多地形感知一镜到底" aria-label="播放多地形感知行走演示视频">
             <img src="static/assets/img/research/terrain-walking.jpg" width="640" height="360" alt="多地形行走视频截图，双足机器人站在实验平台边缘" loading="lazy" decoding="async">
           </button>
           <figcaption>室内多地形行走测试</figcaption>
         </figure>
-        <figure class="research-figure" data-research-cover="stairs" hidden>
+        <figure data-research-cover="stairs" hidden>
           <button type="button" data-research-video="BV1Eh8X6oEHT" data-video-title="真机上下楼梯" aria-label="播放真机上下楼梯演示视频">
             <img src="static/assets/img/research/stair-walking.jpg" width="640" height="360" alt="上下楼梯视频截图，双足机器人迈上室外台阶" loading="lazy" decoding="async">
           </button>
@@ -50,6 +41,15 @@
         <button type="button" data-select-research-cover="terrain" aria-pressed="true">多地形</button>
         <button type="button" data-select-research-cover="stairs" aria-pressed="false">上下楼梯</button>
       </div>
+    </div>
+    <div class="research-copy">
+      <h3>感知—运控融合的双足机器人</h3>
+      <p>基于 Unitree G1 人形机器人，研究深度感知驱动的强化学习运动控制方法，完成从仿真训练、Sim2Sim 验证到 Sim2Real 真机部署的完整流程，实现复杂地形适应与上下楼梯运动。</p>
+      <details class="academic-details"><summary>项目说明</summary><dl>
+        <div><dt>方法</dt><dd>以强化学习训练运动控制策略，融合环境感知，并通过真机部署与调试迭代策略。</dd></div>
+        <div><dt>个人贡献</dt><dd>独立负责策略训练、真机部署及后续调试与迭代。</dd></div>
+        <div><dt>演示说明</dt><dd>多地形视频展示连续地形切换（视频简介注明样机腿部硬件状态会造成一定晃动和偏移）；楼梯视频展示台阶落脚与上下楼平衡。</dd></div>
+      </dl><p class="research-direct-links"><a href="https://www.bilibili.com/video/BV1Xubj6GEFr/" target="_blank" rel="noopener noreferrer">多地形视频 ↗</a><a href="https://www.bilibili.com/video/BV1Eh8X6oEHT/" target="_blank" rel="noopener noreferrer">楼梯视频 ↗</a></p></details>
     </div>
   </article>
   <article class="research-entry">

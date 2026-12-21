@@ -21,25 +21,16 @@
       </dl></details>
     </div>
   </article>
-  <article class="research-entry research-entry--switchable">
-    <div class="research-copy">
-      <h3>Perception-Integrated Bipedal Locomotion</h3>
-      <p>I study depth-perception-based reinforcement learning for locomotion control on the Unitree G1 humanoid robot. I completed the full workflow from simulation training and Sim2Sim validation to Sim2Real deployment, enabling the robot to adapt to complex terrain and climb and descend stairs.</p>
-      <details class="academic-details"><summary>Details</summary><dl>
-        <div><dt>Approach</dt><dd>Train locomotion policies with reinforcement learning, integrate perception, and iterate through deployment and debugging on the real robot.</dd></div>
-        <div><dt>My contribution</dt><dd>I independently handled policy training, deployment on the physical robot, and subsequent debugging and iteration.</dd></div>
-        <div><dt>Demo notes</dt><dd>The multi-terrain video shows continuous terrain transitions (as noted in the video description, a hardware leg issue introduces slight wobble and drift). The stair video demonstrates foot placement and balance during ascent and descent.</dd></div>
-      </dl><p class="research-direct-links"><a href="https://www.bilibili.com/video/BV1Xubj6GEFr/" target="_blank" rel="noopener noreferrer">Multi-terrain video ↗</a><a href="https://www.bilibili.com/video/BV1Eh8X6oEHT/" target="_blank" rel="noopener noreferrer">Stair video ↗</a></p></details>
-    </div>
-    <div class="research-covers" data-research-covers>
+  <article class="research-entry">
+    <div class="research-figure" data-research-covers>
       <div class="research-stills">
-        <figure class="research-figure" data-research-cover="terrain">
+        <figure data-research-cover="terrain">
           <button type="button" data-research-video="BV1Xubj6GEFr" data-video-title="Perceptive locomotion across multiple terrains" aria-label="Play the multi-terrain perceptive locomotion video">
             <img src="static/assets/img/research/terrain-walking.jpg" width="640" height="360" alt="Video frame of the bipedal robot walking on indoor terrain platforms" loading="lazy" decoding="async">
           </button>
           <figcaption>Indoor multi-terrain walking test</figcaption>
         </figure>
-        <figure class="research-figure" data-research-cover="stairs" hidden>
+        <figure data-research-cover="stairs" hidden>
           <button type="button" data-research-video="BV1Eh8X6oEHT" data-video-title="Real-robot stair ascent and descent" aria-label="Play the real-robot stair ascent and descent video">
             <img src="static/assets/img/research/stair-walking.jpg" width="640" height="360" alt="Video frame of the bipedal robot stepping onto outdoor stairs" loading="lazy" decoding="async">
           </button>
@@ -50,6 +41,15 @@
         <button type="button" data-select-research-cover="terrain" aria-pressed="true">Multi-terrain</button>
         <button type="button" data-select-research-cover="stairs" aria-pressed="false">Stairs</button>
       </div>
+    </div>
+    <div class="research-copy">
+      <h3>Perception-Integrated Bipedal Locomotion</h3>
+      <p>I study depth-perception-based reinforcement learning for locomotion control on the Unitree G1 humanoid robot. I completed the full workflow from simulation training and Sim2Sim validation to Sim2Real deployment, enabling the robot to adapt to complex terrain and climb and descend stairs.</p>
+      <details class="academic-details"><summary>Details</summary><dl>
+        <div><dt>Approach</dt><dd>Train locomotion policies with reinforcement learning, integrate perception, and iterate through deployment and debugging on the real robot.</dd></div>
+        <div><dt>My contribution</dt><dd>I independently handled policy training, deployment on the physical robot, and subsequent debugging and iteration.</dd></div>
+        <div><dt>Demo notes</dt><dd>The multi-terrain video shows continuous terrain transitions (as noted in the video description, a hardware leg issue introduces slight wobble and drift). The stair video demonstrates foot placement and balance during ascent and descent.</dd></div>
+      </dl><p class="research-direct-links"><a href="https://www.bilibili.com/video/BV1Xubj6GEFr/" target="_blank" rel="noopener noreferrer">Multi-terrain video ↗</a><a href="https://www.bilibili.com/video/BV1Eh8X6oEHT/" target="_blank" rel="noopener noreferrer">Stair video ↗</a></p></details>
     </div>
   </article>
   <article class="research-entry">

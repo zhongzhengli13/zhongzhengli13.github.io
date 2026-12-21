@@ -341,31 +341,14 @@
 /* Research projects */
 .research-list {
     display: grid;
-    gap: 34px;
+    gap: 38px;
 }
 
 .research-entry {
     display: grid;
-    grid-template-columns: 256px minmax(0, 1fr);
+    grid-template-columns: 268px minmax(0, 1fr);
     gap: 30px;
     align-items: start;
-}
-
-.research-entry.research-entry--switchable {
-    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-}
-
-.research-covers .research-stills {
-    grid-template-columns: minmax(0, 1fr);
-}
-
-.research-covers .research-stills button {
-    aspect-ratio: 16 / 9;
-}
-
-.research-covers .research-stills img {
-    height: 100%;
-    object-fit: cover;
 }
 
 .research-cover-options {
@@ -398,17 +381,18 @@
 
 .research-stills {
     display: grid;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
 }
 
-.research-stills > :only-child {
-    grid-column: 1 / -1;
+.research-stills > figure {
+    margin: 0;
 }
 
 .research-stills button {
     position: relative;
     display: block;
     width: 100%;
+    aspect-ratio: 16 / 9;
     padding: 0;
     border: 1px solid var(--border-color);
     border-radius: 6px;
@@ -420,7 +404,8 @@
 .research-stills img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     transition: transform 0.28s ease;
 }
 
@@ -469,6 +454,7 @@
     font-size: 20px;
     font-weight: 500;
     line-height: 1.45;
+    text-align: left;
 }
 
 .research-copy > p {
@@ -961,11 +947,6 @@ button.timeline-link {
         font-size: 18px;
     }
 
-    .research-entry {
-        grid-template-columns: 206px minmax(0, 1fr);
-        gap: 24px;
-    }
-
     .experience-grid {
         gap: 30px;
     }
@@ -1042,24 +1023,14 @@ button.timeline-link {
         font-size: 23px;
     }
 
-    .research-list {
-        gap: 30px;
-    }
-
-    .research-entry,
-    .research-entry.research-entry--switchable {
-        grid-template-columns: 1fr;
+    .research-entry {
+        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
     }
 
     .research-figure {
-        max-width: none;
+        width: min(100%, 268px);
         margin: 0;
-    }
-
-    .research-stills {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
     }
 
     .paper-entry {
