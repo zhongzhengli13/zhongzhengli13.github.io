@@ -351,6 +351,24 @@
     align-items: start;
 }
 
+.research-entry.research-entry--paired {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+}
+
+.research-entry--paired .research-stills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.research-entry--paired .research-stills button {
+    aspect-ratio: 16 / 9;
+}
+
+.research-entry--paired .research-stills img {
+    height: 100%;
+    object-fit: cover;
+}
+
 .research-figure {
     margin: 4px 0 0;
 }
@@ -1005,7 +1023,8 @@ button.timeline-link {
         gap: 30px;
     }
 
-    .research-entry {
+    .research-entry,
+    .research-entry.research-entry--paired {
         grid-template-columns: 1fr;
         gap: 16px;
     }
