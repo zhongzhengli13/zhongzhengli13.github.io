@@ -50,7 +50,7 @@
   <article class="research-entry">
     <figure class="research-figure">
       <div class="research-stills">
-        <button type="button" data-research-video="BV13v1VzdEzj" data-video-title="Perception-Guided Stepping Stones" aria-label="Play the stepping-stones simulation video">
+        <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Stepping Stones" aria-label="Play the stepping-stone test on the physical robot">
           <img src="static/assets/img/research/stepping-piles-bilibili.jpg" width="960" height="540" alt="Humanoid robot stepping across blue and orange stepping stones in MuJoCo simulation" loading="lazy" decoding="async">
         </button>
       </div>
@@ -60,13 +60,13 @@
       <h3>Perception-Guided Stepping Stones</h3>
       <p>I use MuJoCo to study how a humanoid robot can leverage stepping-stone positions to place its feet accurately and maintain balance on narrow support surfaces.</p>
       <div class="research-links">
-        <button type="button" data-research-video="BV13v1VzdEzj" data-video-title="Perception-Guided Stepping Stones">Watch simulation video</button>
-        <a href="https://www.bilibili.com/video/BV13v1VzdEzj/" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
+        <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Stepping Stones">Watch the real-robot test</button>
+        <a href="https://www.bilibili.com/video/BV15yCXzKEjh/" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
         <a href="https://www.xiaohongshu.com/discovery/item/6ad6e701000000002901b37f?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABjJLuYzMzWblSaQl3Y5L58JSZ1BrztBbP7JHcbGZUp6s=&amp;xsec_source=pc_share" target="_blank" rel="noopener noreferrer">Xiaohongshu demo ↗</a>
       </div>
       <details class="academic-details"><summary>Details</summary><dl>
         <div><dt>Task setup</dt><dd>The robot adapts its footholds based on stepping-stone positions and transitions cleanly from one stone to the next.</dd></div>
-        <div><dt>Current progress</dt><dd>Simulation tests focus on foothold accuracy and balance during step transitions.</dd></div>
+        <div><dt>Current progress</dt><dd>Testing has progressed to the physical robot. The video shows foot placement and transitions between stepping stones.</dd></div>
       </dl></details>
     </div>
   </article>
