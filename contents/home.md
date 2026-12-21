@@ -1,5 +1,5 @@
 <p>我目前在山东大学攻读硕士学位，本科毕业于内蒙古农业大学计算机科学与技术专业。</p>
-<p>我的研究聚焦人形机器人的感知运动控制与仿真到真机迁移，目标是通过强化学习，让机器人在复杂环境中自主、稳健地完成多种全身运动。我目前将地形感知融入行走策略，并通过真机实验验证策略的稳定性与地形适应能力。</p>
+<p>我的研究聚焦<strong>人形机器人的感知运动控制</strong>与<strong>仿真到真机迁移</strong>，目标是通过强化学习，让机器人在复杂环境中自主、稳健地完成多种全身运动。我目前将地形感知融入行走策略，并通过真机实验验证策略的稳定性与地形适应能力。</p>
 <div class="academic-links" aria-label="联系与个人资料">
   <a href="https://github.com/zhongzhengli13" target="_blank" rel="noopener">GitHub</a>
   <a href="https://space.bilibili.com/519084825" target="_blank" rel="noopener">Bilibili</a>
