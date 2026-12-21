@@ -35,14 +35,14 @@
     </figure>
     <div class="research-copy">
       <h3>感知—运控融合的双足机器人</h3>
-      <p>以强化学习训练双足机器人运动策略，结合环境感知，在真机上测试多地形行走和上下楼梯。</p>
+      <p>基于 Unitree G1 人形机器人，研究深度感知驱动的强化学习运动控制方法，完成从仿真训练、Sim2Sim 验证到 Sim2Real 真机部署的完整流程，实现复杂地形适应与上下楼梯运动。</p>
       <div class="research-links">
         <button type="button" data-research-video="BV1Xubj6GEFr" data-video-title="多地形感知一镜到底">多地形演示</button>
         <button type="button" data-research-video="BV1Eh8X6oEHT" data-video-title="真机上下楼梯">真机上下楼梯</button>
       </div>
       <details class="academic-details"><summary>项目说明</summary><dl>
         <div><dt>方法</dt><dd>以强化学习训练运动控制策略，融合环境感知，并通过真机部署与调试迭代策略。</dd></div>
-        <div><dt>个人贡献</dt><dd>负责从策略训练到真机部署与调试的完整流程。真机调试初期获得协助，后续调试与迭代由我独立完成。贡献占比99%</dd></div>
+        <div><dt>个人贡献</dt><dd>独立负责策略训练、真机部署及后续调试与迭代。</dd></div>
         <div><dt>演示说明</dt><dd>多地形视频展示连续地形切换（视频简介注明样机腿部硬件状态会造成一定晃动和偏移）；楼梯视频展示台阶落脚与上下楼平衡。</dd></div>
       </dl><p class="research-direct-links"><a href="https://www.bilibili.com/video/BV1Xubj6GEFr/" target="_blank" rel="noopener noreferrer">多地形视频 ↗</a><a href="https://www.bilibili.com/video/BV1Eh8X6oEHT/" target="_blank" rel="noopener noreferrer">楼梯视频 ↗</a></p></details>
     </div>
