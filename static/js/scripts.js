@@ -300,6 +300,22 @@ function initResearchVideos() {
     });
 }
 
+function initResearchCoverSwitches() {
+    document.addEventListener('click', event => {
+        const button = event.target.closest('[data-select-research-cover]');
+        const gallery = button?.closest('[data-research-covers]');
+        if (!gallery) return;
+
+        const selected = button.dataset.selectResearchCover;
+        gallery.querySelectorAll('[data-research-cover]').forEach(cover => {
+            cover.hidden = cover.dataset.researchCover !== selected;
+        });
+        gallery.querySelectorAll('[data-select-research-cover]').forEach(option => {
+            option.setAttribute('aria-pressed', String(option === button));
+        });
+    });
+}
+
 function initVisitorMap() {
     const details = document.getElementById('visitor-map-details');
     const slot = document.getElementById('visitor-map-slot');
@@ -465,6 +481,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     initResponsiveNav();
     initResearchVideos();
+    initResearchCoverSwitches();
     initVisitorMap();
     const yearEl = document.getElementById('copyright-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();

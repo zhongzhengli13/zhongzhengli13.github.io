@@ -351,22 +351,45 @@
     align-items: start;
 }
 
-.research-entry.research-entry--paired {
+.research-entry.research-entry--switchable {
     grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
 }
 
-.research-entry--paired .research-stills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+.research-covers .research-stills {
+    grid-template-columns: minmax(0, 1fr);
 }
 
-.research-entry--paired .research-stills button {
+.research-covers .research-stills button {
     aspect-ratio: 16 / 9;
 }
 
-.research-entry--paired .research-stills img {
+.research-covers .research-stills img {
     height: 100%;
     object-fit: cover;
+}
+
+.research-cover-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.research-cover-options button {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.research-cover-options button[aria-pressed="true"] {
+    border-color: var(--accent-color);
+    color: var(--link-color);
+    background: var(--bg-secondary);
 }
 
 .research-figure {
@@ -1024,7 +1047,7 @@ button.timeline-link {
     }
 
     .research-entry,
-    .research-entry.research-entry--paired {
+    .research-entry.research-entry--switchable {
         grid-template-columns: 1fr;
         gap: 16px;
     }
