@@ -15,8 +15,8 @@ const i18n = {
         'awards-subtitle': '教育与荣誉',
         'skip-content': '跳到正文',
         'affiliation': '硕士研究生 · 山东大学',
-        'portrait-caption': '泰山机器人比赛 · 2026',
-        'portrait-alt': '李中政与人形机器人在泰山机器人比赛现场合影',
+        'portrait-caption': '计算机与人工智能学院',
+        'portrait-alt': '李中政在计算机与人工智能学院楼前',
         'visitor-map': '访客足迹',
         'video-source': '在 B 站打开 ↗'
     },
@@ -36,8 +36,8 @@ const i18n = {
         'awards-subtitle': 'Education & honors',
         'skip-content': 'Skip to content',
         'affiliation': "Master's student · Shandong University",
-        'portrait-caption': 'Mount Tai robot competition · 2026',
-        'portrait-alt': 'Zhongzheng Li with a humanoid robot at the Mount Tai competition',
+        'portrait-caption': 'College of Computing and AI',
+        'portrait-alt': 'Zhongzheng Li outside the College of Computing and AI',
         'visitor-map': 'Visitor map',
         'video-source': 'Open on Bilibili ↗'
     }
