@@ -324,22 +324,6 @@ function initResearchCoverSwitches() {
     });
 }
 
-function initVisitorMap() {
-    const details = document.getElementById('visitor-map-details');
-    const slot = document.getElementById('visitor-map-slot');
-    if (!details || !slot) return;
-    let loaded = false;
-    details.addEventListener('toggle', () => {
-        if (!details.open || loaded) return;
-        loaded = true;
-        const script = document.createElement('script');
-        script.id = 'mapmyvisitors';
-        script.src = slot.dataset.mapSrc;
-        script.async = true;
-        slot.appendChild(script);
-    });
-}
-
 function initResponsiveNav() {
     const toggler = document.getElementById('navbar-toggler');
     const menu = document.getElementById('navbarResponsive');
@@ -490,7 +474,6 @@ window.addEventListener('DOMContentLoaded', () => {
     initResponsiveNav();
     initResearchVideos();
     initResearchCoverSwitches();
-    initVisitorMap();
     const yearEl = document.getElementById('copyright-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
     renderHomeContent();
