@@ -10,6 +10,8 @@ const i18n = {
         'nav-awards': '经历',
         'nav-journal': '随笔',
         'projects-subtitle': '研究项目',
+        'open-source-subtitle': '开源项目',
+        'open-source-description': '面向 Unitree G1 人形机器人的 MuJoCo Sim2Sim 验证工具，可运行已有的 ONNX 感知运动策略，并支持接入深度感知编码器。',
         'news-subtitle': '近期动态',
         'publications-subtitle': '论文',
         'awards-subtitle': '教育与荣誉',
@@ -30,6 +32,8 @@ const i18n = {
         'nav-awards': 'Background',
         'nav-journal': 'Journal',
         'projects-subtitle': 'Research',
+        'open-source-subtitle': 'Selected Open Source',
+        'open-source-description': 'A MuJoCo Sim2Sim tool for validating perceptive locomotion policies for the Unitree G1 humanoid. It runs existing ONNX policies and supports a depth perception encoder.',
         'news-subtitle': 'Recent news',
         'publications-subtitle': 'Publications',
         'awards-subtitle': 'Education & honors',
@@ -320,6 +324,26 @@ function initResearchCoverSwitches() {
     });
 }
 
+async function loadOpenSourceCounts() {
+    const repo = document.querySelector('[data-github-repo]');
+    if (!repo) return;
+
+    try {
+        const response = await fetch(`https://api.github.com/repos${new URL(repo.href).pathname}`, {
+            signal: AbortSignal.timeout(5000)
+        });
+        if (!response.ok) return;
+
+        const { stargazers_count: stars, forks_count: forks } = await response.json();
+        if (!Number.isInteger(stars) || !Number.isInteger(forks) || stars < 0 || forks < 0) return;
+
+        document.querySelector('[data-github-stars]').textContent = stars.toLocaleString();
+        document.querySelector('[data-github-forks]').textContent = forks.toLocaleString();
+    } catch {
+        // The repository link remains available if GitHub is unreachable.
+    }
+}
+
 function initVisitorMap() {
     const details = document.getElementById('visitor-map-details');
     const slot = document.getElementById('visitor-map-slot');
@@ -486,6 +510,7 @@ window.addEventListener('DOMContentLoaded', () => {
     initResponsiveNav();
     initResearchVideos();
     initResearchCoverSwitches();
+    loadOpenSourceCounts();
     initVisitorMap();
     const yearEl = document.getElementById('copyright-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();

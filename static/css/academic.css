@@ -540,6 +540,41 @@
 }
 
 /* Publications */
+.open-source-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.open-source-entry h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.open-source-entry p {
+    margin: 0 0 6px;
+}
+
+.open-source-meta,
+.open-source-counts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 14px;
+}
+
+.open-source-meta {
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.open-source-counts > span {
+    white-space: nowrap;
+}
+
 .paper-entry {
     display: grid;
     grid-template-columns: 56px minmax(0, 1fr);
