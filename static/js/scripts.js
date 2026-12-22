@@ -339,6 +339,7 @@ async function loadOpenSourceCounts() {
 
         document.querySelector('[data-github-stars]').textContent = stars.toLocaleString();
         document.querySelector('[data-github-forks]').textContent = forks.toLocaleString();
+        document.querySelector('[data-github-counts]').hidden = false;
     } catch {
         // The repository link remains available if GitHub is unreachable.
     }

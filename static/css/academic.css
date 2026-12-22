@@ -546,6 +546,20 @@
     padding: 0;
 }
 
+.open-source-entry {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.open-source-icon {
+    width: 27px;
+    height: 27px;
+    margin-top: 2px;
+    fill: currentColor;
+}
+
 .open-source-entry h3 {
     margin: 0 0 6px;
     font-size: 19px;
@@ -558,7 +572,7 @@
 }
 
 .open-source-meta,
-.open-source-counts {
+.open-source-counts:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
