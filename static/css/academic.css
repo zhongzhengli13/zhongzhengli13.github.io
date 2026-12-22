@@ -570,12 +570,6 @@
     margin: 0 0 6px;
 }
 
-.open-source-meta {
-    margin-bottom: 6px;
-    color: var(--text-secondary);
-    font-size: 15px;
-}
-
 .paper-entry {
     display: grid;
     grid-template-columns: 56px minmax(0, 1fr);
