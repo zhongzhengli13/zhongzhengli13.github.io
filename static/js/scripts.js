@@ -324,27 +324,6 @@ function initResearchCoverSwitches() {
     });
 }
 
-async function loadOpenSourceCounts() {
-    const repo = document.querySelector('[data-github-repo]');
-    if (!repo) return;
-
-    try {
-        const response = await fetch(`https://api.github.com/repos${new URL(repo.href).pathname}`, {
-            signal: AbortSignal.timeout(5000)
-        });
-        if (!response.ok) return;
-
-        const { stargazers_count: stars, forks_count: forks } = await response.json();
-        if (!Number.isInteger(stars) || !Number.isInteger(forks) || stars < 0 || forks < 0) return;
-
-        document.querySelector('[data-github-stars]').textContent = stars.toLocaleString();
-        document.querySelector('[data-github-forks]').textContent = forks.toLocaleString();
-        document.querySelector('[data-github-counts]').hidden = false;
-    } catch {
-        // The repository link remains available if GitHub is unreachable.
-    }
-}
-
 function initVisitorMap() {
     const details = document.getElementById('visitor-map-details');
     const slot = document.getElementById('visitor-map-slot');
@@ -511,7 +490,6 @@ window.addEventListener('DOMContentLoaded', () => {
     initResponsiveNav();
     initResearchVideos();
     initResearchCoverSwitches();
-    loadOpenSourceCounts();
     initVisitorMap();
     const yearEl = document.getElementById('copyright-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
