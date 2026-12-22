@@ -11,7 +11,7 @@ const i18n = {
         'nav-journal': '随笔',
         'projects-subtitle': '研究项目',
         'open-source-subtitle': '开源项目',
-        'open-source-description': '面向 Unitree G1 人形机器人的 MuJoCo Sim2Sim 验证工具，可运行已有的 ONNX 感知运动策略，并支持接入深度感知编码器。',
+        'open-source-description': '面向 Unitree G1 人形机器人的 MuJoCo Sim2Sim 验证工具，支持 ONNX 感知运动策略推理与深度编码器接入。',
         'news-subtitle': '近期动态',
         'publications-subtitle': '论文',
         'awards-subtitle': '教育与荣誉',
