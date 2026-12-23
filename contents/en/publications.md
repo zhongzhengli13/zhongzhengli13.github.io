@@ -4,7 +4,6 @@
     <h3>SwingFlow: Swing Modulation Guided by Foot–Ground Interaction for High-Speed Humanoid Running</h3>
     <p class="paper-authors">Zhiming Chen, Xiaoyu Xu, <strong>Zhongzheng Li</strong>, Yuenan Zhao, Wenhao Tan, Wei Zhang</p>
     <p class="paper-venue">IEEE International Conference on Robotics and Biomimetics (ROBIO), 2026. <span class="paper-status">Accepted</span></p>
-    <div class="paper-links"><a href="https://www.robio2026.org/ROBIO2026-Program.pdf#page=53" target="_blank" rel="noopener">Conference Program <span aria-hidden="true">↗</span></a></div>
   </div>
 </article>
 
