@@ -615,6 +615,12 @@
     font-style: italic;
 }
 
+.paper-status {
+    display: inline-block;
+    margin-inline-start: 12px;
+    font-style: normal;
+}
+
 .paper-summary {
     margin-bottom: 8px;
     color: var(--text-secondary);
