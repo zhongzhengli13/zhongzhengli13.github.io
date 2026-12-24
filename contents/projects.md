@@ -22,7 +22,7 @@
     </div>
     <div class="research-copy">
       <h3>感知—运控融合的人形机器人</h3>
-      <p>基于 Unitree G1 人形机器人，研究深度感知驱动的强化学习运动控制方法，完成从仿真训练、Sim2Sim 验证到 Sim2Real 真机部署的完整流程，实现复杂地形适应与上下楼梯运动。</p>
+      <p>基于 Unitree G1，研究深度感知驱动的强化学习运动控制，完成仿真训练、Sim2Sim 验证与 Sim2Real 真机部署，实现复杂地形行走和上下楼梯。</p>
       <div class="research-links">
         <button type="button" data-play-research-cover>观看演示视频</button>
       </div>
