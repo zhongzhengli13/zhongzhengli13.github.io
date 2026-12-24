@@ -19,6 +19,11 @@
 }
 
 .academic-page {
+    --heading-content-gap: 12px;
+    --project-media-gap: 30px;
+    --research-entry-gap: 36px;
+    --publication-entry-gap: 28px;
+    --section-gap: 68px;
     margin: 0;
     background: var(--bg-primary);
     color: var(--text-primary);
@@ -218,6 +223,11 @@
 }
 
 /* Main sections */
+.academic-main {
+    display: grid;
+    row-gap: var(--section-gap);
+}
+
 .academic-page section {
     scroll-margin-top: 86px;
 }
@@ -235,7 +245,7 @@
 
 /* Intro / Profile */
 .academic-intro {
-    padding: 60px 0 40px;
+    padding-top: 60px;
 }
 
 .academic-profile {
@@ -250,7 +260,7 @@
 }
 
 #home-subtitle {
-    margin: 0 0 6px;
+    margin: 0 0 var(--heading-content-gap);
     color: var(--text-primary);
     font-size: 38px;
     font-weight: 600;
@@ -330,10 +340,6 @@
 }
 
 /* Section headers */
-.academic-section {
-    padding: 34px 0;
-}
-
 .academic-section-heading {
     display: flex;
     flex-wrap: wrap;
@@ -341,7 +347,7 @@
     justify-content: space-between;
     gap: 8px 24px;
     padding-top: 24px;
-    margin-bottom: 26px;
+    margin-bottom: var(--heading-content-gap);
     border-top: 1px solid var(--border-color);
 }
 
@@ -356,13 +362,13 @@
 /* Research projects */
 .research-list {
     display: grid;
-    gap: 38px;
+    gap: var(--research-entry-gap);
 }
 
 .research-entry {
     display: grid;
     grid-template-columns: 268px minmax(0, 1fr);
-    gap: 30px;
+    gap: var(--project-media-gap);
     align-items: start;
 }
 
@@ -466,7 +472,7 @@
 }
 
 .research-copy h3 {
-    margin: 0 0 8px;
+    margin: 0 0 var(--heading-content-gap);
     color: var(--text-primary);
     font-size: 20px;
     font-weight: 600;
@@ -576,7 +582,7 @@
 }
 
 .open-source-entry h3 {
-    margin: 0 0 6px;
+    margin: 0 0 var(--heading-content-gap);
     font-size: 19px;
     font-weight: 600;
     overflow-wrap: anywhere;
@@ -593,7 +599,7 @@
 }
 
 .paper-entry + .paper-entry {
-    margin-top: 30px;
+    margin-top: var(--publication-entry-gap);
 }
 
 .paper-year {
@@ -608,7 +614,7 @@
 }
 
 .paper-copy h3 {
-    margin: 0 0 8px;
+    margin: 0 0 var(--heading-content-gap);
     color: var(--text-primary);
     font-size: 19px;
     font-weight: 500;
@@ -677,7 +683,7 @@
 }
 
 .timeline-item h3 {
-    margin: 0 0 4px;
+    margin: 0 0 var(--heading-content-gap);
     color: var(--text-primary);
     font-size: 17px;
     font-weight: 500;
@@ -744,7 +750,7 @@ button.timeline-link {
 }
 
 .experience-grid h3 {
-    margin: 0 0 18px;
+    margin: 0 0 var(--heading-content-gap);
     color: var(--text-primary);
     font-size: 18px;
     font-weight: 500;
@@ -819,7 +825,7 @@ button.timeline-link {
 
 /* Footer */
 .academic-footer {
-    margin-top: 44px;
+    margin-top: var(--section-gap);
     padding: 0 0 28px;
     color: var(--text-secondary);
     font-size: 15px;
@@ -1003,17 +1009,21 @@ button.timeline-link {
 }
 
 @media (max-width: 700px) {
+    .academic-page {
+        --section-gap: 64px;
+    }
+
     .academic-container {
         padding: 0 24px;
     }
 
     .academic-intro {
-        padding: 36px 0 22px;
+        padding-top: 36px;
     }
 
     .academic-profile {
         grid-template-columns: minmax(0, 1fr) 112px;
-        gap: 18px;
+        gap: var(--heading-content-gap) 18px;
     }
 
     .academic-bio {
@@ -1052,7 +1062,6 @@ button.timeline-link {
 
     #home-md {
         grid-column: 1 / -1;
-        margin-top: 6px;
     }
 
     .academic-links {
@@ -1060,12 +1069,7 @@ button.timeline-link {
         gap: 6px 17px;
     }
 
-    .academic-section {
-        padding: 24px 0;
-    }
-
     .academic-section-heading {
-        margin-bottom: 22px;
         padding-top: 22px;
     }
 
@@ -1075,7 +1079,6 @@ button.timeline-link {
 
     .research-entry {
         grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
     }
 
     .research-figure {
@@ -1100,10 +1103,6 @@ button.timeline-link {
     .experience-grid {
         grid-template-columns: 1fr;
         gap: 30px;
-    }
-
-    .academic-footer {
-        margin-top: 20px;
     }
 }
 
