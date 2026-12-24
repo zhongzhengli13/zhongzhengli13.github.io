@@ -3,6 +3,21 @@
     scroll-padding-top: 0;
 }
 
+@supports (color: light-dark(#222, #fff)) {
+    :root.academic-document {
+        --bg-primary: light-dark(#f8f7f5, #171616);
+        --text-primary: light-dark(#222222, #efecea);
+        --text-secondary: light-dark(#737373, #a69f9f);
+        --accent-color: light-dark(#8b2635, #e27d84);
+        --link-color: var(--accent-color);
+        --link-hover: light-dark(#8b2635, #f09da3);
+        --bg-secondary: light-dark(color-mix(in srgb, var(--bg-primary), var(--text-secondary) 5%), #211f1f);
+        --border-color: light-dark(color-mix(in srgb, var(--bg-primary), var(--text-secondary) 18%), #322e2e);
+        --nav-bg: color-mix(in srgb, var(--bg-primary) 90%, transparent);
+        --panel-bg: light-dark(color-mix(in srgb, var(--bg-primary) 95%, transparent), rgba(33, 31, 31, 0.95));
+    }
+}
+
 .academic-page {
     margin: 0;
     background: var(--bg-primary);
@@ -237,7 +252,7 @@
 #home-subtitle {
     margin: 0 0 6px;
     color: var(--text-primary);
-    font-size: 36px;
+    font-size: 38px;
     font-weight: 600;
     line-height: 1.3;
 }
@@ -333,7 +348,7 @@
 .academic-section-heading h2 {
     margin: 0;
     color: var(--text-primary);
-    font-size: 25px;
+    font-size: 26px;
     font-weight: 600;
     line-height: 1.45;
 }
@@ -441,7 +456,8 @@
 .research-figure figcaption {
     margin-top: 7px;
     color: var(--text-secondary);
-    font-size: 14.5px;
+    font-size: 14px;
+    font-weight: 400;
     line-height: 1.55;
 }
 
@@ -453,7 +469,7 @@
     margin: 0 0 8px;
     color: var(--text-primary);
     font-size: 20px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.45;
     text-align: left;
 }
@@ -974,7 +990,7 @@ button.timeline-link {
     }
 
     #home-subtitle {
-        font-size: 34px;
+        font-size: 36px;
     }
 
     .academic-name-cn {
@@ -1054,7 +1070,7 @@ button.timeline-link {
     }
 
     .academic-section-heading h2 {
-        font-size: 23px;
+        font-size: 25px;
     }
 
     .research-entry {
