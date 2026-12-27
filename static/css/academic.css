@@ -228,7 +228,8 @@
     row-gap: var(--section-gap);
 }
 
-.academic-page section {
+.academic-page section,
+.research-entry[id] {
     scroll-margin-top: 86px;
 }
 

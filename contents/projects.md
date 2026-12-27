@@ -55,7 +55,7 @@
       </dl></details>
     </div>
   </article>
-  <article class="research-entry">
+  <article class="research-entry" id="perceptive-stepping-stones">
     <figure class="research-figure">
       <div class="research-stills">
         <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="人形机器人感知梅花桩" aria-label="播放人形机器人感知梅花桩实机测试视频">

@@ -55,7 +55,7 @@
       </dl></details>
     </div>
   </article>
-  <article class="research-entry">
+  <article class="research-entry" id="perceptive-stepping-stones">
     <figure class="research-figure">
       <div class="research-stills">
         <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Humanoid Locomotion on Stepping Stones" aria-label="Play the stepping-stone test on the physical robot">

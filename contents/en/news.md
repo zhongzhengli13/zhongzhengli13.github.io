@@ -59,10 +59,7 @@
     <span class="timeline-date"><time datetime="2026-09">2026-09</time> – Present</span>
     <div>
       <h3>Humanoid Stepping-Stone Tests on Hardware</h3>
-      <p>
-        After simulating the task in MuJoCo, I began testing foot placement and balance as the physical robot steps between wooden blocks.
-        <span class="timeline-links"><a class="timeline-link" href="https://www.bilibili.com/video/BV15yCXzKEjh/" target="_blank" rel="noopener noreferrer">Watch the real-robot test<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>
-      </p>
+      <p>I moved from MuJoCo simulations to testing foot placement and balance on the physical robot. <a class="timeline-link" href="#perceptive-stepping-stones">View project</a>.</p>
     </div>
   </article>
 
