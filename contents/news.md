@@ -14,7 +14,7 @@
     <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – 至今</span>
     <div>
       <h3>人形机器人感知翻越箱体测试</h3>
-      <p>开始测试人形机器人如何利用环境感知翻越箱体。<a class="timeline-link" href="#perceptive-box-traversal">查看项目</a></p>
+      <p>开始测试人形机器人如何利用环境感知翻越箱体。相关演示见<a class="timeline-link" href="#projects">研究项目</a>。</p>
     </div>
   </article>
 
@@ -56,7 +56,7 @@
     <span class="timeline-date"><time datetime="2026-09">2026-09</time> – 至今</span>
     <div>
       <h3>人形机器人感知梅花桩实机测试</h3>
-      <p>从 MuJoCo 仿真转入实机测试，重点观察机器人在桩间换步时的落脚与平衡。<a class="timeline-link" href="#perceptive-stepping-stones">查看项目</a></p>
+      <p>从 MuJoCo 仿真转入实机测试，重点观察机器人在桩间换步时的落脚与平衡。相关演示见<a class="timeline-link" href="#projects">研究项目</a>。</p>
     </div>
   </article>
 

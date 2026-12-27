@@ -14,7 +14,7 @@
     <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – Present</span>
     <div>
       <h3>Perceptive Box-Traversal Tests with a Humanoid Robot</h3>
-      <p>Started testing how a humanoid robot uses perception to traverse box obstacles. <a class="timeline-link" href="#perceptive-box-traversal">View project</a>.</p>
+      <p>Started testing how a humanoid robot uses perception to traverse box obstacles. See <a class="timeline-link" href="#projects">Research</a> for demos.</p>
     </div>
   </article>
 
@@ -56,7 +56,7 @@
     <span class="timeline-date"><time datetime="2026-09">2026-09</time> – Present</span>
     <div>
       <h3>Humanoid Stepping-Stone Tests on Hardware</h3>
-      <p>I moved from MuJoCo simulations to testing foot placement and balance on the physical robot. <a class="timeline-link" href="#perceptive-stepping-stones">View project</a>.</p>
+      <p>I moved from MuJoCo simulations to testing foot placement and balance on the physical robot. See <a class="timeline-link" href="#projects">Research</a> for demos.</p>
     </div>
   </article>
 
