@@ -815,6 +815,7 @@ button.timeline-link {
     font-variant-numeric: tabular-nums;
 }
 
+#news-md > .academic-details,
 .experience-grid .academic-details {
     margin-top: 18px;
 }

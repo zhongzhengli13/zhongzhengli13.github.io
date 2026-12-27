@@ -13,6 +13,7 @@ const i18n = {
         'open-source-subtitle': '开源项目',
         'open-source-description': '面向 Unitree G1 人形机器人的 MuJoCo Sim2Sim 验证工具，支持 ONNX 感知运动策略推理与深度编码器接入。',
         'news-subtitle': '近期动态',
+        'earlier-news': '查看更早动态',
         'publications-subtitle': '论文',
         'awards-subtitle': '教育与荣誉',
         'skip-content': '跳到正文',
@@ -35,6 +36,7 @@ const i18n = {
         'open-source-subtitle': 'Selected Open Source',
         'open-source-description': 'A MuJoCo Sim2Sim tool for validating perceptive locomotion policies for the Unitree G1 humanoid. It runs existing ONNX policies and supports a depth perception encoder.',
         'news-subtitle': 'Recent news',
+        'earlier-news': 'View earlier news',
         'publications-subtitle': 'Publications',
         'awards-subtitle': 'Education & honors',
         'skip-content': 'Skip to content',
@@ -122,6 +124,22 @@ function closeHoverGalleries() {
     document.querySelectorAll('.hover-gallery').forEach(gallery => {
         gallery.dispatchEvent(new Event('galleryclose'));
     });
+}
+
+function groupEarlierNews() {
+    const visibleCount = 4;
+    const timeline = document.querySelector('#news-md > .timeline');
+    if (!timeline || timeline.children.length <= visibleCount) return;
+
+    const details = document.createElement('details');
+    details.className = 'academic-details';
+    const summary = document.createElement('summary');
+    summary.dataset.i18n = 'earlier-news';
+    const earlier = document.createElement('div');
+    earlier.className = 'timeline';
+    earlier.append(...Array.from(timeline.children).slice(visibleCount));
+    details.append(summary, earlier);
+    timeline.after(details);
 }
 
 function initHoverGalleries() {
@@ -378,6 +396,7 @@ window.addEventListener('DOMContentLoaded', () => {
             });
             renderedLang = currentLang;
         }
+        groupEarlierNews();
         applyI18n();
         initHoverGalleries();
         homeSections.forEach(({ target }) => {
