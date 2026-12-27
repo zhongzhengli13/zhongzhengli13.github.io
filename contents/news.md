@@ -13,9 +13,9 @@
   <article class="timeline-item">
     <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – 至今</span>
     <div>
-      <h3>双足机器人感知翻越箱体测试</h3>
+      <h3>人形机器人感知翻越箱体测试</h3>
       <p>
-        开始开展双足机器人感知翻越箱体任务，目前处于测试阶段。
+        开始测试人形机器人如何利用环境感知翻越箱体。
         <span class="timeline-links"><a class="timeline-link" href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">观看测试视频<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>
       </p>
     </div>
@@ -58,8 +58,11 @@
   <article class="timeline-item">
     <span class="timeline-date"><time datetime="2026-09">2026-09</time> – 至今</span>
     <div>
-      <h3>人形机器人感知梅花桩仿真</h3>
-      <p>开始在 MuJoCo 中测试感知梅花桩任务，重点观察机器人在桩体间换步时的落脚与平衡。</p>
+      <h3>人形机器人感知梅花桩实机测试</h3>
+      <p>
+        在 MuJoCo 中仿真后，已开展实机测试，重点观察机器人在桩间换步时的落脚位置与平衡。
+        <span class="timeline-links"><a class="timeline-link" href="https://www.bilibili.com/video/BV15yCXzKEjh/" target="_blank" rel="noopener noreferrer">观看实机测试视频<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>
+      </p>
     </div>
   </article>
 
@@ -93,8 +96,8 @@
   <article class="timeline-item">
     <span class="timeline-date"><time datetime="2026-04">2026-04</time> – 至今</span>
     <div>
-      <h3>双足机器人感知与运控融合</h3>
-      <p>开始聚焦双足机器人感知与运控融合，致力于实现复杂环境下的鲁棒自适应行走。相关 Demo 已在<a class="timeline-link" href="#projects">研究项目</a>中展示。</p>
+      <h3>人形机器人感知与运控融合</h3>
+      <p>开始研究如何将环境感知融入人形机器人的运动控制，让机器人在复杂环境中稳定行走、适应地形变化。相关演示见<a class="timeline-link" href="#projects">研究项目</a>。</p>
     </div>
   </article>
 </div>

@@ -4,13 +4,13 @@
       <div class="research-stills">
         <figure data-research-cover="terrain">
           <button type="button" data-research-video="BV1Xubj6GEFr" data-video-title="Perceptive locomotion across multiple terrains" aria-label="Play the multi-terrain perceptive locomotion video">
-            <img src="static/assets/img/research/terrain-walking.jpg" width="640" height="360" alt="Video frame of the bipedal robot walking on indoor terrain platforms" loading="lazy" decoding="async">
+            <img src="static/assets/img/research/terrain-walking.jpg" width="640" height="360" alt="Video frame of the humanoid robot walking on indoor terrain platforms" loading="lazy" decoding="async">
           </button>
           <figcaption>Indoor multi-terrain walking test</figcaption>
         </figure>
         <figure data-research-cover="stairs" hidden>
           <button type="button" data-research-video="BV1Eh8X6oEHT" data-video-title="Real-robot stair ascent and descent" aria-label="Play the real-robot stair ascent and descent video">
-            <img src="static/assets/img/research/stair-walking.jpg" width="640" height="360" alt="Video frame of the bipedal robot stepping onto outdoor stairs" loading="lazy" decoding="async">
+            <img src="static/assets/img/research/stair-walking.jpg" width="640" height="360" alt="Video frame of the humanoid robot stepping onto outdoor stairs" loading="lazy" decoding="async">
           </button>
           <figcaption>Outdoor stair ascent and descent test</figcaption>
         </figure>
@@ -37,20 +37,20 @@
     <figure class="research-figure">
       <div class="research-stills">
         <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a humanoid robot" aria-label="Play the humanoid box traversal test video">
-          <img src="static/assets/img/research/box-traversal.jpg" width="852" height="480" alt="A bipedal robot using its arms for support as it traverses two adjacent boxes" loading="lazy" decoding="async">
+          <img src="static/assets/img/research/box-traversal.jpg" width="852" height="480" alt="A humanoid robot using its arms for support as it traverses two adjacent boxes" loading="lazy" decoding="async">
         </button>
       </div>
       <figcaption>Box traversal test, frame from my video</figcaption>
     </figure>
     <div class="research-copy">
       <h3>Perceptive Box Traversal with a Humanoid Robot</h3>
-      <p>I am testing perception and locomotion control for a bipedal robot to traverse box obstacles. This project is currently in the testing stage.</p>
+      <p>I am testing perception and locomotion control for a humanoid robot to traverse box obstacles. This project is currently in the testing stage.</p>
       <div class="research-links">
         <button type="button" data-research-video="BV19dsz6eEtQ" data-video-title="Perceptive box traversal with a humanoid robot">Watch test video</button>
         <a href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">Bilibili ↗</a>
       </div>
       <details class="academic-details"><summary>Details</summary><dl>
-        <div><dt>Objective</dt><dd>Combine terrain perception with locomotion control so a bipedal robot can climb over and traverse elevated box obstacles.</dd></div>
+        <div><dt>Objective</dt><dd>Combine terrain perception with locomotion control so a humanoid robot can climb over and traverse elevated box obstacles.</dd></div>
         <div><dt>Current progress</dt><dd>Initial policy tests and hardware trials are underway, with ongoing work on traversal stability and motion smoothness.</dd></div>
       </dl></details>
     </div>
@@ -59,7 +59,7 @@
     <figure class="research-figure">
       <div class="research-stills">
         <button type="button" data-research-video="BV15yCXzKEjh" data-video-title="Perception-Guided Humanoid Locomotion on Stepping Stones" aria-label="Play the stepping-stone test on the physical robot">
-          <img src="static/assets/img/research/stepping-piles-real.jpg" width="1080" height="607" alt="Bipedal robot stepping onto wooden stepping stones" loading="lazy" decoding="async">
+          <img src="static/assets/img/research/stepping-piles-real.jpg" width="1080" height="607" alt="Humanoid robot stepping onto wooden stepping stones" loading="lazy" decoding="async">
         </button>
       </div>
       <figcaption>Real-robot stepping-stone test, Bilibili video cover</figcaption>

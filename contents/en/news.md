@@ -13,9 +13,9 @@
   <article class="timeline-item">
     <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – Present</span>
     <div>
-      <h3>Perceptive Box-Traversal Tests with a Bipedal Robot</h3>
+      <h3>Perceptive Box-Traversal Tests with a Humanoid Robot</h3>
       <p>
-        Started testing a bipedal robot's ability to traverse box obstacles using perception. The project is currently in the testing stage.
+        Started testing how a humanoid robot uses perception to traverse box obstacles.
         <span class="timeline-links"><a class="timeline-link" href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">Watch test video<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>
       </p>
     </div>
@@ -58,8 +58,11 @@
   <article class="timeline-item">
     <span class="timeline-date"><time datetime="2026-09">2026-09</time> – Present</span>
     <div>
-      <h3>Simulating Perception-Guided Stepping Stones</h3>
-      <p>Started testing foothold accuracy and balance in MuJoCo as a humanoid robot steps across discrete stepping stones.</p>
+      <h3>Humanoid Stepping-Stone Tests on Hardware</h3>
+      <p>
+        After simulating the task in MuJoCo, I began testing foot placement and balance as the physical robot steps between wooden blocks.
+        <span class="timeline-links"><a class="timeline-link" href="https://www.bilibili.com/video/BV15yCXzKEjh/" target="_blank" rel="noopener noreferrer">Watch the real-robot test<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>
+      </p>
     </div>
   </article>
 
@@ -93,8 +96,8 @@
   <article class="timeline-item">
     <span class="timeline-date"><time datetime="2026-04">2026-04</time> – Present</span>
     <div>
-      <h3>Perception-Integrated Locomotion Control</h3>
-      <p>Started focusing on integrating perception and locomotion control for bipedal robots, aiming to achieve robust and adaptive walking in complex environments. Related demos are available under <a class="timeline-link" href="#projects">Research</a>.</p>
+      <h3>Perception-Integrated Humanoid Locomotion</h3>
+      <p>Started studying how humanoid robots can use perception to walk steadily and adapt to changing terrain. See <a class="timeline-link" href="#projects">Research</a> for demos.</p>
     </div>
   </article>
 </div>
