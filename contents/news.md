@@ -14,7 +14,7 @@
     <span class="timeline-date"><time datetime="2026-11-02">2026-11-02</time></span>
     <div>
       <h3>首届 CMG 世界机器人登泰山大赛</h3>
-      <p>参加<strong>首届 CMG 世界机器人登泰山大赛人形竞速项目</strong>，获得<strong>挑战赛第三名</strong>。有些遗憾，留待下次登山时再补上。
+      <p>参加<strong>首届 CMG 世界机器人登泰山大赛人形竞速项目</strong>（技术负责人），获得<strong>挑战赛第三名</strong>。有些遗憾，留待下次登山时再补上。
         <span class="timeline-links" role="group" aria-label="比赛影像与记录">
           <span class="hover-gallery" data-gallery-label="泰山人形竞速比赛照片" data-images='["static/assets/img/taishan/challenge_results.png","static/assets/img/taishan/img_5933.jpg","static/assets/img/taishan/img_5936.jpg","static/assets/img/taishan/img_5939.jpg","static/assets/img/taishan/img_5926.jpg","static/assets/img/taishan/1966.jpg"]' data-thumbs='["static/assets/img/thumbs/challenge_results.jpg","static/assets/img/thumbs/img_5933.jpg","static/assets/img/thumbs/img_5936.jpg","static/assets/img/thumbs/img_5939.jpg","static/assets/img/thumbs/img_5926.jpg","static/assets/img/thumbs/1966.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">查看比赛照片</button></span>
           <span class="timeline-link-item">
