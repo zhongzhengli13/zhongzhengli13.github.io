@@ -14,10 +14,7 @@
     <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – Present</span>
     <div>
       <h3>Perceptive Box-Traversal Tests with a Humanoid Robot</h3>
-      <p>
-        Started testing how a humanoid robot uses perception to traverse box obstacles.
-        <span class="timeline-links"><a class="timeline-link" href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">Watch test video<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>
-      </p>
+      <p>Started testing how a humanoid robot uses perception to traverse box obstacles. <a class="timeline-link" href="#perceptive-box-traversal">View project</a>.</p>
     </div>
   </article>
 

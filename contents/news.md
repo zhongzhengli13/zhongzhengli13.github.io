@@ -14,10 +14,7 @@
     <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – 至今</span>
     <div>
       <h3>人形机器人感知翻越箱体测试</h3>
-      <p>
-        开始测试人形机器人如何利用环境感知翻越箱体。
-        <span class="timeline-links"><a class="timeline-link" href="https://www.bilibili.com/video/BV19dsz6eEtQ/" target="_blank" rel="noopener noreferrer">观看测试视频<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>
-      </p>
+      <p>开始测试人形机器人如何利用环境感知翻越箱体。<a class="timeline-link" href="#perceptive-box-traversal">查看项目</a></p>
     </div>
   </article>
 
