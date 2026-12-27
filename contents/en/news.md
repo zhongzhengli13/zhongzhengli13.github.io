@@ -1,5 +1,16 @@
 <div class="timeline">
   <article class="timeline-item">
+    <span class="timeline-date"><time datetime="2026-12-24">2026-12-24</time></span>
+    <div>
+      <h3>Open Source Contribution to Codex Account Switcher</h3>
+      <p>
+        I added a Credits balance display to Codex Account Switcher for macOS and Windows. The pull request was merged into the main branch.
+        <span class="timeline-links"><a class="timeline-link" href="https://github.com/liuzhao1225/codex-account-switcher/pull/74" target="_blank" rel="noopener noreferrer">View Pull Request #74<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>
+      </p>
+    </div>
+  </article>
+
+  <article class="timeline-item">
     <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – Present</span>
     <div>
       <h3>Perceptive Box-Traversal Tests with a Bipedal Robot</h3>

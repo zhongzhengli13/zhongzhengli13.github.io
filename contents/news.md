@@ -1,5 +1,16 @@
 <div class="timeline">
   <article class="timeline-item">
+    <span class="timeline-date"><time datetime="2026-12-24">2026-12-24</time></span>
+    <div>
+      <h3>参与 Codex Account Switcher 开源贡献</h3>
+      <p>
+        为 Codex Account Switcher 新增 Credits 余额显示功能，支持 macOS 与 Windows 平台，相关 PR 已合并至主分支。
+        <span class="timeline-links"><a class="timeline-link" href="https://github.com/liuzhao1225/codex-account-switcher/pull/74" target="_blank" rel="noopener noreferrer">查看 Pull Request #74<span class="timeline-link-arrow" aria-hidden="true">↗</span></a></span>
+      </p>
+    </div>
+  </article>
+
+  <article class="timeline-item">
     <span class="timeline-date"><time datetime="2026-11-10">2026-11-10</time> – 至今</span>
     <div>
       <h3>双足机器人感知翻越箱体测试</h3>
