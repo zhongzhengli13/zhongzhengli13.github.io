@@ -19,9 +19,6 @@ const uiStrings = {
         themeDark: '切换为深色模式',
         watchDemo: '观看演示视频',
         viewPhotos: '查看比赛照片',
-        copyBibtex: '复制 BibTeX',
-        copiedBibtex: '已复制 ✓',
-        copyFailed: '请手动复制',
         defaultGallery: '照片集'
     },
     en: {
@@ -36,9 +33,6 @@ const uiStrings = {
         themeDark: 'Switch to dark mode',
         watchDemo: 'Watch demo video',
         viewPhotos: 'View competition photos',
-        copyBibtex: 'Copy BibTeX',
-        copiedBibtex: 'Copied ✓',
-        copyFailed: 'Copy manually',
         defaultGallery: 'Photo gallery'
     }
 };
@@ -470,43 +464,6 @@ function initResearchCoverSwitches() {
     });
 }
 
-function initBibtexCopy() {
-    document.addEventListener('click', async event => {
-        const btn = event.target.closest('[data-copy-bibtex]');
-        if (!btn) return;
-        const code = btn.closest('.paper-bibtex-box')?.querySelector('code');
-        if (!code) return;
-        const text = code.textContent.trim();
-        let ok = false;
-        try {
-            if (navigator.clipboard?.writeText) {
-                await navigator.clipboard.writeText(text);
-                ok = true;
-            }
-        } catch {}
-        if (!ok) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.readOnly = true;
-                ta.style.position = 'fixed';
-                ta.style.top = '0';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                ok = document.execCommand('copy');
-                ta.remove();
-                btn.focus({ preventScroll: true });
-            } catch {}
-        }
-        btn.textContent = ok ? t.copiedBibtex : t.copyFailed;
-        clearTimeout(btn._resetTimer);
-        btn._resetTimer = setTimeout(() => {
-            btn.textContent = t.copyBibtex;
-        }, 1800);
-    });
-}
-
 function initResponsiveNav() {
     const toggler = document.getElementById('navbar-toggler');
     const menu = document.getElementById('navbarResponsive');
@@ -632,7 +589,6 @@ window.addEventListener('DOMContentLoaded', () => {
     initResponsiveNav();
     initResearchVideos();
     initResearchCoverSwitches();
-    initBibtexCopy();
     updateThemeButton();
 
     const yearEl = document.getElementById('copyright-year');

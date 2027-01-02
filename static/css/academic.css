@@ -654,65 +654,8 @@
 .paper-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
     gap: 6px 20px;
     font-size: 15px;
-}
-
-.paper-bibtex[open] {
-    flex-basis: 100%;
-    margin-top: 2px;
-}
-
-.paper-bibtex summary {
-    width: fit-content;
-    color: var(--link-color);
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.paper-bibtex summary:hover {
-    color: var(--link-hover);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.paper-bibtex-box {
-    position: relative;
-    margin-top: 10px;
-    padding: 12px 14px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    background: var(--bg-secondary);
-}
-
-.paper-bibtex-box pre {
-    margin: 0;
-    overflow-x: auto;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--text-primary);
-}
-
-.paper-bibtex-box code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-
-.paper-copy-btn {
-    margin-top: 8px;
-    padding: 3px 10px;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    background: var(--bg-primary);
-    color: var(--text-secondary);
-    font-size: 13px;
-    cursor: pointer;
-    transition: border-color 0.18s ease, color 0.18s ease;
-}
-
-.paper-copy-btn:hover {
-    border-color: var(--accent-color);
-    color: var(--accent-color);
 }
 
 /* Timeline / News */

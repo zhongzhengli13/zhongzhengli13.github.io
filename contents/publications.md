@@ -5,20 +5,6 @@
     <p class="paper-authors">Zhiming Chen, Xiaoyu Xu, <strong>Zhongzheng Li</strong>, Yuenan Zhao, Wenhao Tan, Wei Zhang</p>
     <p class="paper-venue">IEEE International Conference on Robotics and Biomimetics (ROBIO), 2026. <span class="paper-status">Accepted</span></p>
     <p class="paper-summary">面向人形机器人高速奔跑的步态控制方法，利用足地交互信息引导摆动腿调制。</p>
-    <div class="paper-links">
-      <details class="paper-bibtex">
-        <summary>BibTeX</summary>
-        <div class="paper-bibtex-box">
-          <pre><code>{% raw %}@inproceedings{chen2026swingflow,
-  title     = {{SwingFlow}: Swing Modulation Guided by Foot--Ground Interaction for High-Speed Humanoid Running},
-  author    = {Chen, Zhiming and Xu, Xiaoyu and Li, Zhongzheng and Zhao, Yuenan and Tan, Wenhao and Zhang, Wei},
-  booktitle = {IEEE International Conference on Robotics and Biomimetics (ROBIO)},
-  year      = {2026}
-}{% endraw %}</code></pre>
-          <button type="button" class="paper-copy-btn" data-copy-bibtex aria-live="polite">复制 BibTeX</button>
-        </div>
-      </details>
-    </div>
   </div>
 </article>
 
@@ -32,18 +18,6 @@
     <div class="paper-links">
       <a href="https://github.com/zhongzhengli13/QRSuperResolutionNet-for-qrcode" target="_blank" rel="noopener noreferrer">Code ↗</a>
       <a href="https://www.cnblogs.com/zhongzhengli/p/18914089" target="_blank" rel="noopener noreferrer">技术解读 ↗</a>
-      <details class="paper-bibtex">
-        <summary>BibTeX</summary>
-        <div class="paper-bibtex-box">
-          <pre><code>{% raw %}@inproceedings{li2025qrsrnet,
-  title     = {{QRSRNet}: Structure-Aware and Recognition-Enhanced Super-Resolution for Degraded {QR} Code Images},
-  author    = {Li, Zhongzheng},
-  booktitle = {International Conference on Evolutionary Algorithms and Computer Vision},
-  year      = {2025}
-}{% endraw %}</code></pre>
-          <button type="button" class="paper-copy-btn" data-copy-bibtex aria-live="polite">复制 BibTeX</button>
-        </div>
-      </details>
     </div>
   </div>
 </article>
