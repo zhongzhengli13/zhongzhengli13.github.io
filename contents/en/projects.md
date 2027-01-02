@@ -51,7 +51,6 @@
         <button type="button" data-play-research-cover>Watch demo video</button>
         <a href="https://github.com/zhongzhengli13/G1-Perceptive-Sim2Sim" target="_blank" rel="noopener noreferrer">Code (G1-Perceptive-Sim2Sim) ↗</a>
         <a href="https://weixin.qq.com/sph/AH2zfz3jAe" target="_blank" rel="noopener noreferrer" aria-label="CCTV interview on WeChat Channels (opens in a new tab)">CCTV interview ↗</a>
-        <a href="/journal/taishan01/?lang=en" hreflang="zh-CN">Mount Tai note (ZH)</a>
       </div>
       <details class="academic-details"><summary>Technical details</summary><dl>
         <div><dt>Pipeline &amp; open-source tool</dt><dd>Integrates a depth perception encoder into RL locomotion policies. Policies are first validated in MuJoCo via the open-source <a href="https://github.com/zhongzhengli13/G1-Perceptive-Sim2Sim" target="_blank" rel="noopener noreferrer">G1-Perceptive-Sim2Sim</a> harness (supporting ONNX inference and Instinct workflows) before physical deployment and on-robot iteration.</dd></div>

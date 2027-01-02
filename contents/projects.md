@@ -51,7 +51,6 @@
         <button type="button" data-play-research-cover>观看演示视频</button>
         <a href="https://github.com/zhongzhengli13/G1-Perceptive-Sim2Sim" target="_blank" rel="noopener noreferrer">开源工具 G1-Perceptive-Sim2Sim ↗</a>
         <a href="https://weixin.qq.com/sph/AH2zfz3jAe" target="_blank" rel="noopener noreferrer" aria-label="央视采访，微信视频号（新标签页打开）">央视采访 ↗</a>
-        <a href="/journal/taishan01/">泰山比赛随笔</a>
       </div>
       <details class="academic-details"><summary>项目与技术说明</summary><dl>
         <div><dt>方法与验证链路</dt><dd>将深度感知编码器融入强化学习运动控制策略，配套开源 <a href="https://github.com/zhongzhengli13/G1-Perceptive-Sim2Sim" target="_blank" rel="noopener noreferrer">G1-Perceptive-Sim2Sim</a>（配合 Instinct 与 ONNX 策略推理）在 MuJoCo 中快速完成 Sim2Sim 验证，再迁移至真机持续迭代。</dd></div>
