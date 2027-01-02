@@ -4,7 +4,7 @@
     <ol class="education-list">
       <li>
         <div class="education-school">
-          <img src="static/assets/img/education/shandong-university.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+          <img src="/static/assets/img/education/shandong-university.png" alt="" width="36" height="36" loading="lazy" decoding="async">
           <strong>Shandong University</strong>
           <span>Master's student · Recommended admission</span>
         </div>
@@ -12,7 +12,7 @@
       </li>
       <li>
         <div class="education-school">
-          <img src="static/assets/img/education/inner-mongolia-agricultural-university.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+          <img src="/static/assets/img/education/inner-mongolia-agricultural-university.png" alt="" width="36" height="36" loading="lazy" decoding="async">
           <strong>Inner Mongolia Agricultural University</strong>
           <span>B.Eng. in Computer Science and Technology</span>
         </div>

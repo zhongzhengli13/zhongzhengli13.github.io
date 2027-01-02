@@ -24,12 +24,12 @@
       <h3>首届 CMG 世界机器人登泰山大赛</h3>
       <p>参加<strong>首届 CMG 世界机器人登泰山大赛人形竞速项目</strong>（技术负责人），获得<strong>挑战赛第三名</strong>。有些遗憾，留待下次登山时再补上。
         <span class="timeline-links" role="group" aria-label="比赛影像与记录">
-          <span class="hover-gallery" data-gallery-label="泰山人形竞速比赛照片" data-images='["static/assets/img/taishan/challenge_results.png","static/assets/img/taishan/img_5933.jpg","static/assets/img/taishan/img_5936.jpg","static/assets/img/taishan/img_5939.jpg","static/assets/img/taishan/img_5926.jpg","static/assets/img/taishan/1966.jpg"]' data-thumbs='["static/assets/img/thumbs/challenge_results.jpg","static/assets/img/thumbs/img_5933.jpg","static/assets/img/thumbs/img_5936.jpg","static/assets/img/thumbs/img_5939.jpg","static/assets/img/thumbs/img_5926.jpg","static/assets/img/thumbs/1966.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">查看比赛照片</button></span>
+          <span class="hover-gallery" data-gallery-label="泰山人形竞速比赛照片" data-images='["/static/assets/img/taishan/challenge_results.png","/static/assets/img/taishan/img_5933.jpg","/static/assets/img/taishan/img_5936.jpg","/static/assets/img/taishan/img_5939.jpg","/static/assets/img/taishan/img_5926.jpg","/static/assets/img/taishan/1966.jpg"]' data-thumbs='["/static/assets/img/thumbs/challenge_results.jpg","/static/assets/img/thumbs/img_5933.jpg","/static/assets/img/thumbs/img_5936.jpg","/static/assets/img/thumbs/img_5939.jpg","/static/assets/img/thumbs/img_5926.jpg","/static/assets/img/thumbs/1966.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">查看比赛照片</button></span>
           <span class="timeline-link-item">
             <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="https://weixin.qq.com/sph/AH2zfz3jAe" target="_blank" rel="noopener noreferrer" aria-label="央视采访，微信视频号（新标签页打开）">央视采访<span class="timeline-link-arrow" aria-hidden="true">↗</span></a>
           </span>
           <span class="timeline-link-item">
-            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="journal/taishan01/">阅读比赛随笔</a>
+            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="/journal/taishan01/">阅读比赛随笔</a>
           </span>
         </span>
       </p>
@@ -43,9 +43,9 @@
       <p>
         参加数学建模比赛。答案已提交，故事留在这里。
         <span class="timeline-links" role="group" aria-label="数学建模相关记录">
-          <span class="hover-gallery" data-gallery-label="数学建模赛后照片" data-images='["static/assets/img/modeling_competition.jpg"]' data-thumbs='["static/assets/img/thumbs/modeling_competition.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">查看赛后照片</button></span>
+          <span class="hover-gallery" data-gallery-label="数学建模赛后照片" data-images='["/static/assets/img/modeling_competition.jpg"]' data-thumbs='["/static/assets/img/thumbs/modeling_competition.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">查看赛后照片</button></span>
           <span class="timeline-link-item">
-            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="journal/modeling-memories/">阅读赛后随笔</a>
+            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="/journal/modeling-memories/">阅读赛后随笔</a>
           </span>
         </span>
       </p>
@@ -78,9 +78,9 @@
       <p>
         毕业于内蒙古农业大学计算机科学与技术专业。
         <span class="timeline-links" role="group" aria-label="毕业相关链接">
-          <span class="hover-gallery" data-gallery-label="毕业照片" data-images='["static/assets/img/graduation_1.jpg","static/assets/img/graduation_2.jpg","static/assets/img/graduation_3.jpg"]' data-thumbs='["static/assets/img/thumbs/graduation_1.jpg","static/assets/img/thumbs/graduation_2.jpg","static/assets/img/thumbs/graduation_3.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">查看毕业照片</button></span>
+          <span class="hover-gallery" data-gallery-label="毕业照片" data-images='["/static/assets/img/graduation_1.jpg","/static/assets/img/graduation_2.jpg","/static/assets/img/graduation_3.jpg"]' data-thumbs='["/static/assets/img/thumbs/graduation_1.jpg","/static/assets/img/thumbs/graduation_2.jpg","/static/assets/img/thumbs/graduation_3.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">查看毕业照片</button></span>
           <span class="timeline-link-item">
-            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="journal/undergraduate-thesis-acknowledgments/">阅读本科毕业论文致谢</a>
+            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="/journal/undergraduate-thesis-acknowledgments/">阅读本科毕业论文致谢</a>
           </span>
         </span>
       </p>

@@ -1,0 +1,49 @@
+---
+layout: null
+---
+{% assign entries = site.journal | where_exp: 'entry', 'entry.published != false' | sort: 'date' | reverse -%}
+{% assign feed_updated_epoch = 0 -%}
+{% assign feed_updated = site.time | date_to_xmlschema -%}
+{% for entry in entries -%}
+  {% assign ts_raw = entry.last_modified_at | default: entry.date -%}
+  {% assign ts_epoch = ts_raw | date: '%s' | plus: 0 -%}
+  {% if ts_epoch > feed_updated_epoch -%}
+    {% assign feed_updated_epoch = ts_epoch -%}
+    {% assign feed_updated = ts_raw | date_to_xmlschema -%}
+  {% endif -%}
+{% endfor -%}
+{% assign src_abs_dq = 'src="' | append: site.url | append: '/' -%}
+{% assign src_abs_sq = "src='" | append: site.url | append: '/' -%}
+{% assign href_abs_dq = 'href="' | append: site.url | append: '/' -%}
+{% assign href_abs_sq = "href='" | append: site.url | append: '/' -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN" xml:base="{{ site.url }}/">
+  <id>{{ '/journal/' | absolute_url }}</id>
+  <title>Zhongzheng Li · 随笔</title>
+  <subtitle>研究之外，记下生活。李中政的日记、随笔与学习记录。</subtitle>
+  <link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ '/journal/' | absolute_url }}" rel="alternate" type="text/html" />
+  <updated>{{ feed_updated }}</updated>
+  <author>
+    <name>Zhongzheng Li</name>
+    <uri>{{ '/' | absolute_url }}</uri>
+  </author>
+  {% for entry in entries %}
+  {% assign cover_path = entry.cover | default: '' | strip -%}
+  {% capture entry_html -%}
+  {% if cover_path != '' %}<p><img src="{{ cover_path | absolute_url }}" alt="{{ entry.cover_alt | default: entry.title | escape }}" /></p>{% endif -%}
+  {{ entry.content | replace: 'src="/', src_abs_dq | replace: "src='/", src_abs_sq | replace: 'href="/', href_abs_dq | replace: "href='/", href_abs_sq }}
+  {% endcapture -%}
+  <entry>
+    <id>{{ entry.url | absolute_url }}</id>
+    <title>{{ entry.title | xml_escape }}</title>
+    <link href="{{ entry.url | absolute_url }}" rel="alternate" type="text/html" />
+    <published>{{ entry.date | date_to_xmlschema }}</published>
+    <updated>{{ entry.last_modified_at | default: entry.date | date_to_xmlschema }}</updated>
+    {% if entry.category %}<category term="{{ entry.category | xml_escape }}" />{% endif %}
+    {% if entry.tags %}{% for tag in entry.tags %}<category term="{{ tag | xml_escape }}" />{% endfor %}{% endif %}
+    {% if entry.summary %}<summary>{{ entry.summary | xml_escape }}</summary>{% endif %}
+    <content type="html">{{ entry_html | strip | xml_escape }}</content>
+  </entry>
+  {% endfor %}
+</feed>

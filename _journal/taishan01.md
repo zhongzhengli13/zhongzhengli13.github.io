@@ -6,6 +6,9 @@ category: 生活
 summary: 天下英雄如过江之鲫，人中龙凤尚且举步维艰，我等鱼目岂能一生顺遂。
 cover: /static/assets/img/taishan/img_5933.jpg
 cover_alt: 登泰山机器人比赛合影
+tags:
+  - 机器人比赛
+  - 泰山
 ---
 这次比赛从开始准备到结束，仅仅不到两周的时间，时间仓促匆忙。
 

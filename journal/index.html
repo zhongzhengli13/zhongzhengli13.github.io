@@ -4,17 +4,32 @@ title: 随笔
 ---
 {% assign entries = site.journal | where_exp: 'entry', 'entry.published != false' | sort: 'date' | reverse %}
 {% assign categories = entries | map: 'category' | uniq | sort %}
+{% assign empty_list = '' | split: '' %}
+{% assign all_tags = '' | split: '' %}
+{% for entry in entries %}
+  {% if entry.tags %}
+    {% for tag in entry.tags %}
+      {% assign all_tags = all_tags | push: tag %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+{% assign unique_tags = all_tags | uniq | sort %}
 <header class="journal-heading">
   <p class="journal-eyebrow">NOTES ALONG THE WAY</p>
   <h1 data-j18n="journal">随笔</h1>
   <p class="journal-intro" data-j18n="intro">日记、想法，以及值得留住的片刻。</p>
 </header>
 <div class="journal-tools" hidden id="journal-tools">
-  <label class="journal-search"><span aria-hidden="true">⌕</span><span class="sr-only" data-j18n="searchLabel">搜索随笔</span><input type="search" id="journal-search" placeholder="搜索标题或正文…" autocomplete="off" data-j18n-placeholder="searchPlaceholder"><kbd>/</kbd></label>
+  <label class="journal-search"><span aria-hidden="true">⌕</span><span class="sr-only" data-j18n="searchLabel">搜索随笔</span><input type="search" id="journal-search" placeholder="搜索标题、标签或正文…" autocomplete="off" data-j18n-placeholder="searchPlaceholder"><kbd>/</kbd></label>
   {% if categories.size > 1 %}
   <div class="journal-filters" role="group" aria-label="按分类筛选" data-j18n-aria="filterLabel">
     <button type="button" data-category="" aria-pressed="true" data-j18n="all">全部</button>
     {% for category in categories %}<button type="button" data-category="{{ category | escape }}" aria-pressed="false">{{ category | escape }}</button>{% endfor %}
+  </div>
+  {% endif %}
+  {% if unique_tags.size > 0 %}
+  <div class="journal-tag-filters" role="group" aria-label="按标签筛选" data-j18n-aria="tagFilterLabel">
+    {% for tag in unique_tags %}<button type="button" class="journal-tag" data-tag="{{ tag | escape }}" aria-pressed="false"># {{ tag | escape }}</button>{% endfor %}
   </div>
   {% endif %}
 </div>
@@ -24,18 +39,31 @@ title: 随笔
 </div>
 <div class="journal-entries">
   {% for entry in entries %}
-  {% assign entry_tags = entry.tags | join: ' ' %}
+  {% assign entry_tags_list = entry.tags | default: empty_list %}
+  {% assign entry_tags = entry_tags_list | join: ' ' %}
   {% assign entry_excerpt = entry.content | strip_html | normalize_whitespace | truncate: 600 %}
-  <article class="journal-card" data-journal-entry data-category="{{ entry.category | escape }}" data-search="{{ entry.title | append: ' ' | append: entry.summary | append: ' ' | append: entry_tags | append: ' ' | append: entry_excerpt | escape }}">
+  <article class="journal-card" data-journal-entry data-category="{{ entry.category | escape }}" data-tags="{{ entry_tags_list | jsonify | escape }}" data-search="{{ entry.title | append: ' ' | append: entry.summary | append: ' ' | append: entry_tags | append: ' ' | append: entry_excerpt | escape }}">
     <div class="journal-card-copy">
       <div class="journal-meta"><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y-%m-%d' }}</time><span aria-hidden="true">/</span><span>{{ entry.category | escape }}</span></div>
       <h2><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h2>
       <p>{{ entry.summary | escape }}</p>
+      {% if entry_tags_list.size > 0 %}
+      <div class="journal-card-tags" role="group" aria-label="标签" data-j18n-aria="tagsLabel">
+        {% for tag in entry_tags_list %}<button type="button" class="journal-tag" data-tag="{{ tag | escape }}" aria-pressed="false"># {{ tag | escape }}</button>{% endfor %}
+      </div>
+      {% endif %}
       <a class="journal-card-read" href="{{ entry.url | relative_url }}" data-j18n="read">读这篇随笔 →</a>
     </div>
-    {% if entry.cover %}<a class="journal-card-cover" href="{{ entry.url | relative_url }}" aria-label="{{ entry.title | escape }}" tabindex="-1"><img src="{{ entry.cover | relative_url }}" alt="{{ entry.cover_alt | default: entry.title | escape }}" width="640" height="480" loading="lazy" decoding="async"></a>{% endif %}
+    {% assign cover_path = entry.cover | default: '' | strip %}
+    {% if cover_path != '' %}
+    {% assign cover_rel = cover_path | remove_first: '/static/assets/img/' %}
+    {% assign cover_no_ext = cover_rel | replace: '.jpg', '' | replace: '.jpeg', '' | replace: '.png', '' | replace: '.JPG', '' | replace: '.JPEG', '' | replace: '.PNG', '' %}
+    {% assign card_webp = '/static/assets/img/cards/' | append: cover_no_ext | append: '.webp' %}
+    {% assign has_card_webp = site.static_files | where: 'path', card_webp | first %}
+    <a class="journal-card-cover" href="{{ entry.url | relative_url }}" aria-label="{{ entry.title | escape }}" tabindex="-1">{% if has_card_webp %}<picture><source srcset="{{ card_webp | relative_url }}" type="image/webp"><img src="{{ cover_path | relative_url }}" alt="{{ entry.cover_alt | default: entry.title | escape }}" width="640" height="480" loading="lazy" decoding="async"></picture>{% else %}<img src="{{ cover_path | relative_url }}" alt="{{ entry.cover_alt | default: entry.title | escape }}" width="640" height="480" loading="lazy" decoding="async">{% endif %}</a>
+    {% endif %}
   </article>
   {% endfor %}
 </div>
 <div class="journal-empty" id="journal-empty" {% unless entries.size == 0 %}hidden{% endunless %}><p data-j18n="empty">这里还没有匹配的随笔。</p></div>
-<noscript><p class="journal-noscript">可以直接打开文章阅读。启用 JavaScript 后可使用搜索和分类筛选。</p></noscript>
+<noscript><p class="journal-noscript">可以直接打开文章阅读。启用 JavaScript 后可使用搜索、分类和标签筛选。</p></noscript>

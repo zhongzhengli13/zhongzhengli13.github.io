@@ -41,5 +41,9 @@ collections:
       - {label: 摘要, name: summary, widget: text, hint: 一两句话即可，将显示在随笔列表中。}
       - {label: 封面图片, name: cover, widget: image, required: false}
       - {label: 图片说明, name: cover_alt, widget: string, required: false}
-      - {label: 标签, name: tags, widget: list, required: false}
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+        field: {label: 标签, name: tag, widget: string}
       - {label: 正文, name: body, widget: markdown}

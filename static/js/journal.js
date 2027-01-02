@@ -11,8 +11,10 @@
             backHome: '返回主页 ↗',
             intro: '日记、想法，以及值得留住的片刻。',
             searchLabel: '搜索随笔',
-            searchPlaceholder: '搜索标题或摘要…',
+            searchPlaceholder: '搜索标题、标签或正文…',
             filterLabel: '按分类筛选',
+            tagFilterLabel: '按标签筛选',
+            tagsLabel: '标签',
             all: '全部',
             read: '读这篇随笔 →',
             empty: '这里还没有匹配的随笔。',
@@ -28,7 +30,7 @@
             openPhoto: '放大照片：',
             themeLight: '切换为浅色模式',
             themeDark: '切换为深色模式',
-            count: n => `${n} 篇记录`
+            count: (n, tag) => tag ? `${n} 篇记录 · # ${tag}` : `${n} 篇记录`
         },
         en: {
             skip: 'Skip to content',
@@ -41,8 +43,10 @@
             backHome: 'Back home ↗',
             intro: 'Diaries, thoughts, and moments worth keeping.',
             searchLabel: 'Search journal',
-            searchPlaceholder: 'Search titles or summaries…',
+            searchPlaceholder: 'Search titles, tags, or text…',
             filterLabel: 'Filter by category',
+            tagFilterLabel: 'Filter by tag',
+            tagsLabel: 'Tags',
             all: 'All',
             read: 'Read this note →',
             empty: 'No notes match your search.',
@@ -58,7 +62,10 @@
             openPhoto: 'Enlarge photo: ',
             themeLight: 'Switch to light mode',
             themeDark: 'Switch to dark mode',
-            count: n => `${n} ${n === 1 ? 'note' : 'notes'}`
+            count: (n, tag) => {
+                const base = `${n} ${n === 1 ? 'note' : 'notes'}`;
+                return tag ? `${base} · # ${tag}` : base;
+            }
         }
     };
 
@@ -66,16 +73,29 @@
     const readStorage = key => { try { return localStorage.getItem(key); } catch { return null; } };
     const saveStorage = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 
+    // Read ?lang= for this view without overwriting the user's saved preference.
     const paramLang = new URLSearchParams(location.search).get('lang');
     let lang = (paramLang === 'en' || paramLang === 'zh')
-        ? (saveStorage('lang', paramLang), paramLang)
+        ? paramLang
         : (readStorage('lang') === 'en' ? 'en' : 'zh');
 
     const search = document.getElementById('journal-search');
     const cards = [...document.querySelectorAll('[data-journal-entry]')];
     const filters = [...document.querySelectorAll('[data-category][type="button"]')];
-    let category = new URL(location.href).searchParams.get('category') || '';
+    const tagButtons = [...document.querySelectorAll('[data-tag][type="button"]')];
+    const params = new URL(location.href).searchParams;
+    let category = params.get('category') || '';
     if (!filters.some(button => button.dataset.category === category)) category = '';
+    let activeTag = (params.get('tag') || '').trim();
+
+    function parseTags(card) {
+        try {
+            const parsed = JSON.parse(card.dataset.tags || '[]');
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    }
 
     function getActiveTheme() {
         const saved = document.documentElement.dataset.theme;
@@ -95,20 +115,30 @@
     function filterEntries(writeUrl = false) {
         if (!search) return;
         const query = search.value.trim().normalize('NFKC').toLocaleLowerCase();
+        const normalizedTag = activeTag.normalize('NFKC').toLocaleLowerCase();
         let count = 0;
         for (const card of cards) {
-            const text = card.dataset.search.normalize('NFKC').toLocaleLowerCase();
-            card.hidden = Boolean((category && card.dataset.category !== category) || (query && !text.includes(query)));
+            const text = (card.dataset.search || '').normalize('NFKC').toLocaleLowerCase();
+            const cardTags = parseTags(card).map(item => String(item).normalize('NFKC').toLocaleLowerCase());
+            const categoryMismatch = Boolean(category && card.dataset.category !== category);
+            const tagMismatch = Boolean(normalizedTag && !cardTags.includes(normalizedTag));
+            const queryMismatch = Boolean(query && !text.includes(query));
+            card.hidden = categoryMismatch || tagMismatch || queryMismatch;
             if (!card.hidden) count++;
         }
         filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
-        document.getElementById('journal-results').textContent = strings[lang].count(count);
+        tagButtons.forEach(button => {
+            const isPressed = Boolean(normalizedTag && button.dataset.tag.normalize('NFKC').toLocaleLowerCase() === normalizedTag);
+            button.setAttribute('aria-pressed', String(isPressed));
+        });
+        document.getElementById('journal-results').textContent = strings[lang].count(count, activeTag);
         document.getElementById('journal-empty').hidden = count > 0;
-        document.getElementById('journal-reset').hidden = !query && !category;
+        document.getElementById('journal-reset').hidden = !query && !category && !activeTag;
         if (writeUrl) {
             const url = new URL(location.href);
             if (search.value) url.searchParams.set('q', search.value); else url.searchParams.delete('q');
             if (category) url.searchParams.set('category', category); else url.searchParams.delete('category');
+            if (activeTag) url.searchParams.set('tag', activeTag); else url.searchParams.delete('tag');
             history.replaceState(null, '', url);
         }
     }
@@ -125,6 +155,17 @@
         document.querySelectorAll('[data-j18n-placeholder]').forEach(el => {
             if (dict[el.dataset.j18nPlaceholder]) el.placeholder = dict[el.dataset.j18nPlaceholder];
         });
+        document.querySelectorAll('[data-home-link]').forEach(el => {
+            el.setAttribute('href', lang === 'en' ? '/en/' : '/');
+        });
+        document.querySelectorAll('a[href^="/journal/"]').forEach(el => {
+            try {
+                const url = new URL(el.getAttribute('href'), location.origin);
+                if (lang === 'en') url.searchParams.set('lang', 'en');
+                else url.searchParams.delete('lang');
+                el.setAttribute('href', url.pathname + url.search + url.hash);
+            } catch {}
+        });
         document.querySelectorAll('.journal-photo-button').forEach(el => {
             el.setAttribute('aria-label', dict.openPhoto + (el.querySelector('img')?.alt || ''));
         });
@@ -140,6 +181,12 @@
     document.getElementById('journal-lang')?.addEventListener('click', () => {
         lang = lang === 'zh' ? 'en' : 'zh';
         saveStorage('lang', lang);
+        const url = new URL(location.href);
+        if (url.searchParams.has('lang')) {
+            if (lang === 'en') url.searchParams.set('lang', 'en');
+            else url.searchParams.delete('lang');
+            history.replaceState(null, '', url);
+        }
         applyLanguage();
     });
 
@@ -152,15 +199,23 @@
 
     if (search) {
         document.getElementById('journal-tools').hidden = false;
-        search.value = new URL(location.href).searchParams.get('q') || '';
+        search.value = params.get('q') || '';
         search.addEventListener('input', () => filterEntries(true));
         filters.forEach(button => button.addEventListener('click', () => {
             category = button.dataset.category;
             filterEntries(true);
         }));
+        tagButtons.forEach(button => button.addEventListener('click', () => {
+            const clicked = button.dataset.tag;
+            activeTag = (activeTag.normalize('NFKC').toLocaleLowerCase() === clicked.normalize('NFKC').toLocaleLowerCase())
+                ? ''
+                : clicked;
+            filterEntries(true);
+        }));
         document.getElementById('journal-reset').addEventListener('click', () => {
             search.value = '';
             category = '';
+            activeTag = '';
             filterEntries(true);
             search.focus();
         });
@@ -220,7 +275,12 @@
         let originalOverflow = '';
         dialog.querySelector('button').addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-        dialog.addEventListener('close', () => { document.body.style.overflow = originalOverflow; });
+        dialog.addEventListener('close', () => {
+            const img = dialog.querySelector('img');
+            img.removeAttribute('src');
+            img.alt = '';
+            document.body.style.overflow = originalOverflow;
+        });
 
         document.querySelectorAll('.journal-post-cover img, #journal-prose img').forEach(img => {
             if (!img.closest('.journal-post-cover')) img.loading = 'lazy';
@@ -253,9 +313,13 @@
             const script = document.createElement('script');
             script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';
             script.async = true;
+            script.onerror = () => { script.remove(); };
             document.head.appendChild(script);
         }
     }
+
+    const yearEl = document.getElementById('journal-copyright-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     applyLanguage();
 })();

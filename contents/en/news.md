@@ -24,12 +24,12 @@
       <h3>First CMG World Robot Mount Tai Climbing Competition</h3>
       <p>I served as our team’s technical lead for the <strong>humanoid racing event at the First CMG World Robot Mount Tai Climbing Competition</strong>. We took <strong>third place in the challenge race</strong>. A few regrets remain, to be made up for on the next climb.
         <span class="timeline-links" role="group" aria-label="Competition media and notes">
-          <span class="hover-gallery" data-gallery-label="Mount Tai humanoid racing competition photos" data-images='["static/assets/img/taishan/challenge_results.png","static/assets/img/taishan/img_5933.jpg","static/assets/img/taishan/img_5936.jpg","static/assets/img/taishan/img_5939.jpg","static/assets/img/taishan/img_5926.jpg","static/assets/img/taishan/1966.jpg"]' data-thumbs='["static/assets/img/thumbs/challenge_results.jpg","static/assets/img/thumbs/img_5933.jpg","static/assets/img/thumbs/img_5936.jpg","static/assets/img/thumbs/img_5939.jpg","static/assets/img/thumbs/img_5926.jpg","static/assets/img/thumbs/1966.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">View competition photos</button></span>
+          <span class="hover-gallery" data-gallery-label="Mount Tai humanoid racing competition photos" data-images='["/static/assets/img/taishan/challenge_results.png","/static/assets/img/taishan/img_5933.jpg","/static/assets/img/taishan/img_5936.jpg","/static/assets/img/taishan/img_5939.jpg","/static/assets/img/taishan/img_5926.jpg","/static/assets/img/taishan/1966.jpg"]' data-thumbs='["/static/assets/img/thumbs/challenge_results.jpg","/static/assets/img/thumbs/img_5933.jpg","/static/assets/img/thumbs/img_5936.jpg","/static/assets/img/thumbs/img_5939.jpg","/static/assets/img/thumbs/img_5926.jpg","/static/assets/img/thumbs/1966.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">View competition photos</button></span>
           <span class="timeline-link-item">
             <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="https://weixin.qq.com/sph/AH2zfz3jAe" target="_blank" rel="noopener noreferrer" aria-label="CCTV interview on WeChat Channels (opens in a new tab)">CCTV interview<span class="timeline-link-arrow" aria-hidden="true">↗</span></a>
           </span>
           <span class="timeline-link-item">
-            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="journal/taishan01/" hreflang="zh-CN">Competition note (Chinese)</a>
+            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="/journal/taishan01/?lang=en" hreflang="zh-CN">Competition note (Chinese)</a>
           </span>
         </span>
       </p>
@@ -43,9 +43,9 @@
       <p>
         Participated in a mathematical modeling competition. The answers are submitted; the stories stay here.
         <span class="timeline-links" role="group" aria-label="Mathematical modeling links">
-          <span class="hover-gallery" data-gallery-label="Mathematical modeling competition photo" data-images='["static/assets/img/modeling_competition.jpg"]' data-thumbs='["static/assets/img/thumbs/modeling_competition.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">View post-competition photo</button></span>
+          <span class="hover-gallery" data-gallery-label="Mathematical modeling competition photo" data-images='["/static/assets/img/modeling_competition.jpg"]' data-thumbs='["/static/assets/img/thumbs/modeling_competition.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">View post-competition photo</button></span>
           <span class="timeline-link-item">
-            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="journal/modeling-memories/" hreflang="zh-CN">Reflection note (Chinese)</a>
+            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="/journal/modeling-memories/?lang=en" hreflang="zh-CN">Reflection note (Chinese)</a>
           </span>
         </span>
       </p>
@@ -78,9 +78,9 @@
       <p>
         Received my B.Eng. degree in Computer Science and Technology from Inner Mongolia Agricultural University.
         <span class="timeline-links" role="group" aria-label="Graduation links">
-          <span class="hover-gallery" data-gallery-label="Graduation photos" data-images='["static/assets/img/graduation_1.jpg","static/assets/img/graduation_2.jpg","static/assets/img/graduation_3.jpg"]' data-thumbs='["static/assets/img/thumbs/graduation_1.jpg","static/assets/img/thumbs/graduation_2.jpg","static/assets/img/thumbs/graduation_3.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">View graduation photos</button></span>
+          <span class="hover-gallery" data-gallery-label="Graduation photos" data-images='["/static/assets/img/graduation_1.jpg","/static/assets/img/graduation_2.jpg","/static/assets/img/graduation_3.jpg"]' data-thumbs='["/static/assets/img/thumbs/graduation_1.jpg","/static/assets/img/thumbs/graduation_2.jpg","/static/assets/img/thumbs/graduation_3.jpg"]'><button type="button" class="hover-gallery-trigger timeline-link" aria-expanded="false">View graduation photos</button></span>
           <span class="timeline-link-item">
-            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="journal/undergraduate-thesis-acknowledgments/" hreflang="zh-CN">Thesis acknowledgments (Chinese)</a>
+            <span class="timeline-link-divider" aria-hidden="true">·</span><a class="timeline-link" href="/journal/undergraduate-thesis-acknowledgments/?lang=en" hreflang="zh-CN">Thesis acknowledgments (Chinese)</a>
           </span>
         </span>
       </p>

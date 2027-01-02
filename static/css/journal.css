@@ -193,7 +193,7 @@
     transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
 }
 
-.journal-controls button:first-child {
+#journal-theme {
     font-size: 20px;
 }
 
@@ -325,6 +325,37 @@
     font-weight: 500;
 }
 
+.journal-tag-filters {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.journal-page .journal-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.journal-page .journal-tag:hover,
+.journal-page .journal-tag[aria-pressed="true"] {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    background: var(--accent-soft);
+}
+
+.journal-page .journal-tag[aria-pressed="true"] {
+    font-weight: 500;
+}
+
 .journal-results-bar {
     display: flex;
     align-items: center;
@@ -397,7 +428,14 @@
 .journal-card-copy > p {
     font-size: 15px;
     color: var(--text-secondary);
-    margin: 0 0 16px;
+    margin: 0 0 14px;
+}
+
+.journal-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 0 0 14px;
 }
 
 .journal-card .journal-card-read {
@@ -417,6 +455,11 @@
     border: 1px solid var(--border-color);
     display: block;
     background: var(--bg-secondary);
+}
+
+.journal-card-cover picture {
+    display: block;
+    width: 100%;
 }
 
 .journal-card-cover img {
@@ -463,14 +506,14 @@
     color: var(--link-color);
 }
 
-.journal-back {
+.journal-page .journal-back {
     font-size: 14.5px;
     color: var(--text-secondary);
     align-self: flex-start;
     margin-bottom: 28px;
 }
 
-.journal-back:hover {
+.journal-page .journal-back:hover {
     color: var(--link-color);
 }
 
@@ -641,9 +684,7 @@
 .journal-post-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    font-size: 13.5px;
-    color: var(--accent-color);
+    gap: 8px 10px;
     margin-top: 36px;
 }
 

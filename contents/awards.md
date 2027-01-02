@@ -4,7 +4,7 @@
     <ol class="education-list">
       <li>
         <div class="education-school">
-          <img src="static/assets/img/education/shandong-university.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+          <img src="/static/assets/img/education/shandong-university.png" alt="" width="36" height="36" loading="lazy" decoding="async">
           <strong>山东大学</strong>
           <span>硕士研究生 · 保研</span>
         </div>
@@ -12,7 +12,7 @@
       </li>
       <li>
         <div class="education-school">
-          <img src="static/assets/img/education/inner-mongolia-agricultural-university.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+          <img src="/static/assets/img/education/inner-mongolia-agricultural-university.png" alt="" width="36" height="36" loading="lazy" decoding="async">
           <strong>内蒙古农业大学</strong>
           <span>计算机科学与技术 · 本科</span>
         </div>

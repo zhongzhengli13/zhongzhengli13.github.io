@@ -9,13 +9,14 @@ layout: journal-shell
       <h1>{{ page.title | escape }}</h1>
       {% if page.summary %}<p class="journal-post-summary">{{ page.summary | escape }}</p>{% endif %}
     </header>
-    {% if page.cover %}
+    {% assign cover_path = page.cover | default: '' | strip %}
+    {% if cover_path != '' %}
     <figure class="journal-post-cover">
-      <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}" decoding="async">
+      <img src="{{ cover_path | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}" decoding="async">
     </figure>
     {% endif %}
     <div class="journal-prose" id="journal-prose">{{ content }}</div>
-    {% if page.tags.size > 0 %}<div class="journal-post-tags">{% for tag in page.tags %}<span># {{ tag | escape }}</span>{% endfor %}</div>{% endif %}
+    {% if page.tags.size > 0 %}<div class="journal-post-tags" aria-label="标签" data-j18n-aria="tagsLabel">{% for tag in page.tags %}{% assign tag_encoded = tag | url_encode %}<a class="journal-tag" href="{{ '/journal/?tag=' | append: tag_encoded | relative_url }}"># {{ tag | escape }}</a>{% endfor %}</div>{% endif %}
     <div class="journal-post-end"><span aria-hidden="true">—</span><span data-j18n="postEnd">记于此，待续。</span></div>
     {% assign sorted_entries = site.journal | where_exp: 'entry', 'entry.published != false' | sort: 'date' %}
     {% assign prev_entry = nil %}

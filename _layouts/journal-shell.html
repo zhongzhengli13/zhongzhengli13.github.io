@@ -1,25 +1,62 @@
+{% assign cover_path = page.cover | default: '' | strip -%}
+{% assign page_desc = page.description | default: page.summary | default: '研究之外，记下生活。李中政的日记、随笔与学习记录。' -%}
+{% assign og_image_path = cover_path %}{% if og_image_path == '' %}{% assign og_image_path = '/static/assets/img/og-card-zh.png' %}{% endif -%}
+{% assign og_image_alt = page.cover_alt | default: '' | strip %}{% if og_image_alt == '' %}{% if cover_path != '' %}{% assign og_image_alt = page.title %}{% else %}{% assign og_image_alt = '李中政个人学术主页与随笔预览卡片' %}{% endif %}{% endif -%}
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }} · Zhongzheng Li</title>
-  <meta name="description" content="{{ page.description | default: page.summary | default: '研究之外，记下生活。李中政的日记、随笔与学习记录。' | escape }}">
+  <meta name="description" content="{{ page_desc | escape }}">
   <meta property="og:title" content="{{ page.title | escape }} · Zhongzheng Li">
-  <meta property="og:description" content="{{ page.summary | default: '研究之外，记下生活。' | escape }}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
   <meta property="og:type" content="{% if page.collection == 'journal' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:image" content="{{ page.cover | default: '/static/assets/img/taishan/img_5939.jpg' | absolute_url }}">
+  <meta property="og:image" content="{{ og_image_path | absolute_url }}">
+  <meta property="og:image:alt" content="{{ og_image_alt | escape }}">
+  {% if cover_path == '' -%}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {% endif -%}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page.title | escape }} · Zhongzheng Li">
-  <meta name="twitter:description" content="{{ page.summary | default: '研究之外，记下生活。' | escape }}">
-  <meta name="twitter:image" content="{{ page.cover | default: '/static/assets/img/taishan/img_5939.jpg' | absolute_url }}">
+  <meta name="twitter:description" content="{{ page_desc | escape }}">
+  <meta name="twitter:image" content="{{ og_image_path | absolute_url }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" type="application/atom+xml" title="Zhongzheng Li · 随笔" href="{{ '/feed.xml' | relative_url }}">
   <link rel="icon" href="{{ '/static/assets/favicon.ico' | relative_url }}">
   <link rel="apple-touch-icon" sizes="180x180" href="{{ '/static/assets/apple-touch-icon.png' | relative_url }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.2.8/wght.css" rel="stylesheet">
+  {% if page.collection == 'journal' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify | replace: '</', '<\/' }},
+    "description": {{ page.description | default: page.summary | default: page.title | jsonify | replace: '</', '<\/' }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+    "inLanguage": "zh-CN",
+    "articleSection": {{ page.category | default: '随笔' | jsonify | replace: '</', '<\/' }},
+    {% if page.tags.size > 0 %}"keywords": {{ page.tags | jsonify | replace: '</', '<\/' }},{% endif %}
+    "image": "{{ og_image_path | absolute_url }}",
+    "url": "{{ page.url | absolute_url }}",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "{{ page.url | absolute_url }}"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Zhongzheng Li",
+      "alternateName": "李中政",
+      "url": "https://zhongzhengli13.github.io/"
+    }
+  }
+  </script>
+  {% endif %}
   <script>
     try {
       const theme = localStorage.getItem('theme');
@@ -35,7 +72,7 @@
   <div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
   <div class="journal-frame">
     <aside class="journal-sidebar" aria-label="随笔导航" data-j18n-aria="navigation">
-      <a class="journal-identity" href="{{ '/' | relative_url }}" aria-label="Zhongzheng Li · 首页">
+      <a class="journal-identity" href="{{ '/' | relative_url }}" data-home-link aria-label="Zhongzheng Li · 首页">
         <span class="journal-monogram" aria-hidden="true">Hi<span>～</span></span>
         <strong>Zhongzheng Li</strong>
         <span class="journal-chinese-name">李中政</span>
@@ -43,21 +80,21 @@
       <p class="journal-sidebar-note" data-j18n="asideNote">研究之外，
 记下生活。</p>
       <nav class="journal-nav">
-        <a href="{{ '/' | relative_url }}"><span aria-hidden="true">↗</span><span data-j18n="home">学术主页</span></a>
+        <a href="{{ '/' | relative_url }}" data-home-link><span aria-hidden="true">↗</span><span data-j18n="home">学术主页</span></a>
         <a href="{{ '/journal/' | relative_url }}" class="is-current" aria-current="{% if page.collection == 'journal' %}true{% else %}page{% endif %}"><span aria-hidden="true">✎</span><span data-j18n="journal">随笔</span></a>
       </nav>
       <div class="journal-sidebar-bottom">
         <div class="journal-controls">
-          <button type="button" id="journal-theme" aria-label="切换深浅色" aria-pressed="false">◐</button>
           <button type="button" id="journal-lang" aria-label="Switch interface to English">EN</button>
+          <button type="button" id="journal-theme" aria-label="切换深浅色" aria-pressed="false">◐</button>
         </div>
-        <p>© {{ site.time | date: '%Y' }} Zhongzheng Li</p>
+        <p>© <span id="journal-copyright-year">{{ site.time | date: '%Y' }}</span> Zhongzheng Li</p>
         <a class="journal-write-link" href="{{ '/admin/' | relative_url }}" data-j18n="write">写随笔 ↗</a>
       </div>
     </aside>
     <main id="journal-main" class="journal-main" tabindex="-1">
       {{ content }}
-      <footer class="journal-footer"><span data-j18n="footer">日常有迹，来日可寻。</span><div><a href="{{ '/admin/' | relative_url }}" data-j18n="write">写随笔 ↗</a><span aria-hidden="true"> · </span><a href="{{ '/' | relative_url }}" data-j18n="backHome">返回主页 ↗</a></div></footer>
+      <footer class="journal-footer"><span data-j18n="footer">日常有迹，来日可寻。</span><div><a href="{{ '/feed.xml' | relative_url }}">RSS</a><span aria-hidden="true"> · </span><a href="{{ '/admin/' | relative_url }}" data-j18n="write">写随笔 ↗</a><span aria-hidden="true"> · </span><a href="{{ '/' | relative_url }}" data-home-link data-j18n="backHome">返回主页 ↗</a></div></footer>
     </main>
   </div>
   <dialog class="journal-lightbox" id="journal-lightbox" aria-label="照片查看器" data-j18n-aria="photoViewer">

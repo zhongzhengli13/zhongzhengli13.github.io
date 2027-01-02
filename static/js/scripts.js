@@ -1,106 +1,51 @@
-const i18n = {
-    zh: {
-        'page-title': '李中政 · Zhongzheng Li | 人形机器人',
-        'nav-aria': '主导航',
-        'menu-aria': '切换导航菜单',
-        'nav-home': '关于',
-        'nav-projects': '研究',
-        'nav-news': '动态',
-        'nav-pubs': '论文',
-        'nav-awards': '经历',
-        'nav-journal': '随笔',
-        'projects-subtitle': '研究项目',
-        'open-source-subtitle': '开源项目',
-        'open-source-description': '面向 Unitree G1 人形机器人的 MuJoCo Sim2Sim 验证工具，支持 ONNX 感知运动策略推理与深度编码器接入。',
-        'news-subtitle': '近期动态',
-        'earlier-news': '查看更早动态',
-        'publications-subtitle': '论文',
-        'awards-subtitle': '教育与荣誉',
-        'skip-content': '跳到正文',
-        'affiliation': '硕士研究生 · 山东大学',
-        'portrait-alt': '李中政在计算机与人工智能学院楼前',
-        'visitor-map': '访客足迹',
-        'video-source': '在 B 站打开 ↗'
-    },
-    en: {
-        'page-title': 'Zhongzheng Li | Humanoid Robotics',
-        'nav-aria': 'Main navigation',
-        'menu-aria': 'Toggle navigation',
-        'nav-home': 'About',
-        'nav-projects': 'Research',
-        'nav-news': 'News',
-        'nav-pubs': 'Publications',
-        'nav-awards': 'Background',
-        'nav-journal': 'Journal',
-        'projects-subtitle': 'Research',
-        'open-source-subtitle': 'Selected Open Source',
-        'open-source-description': 'A MuJoCo Sim2Sim tool for validating perceptive locomotion policies for the Unitree G1 humanoid. It runs existing ONNX policies and supports a depth perception encoder.',
-        'news-subtitle': 'Recent news',
-        'earlier-news': 'View earlier news',
-        'publications-subtitle': 'Publications',
-        'awards-subtitle': 'Education & honors',
-        'skip-content': 'Skip to content',
-        'affiliation': "Master's student · Shandong University",
-        'portrait-alt': 'Zhongzheng Li outside the College of Computing and AI',
-        'visitor-map': 'Visitor map',
-        'video-source': 'Open on Bilibili ↗'
-    }
-};
-
 const MATH_PATTERN = /\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|(?:^|[^\\])\$[^$\s][^$\n]*?\$/;
-
-function readStorage(key) {
-    try { return localStorage.getItem(key); } catch { return null; }
-}
 
 function saveStorage(key, value) {
     try { localStorage.setItem(key, value); } catch {}
 }
 
-function detectInitialLang() {
-    const param = new URLSearchParams(window.location.search).get('lang');
-    if (param === 'en' || param === 'zh') {
-        saveStorage('lang', param);
-        return param;
+const currentLang = document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'zh';
+
+const uiStrings = {
+    zh: {
+        earlierNews: '查看更早动态',
+        cvTitle: 'CV 正在更新中',
+        cvMsg: '我还在整理适合公开展示的版本，完成后会放到这里。',
+        photoViewer: '照片查看器',
+        closePhoto: '关闭照片',
+        prevPhoto: '上一张照片',
+        nextPhoto: '下一张照片',
+        themeLight: '切换为浅色模式',
+        themeDark: '切换为深色模式',
+        watchDemo: '观看演示视频',
+        viewPhotos: '查看比赛照片',
+        copyBibtex: '复制 BibTeX',
+        copiedBibtex: '已复制 ✓',
+        copyFailed: '请手动复制',
+        defaultGallery: '照片集'
+    },
+    en: {
+        earlierNews: 'View earlier news',
+        cvTitle: 'CV is being updated',
+        cvMsg: 'A refreshed version will be available after the content is finalized.',
+        photoViewer: 'Photo viewer',
+        closePhoto: 'Close photo',
+        prevPhoto: 'Previous photo',
+        nextPhoto: 'Next photo',
+        themeLight: 'Switch to light mode',
+        themeDark: 'Switch to dark mode',
+        watchDemo: 'Watch demo video',
+        viewPhotos: 'View competition photos',
+        copyBibtex: 'Copy BibTeX',
+        copiedBibtex: 'Copied ✓',
+        copyFailed: 'Copy manually',
+        defaultGallery: 'Photo gallery'
     }
-    return readStorage('lang') === 'en' ? 'en' : 'zh';
-}
+};
 
-let currentLang = detectInitialLang();
-
-function applyI18n() {
-    const strings = i18n[currentLang];
-    document.title = strings['page-title'];
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (strings[key]) el.textContent = strings[key];
-    });
-    ['projects-subtitle', 'news-subtitle', 'publications-subtitle', 'awards-subtitle'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && strings[id]) el.textContent = strings[id];
-    });
-    const nav = document.getElementById('mainNav');
-    if (nav) nav.setAttribute('aria-label', strings['nav-aria']);
-    const toggler = document.getElementById('navbar-toggler');
-    if (toggler) toggler.setAttribute('aria-label', strings['menu-aria']);
-    const portraitImg = document.querySelector('#avatar img');
-    if (portraitImg) portraitImg.alt = strings['portrait-alt'];
-
-    const langButton = document.getElementById('lang-toggle');
-    if (langButton) {
-        langButton.textContent = currentLang === 'zh' ? 'EN' : '中';
-        langButton.setAttribute('aria-label', currentLang === 'zh' ? 'Switch to English' : '切换为中文');
-    }
-    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
-    updateThemeButton();
-}
+const t = uiStrings[currentLang];
 
 function showCvToast() {
-    const lang = currentLang;
-    const title = lang === 'en' ? 'CV is being updated' : 'CV 正在更新中';
-    const msg = lang === 'en'
-        ? 'A refreshed version will be available after the content is finalized.'
-        : '我还在整理适合公开展示的版本，完成后会放到这里。';
     const existing = document.querySelector('.cv-toast');
     if (existing) existing.remove();
 
@@ -108,9 +53,9 @@ function showCvToast() {
     tip.className = 'cv-toast';
     tip.setAttribute('role', 'status');
     const heading = document.createElement('strong');
-    heading.textContent = title;
+    heading.textContent = t.cvTitle;
     const detail = document.createElement('span');
-    detail.textContent = msg;
+    detail.textContent = t.cvMsg;
     tip.append(heading, detail);
     document.body.appendChild(tip);
 
@@ -134,12 +79,195 @@ function groupEarlierNews() {
     const details = document.createElement('details');
     details.className = 'academic-details';
     const summary = document.createElement('summary');
-    summary.dataset.i18n = 'earlier-news';
+    summary.textContent = t.earlierNews;
     const earlier = document.createElement('div');
     earlier.className = 'timeline';
     earlier.append(...Array.from(timeline.children).slice(visibleCount));
     details.append(summary, earlier);
     timeline.after(details);
+}
+
+// Multi-image accessible lightbox with keyboard, swipe, preload, and focus restoration.
+const lightboxState = {
+    overlay: null,
+    items: [],
+    index: 0,
+    requestId: 0,
+    touchStartX: null,
+    touchStartY: null,
+    returnFocus: null,
+    fallbackFocus: null
+};
+
+function renderLightboxItem() {
+    const { overlay, items, index } = lightboxState;
+    if (!overlay || !items.length) return;
+    const item = items[index];
+    const img = overlay.querySelector('.lightbox-image');
+    const counter = overlay.querySelector('.lightbox-counter');
+    const prevBtn = overlay.querySelector('.lightbox-prev');
+    const nextBtn = overlay.querySelector('.lightbox-next');
+    const isMulti = items.length > 1;
+
+    prevBtn.hidden = !isMulti;
+    nextBtn.hidden = !isMulti;
+    counter.hidden = !isMulti;
+    if (isMulti) {
+        counter.textContent = `${index + 1} / ${items.length}`;
+    }
+
+    const reqId = ++lightboxState.requestId;
+    img.classList.add('is-loading');
+
+    const loader = new Image();
+    const finish = () => {
+        if (reqId !== lightboxState.requestId || !overlay.open) return;
+        img.src = item.src;
+        img.alt = item.alt || '';
+        img.classList.remove('is-loading');
+    };
+    loader.onload = finish;
+    loader.onerror = finish;
+    loader.src = item.src;
+    if (loader.complete) finish();
+}
+
+function stepLightbox(delta) {
+    const { items } = lightboxState;
+    if (items.length <= 1) return;
+    lightboxState.index = (lightboxState.index + delta + items.length) % items.length;
+    renderLightboxItem();
+}
+
+function ensureLightbox() {
+    if (lightboxState.overlay) return lightboxState.overlay;
+
+    const overlay = document.createElement('dialog');
+    overlay.className = 'lightbox-overlay';
+    overlay.tabIndex = -1;
+    overlay.setAttribute('aria-label', t.photoViewer);
+    overlay.innerHTML =
+        `<button type="button" class="lightbox-close" aria-label="${t.closePhoto}">&times;</button>` +
+        `<button type="button" class="lightbox-nav lightbox-prev" aria-label="${t.prevPhoto}" hidden>&#8249;</button>` +
+        `<img class="lightbox-image" alt="">` +
+        `<button type="button" class="lightbox-nav lightbox-next" aria-label="${t.nextPhoto}" hidden>&#8250;</button>` +
+        `<div class="lightbox-counter" aria-live="polite" hidden></div>`;
+
+    overlay.querySelector('.lightbox-close').addEventListener('click', () => overlay.close());
+    overlay.querySelector('.lightbox-prev').addEventListener('click', event => {
+        event.stopPropagation();
+        stepLightbox(-1);
+    });
+    overlay.querySelector('.lightbox-next').addEventListener('click', event => {
+        event.stopPropagation();
+        stepLightbox(1);
+    });
+    overlay.addEventListener('click', event => {
+        if (event.target === overlay) overlay.close();
+    });
+    document.addEventListener('keydown', event => {
+        if (!overlay.open || lightboxState.items.length <= 1) return;
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            stepLightbox(-1);
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            stepLightbox(1);
+        } else if (event.key === 'Home') {
+            event.preventDefault();
+            lightboxState.index = 0;
+            renderLightboxItem();
+        } else if (event.key === 'End') {
+            event.preventDefault();
+            lightboxState.index = lightboxState.items.length - 1;
+            renderLightboxItem();
+        }
+    });
+    overlay.addEventListener('touchstart', event => {
+        if (event.touches.length === 1) {
+            lightboxState.touchStartX = event.touches[0].clientX;
+            lightboxState.touchStartY = event.touches[0].clientY;
+        } else {
+            lightboxState.touchStartX = null;
+            lightboxState.touchStartY = null;
+        }
+    }, { passive: true });
+    overlay.addEventListener('touchcancel', () => {
+        lightboxState.touchStartX = null;
+        lightboxState.touchStartY = null;
+    }, { passive: true });
+    overlay.addEventListener('touchend', event => {
+        if (lightboxState.touchStartX === null || event.changedTouches.length !== 1) return;
+        const dx = event.changedTouches[0].clientX - lightboxState.touchStartX;
+        const dy = event.changedTouches[0].clientY - lightboxState.touchStartY;
+        lightboxState.touchStartX = null;
+        lightboxState.touchStartY = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            stepLightbox(dx < 0 ? 1 : -1);
+        }
+    }, { passive: true });
+    overlay.addEventListener('close', () => {
+        lightboxState.requestId++;
+        const img = overlay.querySelector('.lightbox-image');
+        img.removeAttribute('src');
+        img.alt = '';
+        img.classList.remove('is-loading');
+        document.body.style.overflow = overlay.dataset.previousOverflow || '';
+        const target = lightboxState.returnFocus;
+        const fallback = lightboxState.fallbackFocus;
+        lightboxState.returnFocus = null;
+        lightboxState.fallbackFocus = null;
+        if (target && target.isConnected && target.getClientRects().length) {
+            target.focus({ preventScroll: true });
+        } else if (fallback && fallback.isConnected) {
+            fallback.focus({ preventScroll: true });
+        }
+    });
+
+    document.body.appendChild(overlay);
+    lightboxState.overlay = overlay;
+    return overlay;
+}
+
+function openLightbox(itemsOrSrc, altOrIndex = 0, opener = document.activeElement) {
+    const overlay = ensureLightbox();
+    let items;
+    let startIndex = 0;
+
+    if (Array.isArray(itemsOrSrc)) {
+        items = itemsOrSrc;
+        startIndex = Math.max(0, Math.min(Number(altOrIndex) || 0, items.length - 1));
+    } else {
+        items = [{ src: itemsOrSrc, alt: String(altOrIndex || '') }];
+    }
+    if (!items.length) return;
+
+    lightboxState.items = items;
+    lightboxState.index = startIndex;
+    lightboxState.returnFocus = opener instanceof HTMLElement ? opener : null;
+    lightboxState.fallbackFocus = opener instanceof HTMLElement
+        ? opener.closest('.hover-gallery')?.querySelector('.hover-gallery-trigger') || null
+        : null;
+
+    if (!overlay.open) {
+        overlay.dataset.previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        overlay.showModal();
+    }
+    renderLightboxItem();
+}
+
+function openResearchGallery(galleryBtn) {
+    try {
+        const srcs = JSON.parse(galleryBtn.dataset.researchGallery);
+        const label = galleryBtn.dataset.galleryLabel || t.defaultGallery;
+        const start = Number(galleryBtn.dataset.galleryStart) || 0;
+        const items = srcs.map((src, idx) => ({
+            src,
+            alt: srcs.length > 1 ? `${label} ${idx + 1}` : label
+        }));
+        openLightbox(items, start, galleryBtn);
+    } catch {}
 }
 
 function initHoverGalleries() {
@@ -152,7 +280,11 @@ function initHoverGalleries() {
         const thumbs = gallery.hasAttribute('data-thumbs')
             ? JSON.parse(gallery.getAttribute('data-thumbs'))
             : images;
-        const galleryLabel = gallery.dataset.galleryLabel || (currentLang === 'en' ? 'Graduation photos' : '毕业照片');
+        const galleryLabel = gallery.dataset.galleryLabel || t.defaultGallery;
+        const lightboxItems = images.map((src, idx) => ({
+            src,
+            alt: images.length > 1 ? `${galleryLabel} ${idx + 1}` : galleryLabel
+        }));
         let popup = null;
         let hideTimeout = null;
         let pinned = false;
@@ -176,7 +308,7 @@ function initHoverGalleries() {
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'gallery-photo';
-                const label = `${galleryLabel} ${index + 1}`;
+                const label = lightboxItems[index].alt;
                 button.setAttribute('aria-label', label);
                 const img = document.createElement('img');
                 img.src = thumbSrc;
@@ -186,7 +318,7 @@ function initHoverGalleries() {
                 img.loading = 'lazy';
                 img.decoding = 'async';
                 button.appendChild(img);
-                button.addEventListener('click', () => openLightbox(fullSrc, label));
+                button.addEventListener('click', () => openLightbox(lightboxItems, index, button));
                 popup.appendChild(button);
             });
             popup.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
@@ -241,33 +373,6 @@ function initHoverGalleries() {
     });
 }
 
-function openLightbox(src, alt) {
-    let overlay = document.querySelector('.lightbox-overlay');
-    if (!overlay) {
-        overlay = document.createElement('dialog');
-        overlay.className = 'lightbox-overlay';
-        overlay.innerHTML = '<button type="button" class="lightbox-close">&times;</button><img>';
-        overlay.querySelector('button').addEventListener('click', () => overlay.close());
-        overlay.addEventListener('click', event => {
-            if (event.target === overlay) overlay.close();
-        });
-        overlay.addEventListener('close', () => {
-            document.body.style.overflow = overlay.dataset.previousOverflow || '';
-        });
-        document.body.appendChild(overlay);
-    }
-    overlay.setAttribute('aria-label', currentLang === 'en' ? 'Photo viewer' : '照片查看器');
-    overlay.querySelector('button').setAttribute('aria-label', currentLang === 'en' ? 'Close photo' : '关闭照片');
-    const img = overlay.querySelector('img');
-    img.src = src;
-    img.alt = alt;
-    if (!overlay.open) {
-        overlay.dataset.previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        overlay.showModal();
-    }
-}
-
 function getActiveTheme() {
     const savedTheme = document.documentElement.dataset.theme;
     if (savedTheme) return savedTheme;
@@ -277,9 +382,7 @@ function getActiveTheme() {
 function updateThemeButton() {
     const isDark = getActiveTheme() === 'dark';
     document.querySelectorAll('[data-theme-toggle]').forEach(button => {
-        button.setAttribute('aria-label', currentLang === 'zh'
-            ? (isDark ? '切换为浅色模式' : '切换为深色模式')
-            : (isDark ? 'Switch to light mode' : 'Switch to dark mode'));
+        button.setAttribute('aria-label', isDark ? t.themeLight : t.themeDark);
         button.setAttribute('aria-pressed', String(isDark));
     });
 }
@@ -302,11 +405,26 @@ function initResearchVideos() {
         document.body.style.overflow = previousOverflow;
     });
     document.addEventListener('click', event => {
+        const galleryBtn = event.target.closest('[data-research-gallery]');
+        if (galleryBtn) {
+            openResearchGallery(galleryBtn);
+            return;
+        }
+
         const trigger = event.target.closest('[data-research-video], [data-play-research-cover]');
         if (!trigger || dialog.open) return;
-        const button = trigger.hasAttribute('data-play-research-cover')
-            ? trigger.closest('.research-entry')?.querySelector('[data-research-cover]:not([hidden]) [data-research-video]')
-            : trigger;
+        let button = trigger;
+        if (trigger.hasAttribute('data-play-research-cover')) {
+            const entry = trigger.closest('.research-entry');
+            const activeCover = entry?.querySelector('[data-research-cover]:not([hidden])');
+            const activeGallery = activeCover?.querySelector('[data-research-gallery]');
+            if (activeGallery) {
+                openResearchGallery(activeGallery);
+                return;
+            }
+            button = activeCover?.querySelector('[data-research-video]')
+                || entry?.querySelector('[data-research-video]');
+        }
         if (!button) return;
         const bvid = button.dataset.researchVideo;
         if (!/^BV[0-9A-Za-z]{10}$/.test(bvid)) return;
@@ -333,12 +451,59 @@ function initResearchCoverSwitches() {
         if (!gallery) return;
 
         const selected = button.dataset.selectResearchCover;
+        let activeCover = null;
         gallery.querySelectorAll('[data-research-cover]').forEach(cover => {
-            cover.hidden = cover.dataset.researchCover !== selected;
+            const isSelected = cover.dataset.researchCover === selected;
+            cover.hidden = !isSelected;
+            if (isSelected) activeCover = cover;
         });
         gallery.querySelectorAll('[data-select-research-cover]').forEach(option => {
             option.setAttribute('aria-pressed', String(option === button));
         });
+
+        const cta = gallery.closest('.research-entry')?.querySelector('[data-play-research-cover]');
+        if (cta && activeCover) {
+            cta.textContent = activeCover.querySelector('[data-research-gallery]')
+                ? t.viewPhotos
+                : t.watchDemo;
+        }
+    });
+}
+
+function initBibtexCopy() {
+    document.addEventListener('click', async event => {
+        const btn = event.target.closest('[data-copy-bibtex]');
+        if (!btn) return;
+        const code = btn.closest('.paper-bibtex-box')?.querySelector('code');
+        if (!code) return;
+        const text = code.textContent.trim();
+        let ok = false;
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(text);
+                ok = true;
+            }
+        } catch {}
+        if (!ok) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.readOnly = true;
+                ta.style.position = 'fixed';
+                ta.style.top = '0';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                ok = document.execCommand('copy');
+                ta.remove();
+                btn.focus({ preventScroll: true });
+            } catch {}
+        }
+        btn.textContent = ok ? t.copiedBibtex : t.copyFailed;
+        clearTimeout(btn._resetTimer);
+        btn._resetTimer = setTimeout(() => {
+            btn.textContent = t.copyBibtex;
+        }, 1800);
     });
 }
 
@@ -368,7 +533,7 @@ function initResponsiveNav() {
     });
 
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+        if (event.key === 'Escape' && !document.querySelector('dialog[open]') && menu.classList.contains('is-open')) {
             setOpen(false);
             toggler.focus();
         }
@@ -380,32 +545,6 @@ function initResponsiveNav() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-    const homeSections = [...document.querySelectorAll('template[data-home-section]')].map(template => {
-        const target = document.getElementById(template.dataset.homeSection);
-        return { target, html: { zh: target.innerHTML, en: template.innerHTML } };
-    });
-    let renderedLang = 'zh';
-    let refreshNavigation = () => {};
-
-    function renderHomeContent() {
-        if (renderedLang !== currentLang) {
-            closeHoverGalleries();
-            homeSections.forEach(({ target, html }) => {
-                window.MathJax?.typesetClear?.([target]);
-                target.innerHTML = html[currentLang];
-            });
-            renderedLang = currentLang;
-        }
-        groupEarlierNews();
-        applyI18n();
-        initHoverGalleries();
-        homeSections.forEach(({ target }) => {
-            if (MATH_PATTERN.test(target.textContent)) window.loadMathJax?.(target);
-        });
-        refreshNavigation();
-    }
-
-    // Track active section, header shadow, and hover-gallery positioning in a single throttled listener.
     const mainNav = document.getElementById('mainNav');
     const sections = mainNav
         ? [...mainNav.querySelectorAll('.nav-link[href^="#"]')]
@@ -413,7 +552,7 @@ window.addEventListener('DOMContentLoaded', () => {
             .filter(item => item.section)
         : [];
 
-    refreshNavigation = () => {
+    const refreshNavigation = () => {
         if (!mainNav || !sections.length) return;
         let active = sections[0];
         const cutoff = mainNav.offsetHeight + 96;
@@ -447,17 +586,15 @@ window.addEventListener('DOMContentLoaded', () => {
         closeHoverGalleries();
     });
 
-    // Language toggle with shareable ?lang=en URL syncing
-    document.getElementById('lang-toggle')?.addEventListener('click', () => {
-        const videoDialog = document.getElementById('research-video-dialog');
-        if (videoDialog?.open) videoDialog.close();
-        currentLang = currentLang === 'zh' ? 'en' : 'zh';
-        saveStorage('lang', currentLang);
-        const url = new URL(window.location.href);
-        if (currentLang === 'en') url.searchParams.set('lang', 'en');
-        else url.searchParams.delete('lang');
-        window.history.replaceState(null, '', url);
-        renderHomeContent();
+    // Explicit language switch: remember preference and preserve section hash.
+    document.getElementById('lang-toggle')?.addEventListener('click', event => {
+        const link = event.currentTarget;
+        const targetLang = link.dataset.switchLang;
+        if (targetLang === 'en' || targetLang === 'zh') saveStorage('lang', targetLang);
+        if (window.location.hash && !link.hash && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+            event.preventDefault();
+            window.location.href = link.getAttribute('href') + window.location.hash;
+        }
     });
 
     document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
@@ -468,7 +605,7 @@ window.addEventListener('DOMContentLoaded', () => {
         const photo = event.target.closest('[data-profile-photo]');
         if (photo && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
             event.preventDefault();
-            openLightbox(photo.href, photo.querySelector('img').alt);
+            openLightbox(photo.href, photo.querySelector('img')?.alt || '', photo);
             return;
         }
         const cvTrigger = event.target.closest('[data-cv-toast]');
@@ -483,17 +620,26 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !document.querySelector('.lightbox-overlay[open]')) {
+        if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
             const gallery = document.activeElement?.closest?.('.hover-gallery');
             gallery?.querySelector('.hover-gallery-trigger')?.focus();
             closeHoverGalleries();
         }
     });
 
+    groupEarlierNews();
+    initHoverGalleries();
     initResponsiveNav();
     initResearchVideos();
     initResearchCoverSwitches();
+    initBibtexCopy();
+    updateThemeButton();
+
     const yearEl = document.getElementById('copyright-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
-    renderHomeContent();
+
+    document.querySelectorAll('.main-body').forEach(section => {
+        if (MATH_PATTERN.test(section.textContent)) window.loadMathJax?.(section);
+    });
+    refreshNavigation();
 });

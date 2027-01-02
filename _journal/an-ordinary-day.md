@@ -6,6 +6,9 @@ category: 生活
 summary: 代码之外，还有生活~
 cover: /static/assets/img/journal/movies-cover.jpg
 cover_alt: 近期观看的电影记录
+tags:
+  - 电影
+  - 日常
 ---
 近期看了很多部从未接触过题材的电影，很疯狂的举动。电影大致如下：
 

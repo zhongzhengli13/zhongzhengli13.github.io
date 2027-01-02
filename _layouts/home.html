@@ -1,0 +1,265 @@
+{% assign is_en = false %}{% if page.lang == 'en' %}{% assign is_en = true %}{% endif -%}
+<!DOCTYPE html>
+<html lang="{% if is_en %}en{% else %}zh-CN{% endif %}" class="academic-document">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% if is_en -%}
+    <meta name="description" content="Zhongzheng Li — Master's student at Shandong University, researching perceptive humanoid locomotion, reinforcement learning, and sim-to-real transfer." />
+    <meta name="author" content="Zhongzheng Li" />
+    <meta name="keywords" content="Zhongzheng Li, 李中政, Humanoid Robotics, Perceptive Locomotion, Reinforcement Learning, Sim-to-Real, Whole-Body Control, Shandong University" />
+    <meta property="og:title" content="Zhongzheng Li | Humanoid Robotics" />
+    <meta property="og:description" content="Master's student at Shandong University, researching perceptive humanoid locomotion, reinforcement learning, and sim-to-real transfer." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zhongzhengli13.github.io/en/" />
+    <meta property="og:image" content="https://zhongzhengli13.github.io/static/assets/img/og-card-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zhongzheng Li — Academic homepage preview card" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zhongzheng Li | Humanoid Robotics" />
+    <meta name="twitter:description" content="Master's student at Shandong University, researching perceptive humanoid locomotion, reinforcement learning, and sim-to-real transfer." />
+    <meta name="twitter:image" content="https://zhongzhengli13.github.io/static/assets/img/og-card-en.png" />
+    <link rel="canonical" href="https://zhongzhengli13.github.io/en/" />
+    <title id="title">Zhongzheng Li | Humanoid Robotics</title>
+    {% else -%}
+    <meta name="description" content="李中政（Zhongzheng Li）— 山东大学硕士研究生，研究人形机器人感知与运动控制、强化学习及 Sim-to-Real 迁移。" />
+    <meta name="author" content="Zhongzheng Li" />
+    <meta name="keywords" content="李中政, Zhongzheng Li, 人形机器人, Humanoid Robotics, Perceptive Locomotion, Reinforcement Learning, Sim-to-Real, Whole-Body Control, 山东大学, Shandong University" />
+    <meta property="og:title" content="李中政 · Zhongzheng Li | 人形机器人研究" />
+    <meta property="og:description" content="山东大学硕士研究生，研究人形机器人感知与运动控制、强化学习及 Sim-to-Real 迁移。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zhongzhengli13.github.io/" />
+    <meta property="og:image" content="https://zhongzhengli13.github.io/static/assets/img/og-card-zh.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="李中政个人学术主页预览卡片" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="李中政 · Zhongzheng Li | 人形机器人研究" />
+    <meta name="twitter:description" content="山东大学硕士研究生，研究人形机器人感知与运动控制、强化学习及 Sim-to-Real 迁移。" />
+    <meta name="twitter:image" content="https://zhongzhengli13.github.io/static/assets/img/og-card-zh.png" />
+    <link rel="canonical" href="https://zhongzhengli13.github.io/" />
+    <title id="title">李中政 · Zhongzheng Li | 人形机器人</title>
+    {% endif -%}
+    <link rel="alternate" hreflang="zh-CN" href="https://zhongzhengli13.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://zhongzhengli13.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://zhongzhengli13.github.io/" />
+    <link rel="alternate" type="application/atom+xml" title="Zhongzheng Li · {% if is_en %}Journal{% else %}随笔{% endif %}" href="{{ '/feed.xml' | relative_url }}" />
+
+    <script>
+        try {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+            if (location.protocol !== 'file:') {
+                const url = new URL(location.href);
+                const paramLang = url.searchParams.get('lang');
+                {% if is_en -%}
+                if (paramLang === 'zh') {
+                    url.searchParams.delete('lang');
+                    url.pathname = '/';
+                    location.replace(url);
+                } else if (paramLang === 'en') {
+                    url.searchParams.delete('lang');
+                    history.replaceState(null, '', url);
+                }
+                {% else -%}
+                if (paramLang === 'en') {
+                    url.searchParams.delete('lang');
+                    url.pathname = '/en/';
+                    location.replace(url);
+                } else if (paramLang === 'zh') {
+                    url.searchParams.delete('lang');
+                    history.replaceState(null, '', url);
+                }
+                {% endif -%}
+            }
+        } catch {}
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Zhongzheng Li",
+        "alternateName": "李中政",
+        "url": "https://zhongzhengli13.github.io/{% if is_en %}en/{% endif %}",
+        "image": "https://zhongzhengli13.github.io/static/assets/img/campus-portrait.jpg",
+        "jobTitle": "Graduate Student",
+        "affiliation": {
+            "@type": "Organization",
+            "name": "Shandong University"
+        },
+        "alumniOf": {
+            "@type": "Organization",
+            "name": "Inner Mongolia Agricultural University"
+        },
+        "sameAs": [
+            "https://github.com/zhongzhengli13",
+            "https://space.bilibili.com/519084825",
+            "https://www.xiaohongshu.com/user/profile/672107ab000000001c018c76",
+            "https://www.cnblogs.com/zhongzhengli"
+        ],
+        "email": "mailto:878954714@qq.com",
+        "knowsAbout": ["Humanoid Robotics", "Perceptive Locomotion", "Reinforcement Learning", "Sim-to-Real Transfer", "Whole-Body Control"]
+    }
+    </script>
+
+    <!-- Icons -->
+    <link rel="icon" type="image/x-icon" href="{{ '/static/assets/favicon.ico' | relative_url }}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/static/assets/apple-touch-icon.png' | relative_url }}" />
+
+    <!-- Lightweight Latin variable webfont; CJK uses native system fonts for fast loading -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.2.8/wght.css" rel="stylesheet" />
+
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{{ '/static/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+    <link rel="stylesheet" href="{{ '/static/css/academic.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+
+    <!-- Mathematics (loaded on demand when math content is detected) -->
+    <script>
+        (() => {
+            let loading;
+            let typesetting = Promise.resolve();
+            window.loadMathJax = function(root = document.body) {
+                if (!loading) {
+                    window.MathJax = {
+                        tex: {
+                            inlineMath: [['$', '$'], ['\\(', '\\)']],
+                            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+                        },
+                        startup: { typeset: false }
+                    };
+                    loading = new Promise((resolve, reject) => {
+                        const script = document.createElement('script');
+                        script.src = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js';
+                        script.async = true;
+                        script.onload = () => MathJax.startup.promise.then(resolve, reject);
+                        script.onerror = () => {
+                            script.remove();
+                            loading = null;
+                            reject(new Error('Unable to load math support'));
+                        };
+                        document.head.appendChild(script);
+                    });
+                }
+                return loading.then(() => {
+                    typesetting = typesetting.then(() => {
+                        if (root.isConnected) return MathJax.typesetPromise([root]);
+                    }).catch(error => console.error(error));
+                    return typesetting;
+                }).catch(error => console.error(error));
+            };
+        })();
+    </script>
+
+    <!-- Core JS -->
+    <script defer src="{{ '/static/js/scripts.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</head>
+
+<body id="page-top" class="academic-page">
+    <a class="academic-skip" href="#home">{% if is_en %}Skip to content{% else %}跳到正文{% endif %}</a>
+    <nav class="academic-nav" id="mainNav" aria-label="{% if is_en %}Main navigation{% else %}主导航{% endif %}">
+        <div class="academic-container academic-nav-inner">
+            <a id="page-top-title" class="navbar-brand" href="#page-top">Zhongzheng Li</a>
+            <div class="navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#home">{% if is_en %}About{% else %}关于{% endif %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">{% if is_en %}Research{% else %}研究{% endif %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#publications">{% if is_en %}Publications{% else %}论文{% endif %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">{% if is_en %}News{% else %}动态{% endif %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#awards">{% if is_en %}Background{% else %}经历{% endif %}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ '/journal/' | relative_url }}{% if is_en %}?lang=en{% endif %}">{% if is_en %}Journal{% else %}随笔{% endif %}</a></li>
+                </ul>
+            </div>
+            <div class="academic-controls">
+                <a class="lang-toggle" id="lang-toggle" href="{% if is_en %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}" hreflang="{% if is_en %}zh-CN{% else %}en{% endif %}" lang="{% if is_en %}zh-CN{% else %}en{% endif %}" data-switch-lang="{% if is_en %}zh{% else %}en{% endif %}" aria-label="{% if is_en %}切换为中文{% else %}Switch to English{% endif %}">{% if is_en %}中{% else %}EN{% endif %}</a>
+                <button class="academic-theme" type="button" data-theme-toggle aria-label="{% if is_en %}Toggle color theme{% else %}切换深浅色{% endif %}" aria-pressed="false">◐</button>
+            </div>
+            <button class="navbar-toggler" type="button" id="navbar-toggler" aria-controls="navbarResponsive" aria-expanded="false" aria-label="{% if is_en %}Toggle navigation{% else %}切换导航菜单{% endif %}">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+    </nav>
+    <main class="academic-main">
+        <section class="academic-intro" id="home" aria-labelledby="home-subtitle">
+            <div class="academic-container">
+                <div class="academic-profile">
+                    <div class="academic-bio">
+                        <h1 id="home-subtitle">Zhongzheng Li <span class="academic-name-cn">李中政</span></h1>
+                        <p class="academic-affiliation">{% if is_en %}Master's student · Shandong University{% else %}硕士研究生 · 山东大学{% endif %}</p>
+                        <div class="main-body" id="home-md">
+                            {% if is_en %}{% include home-section.html path="contents/en/home.md" %}{% else %}{% include home-section.html path="contents/home.md" %}{% endif %}
+                        </div>
+                    </div>
+                    <figure class="academic-portrait" id="avatar">
+                        <a class="profile-photo" href="{{ '/static/assets/img/campus-portrait.jpg' | relative_url }}" data-profile-photo aria-label="{% if is_en %}View full photo{% else %}查看大图{% endif %}">
+                            <picture>
+                                <source srcset="{{ '/static/assets/img/campus-portrait.webp' | relative_url }}" type="image/webp">
+                                <img src="{{ '/static/assets/img/campus-portrait.jpg' | relative_url }}" width="640" height="800" alt="{% if is_en %}Zhongzheng Li outside the College of Computing and AI{% else %}李中政在计算机与人工智能学院楼前{% endif %}" fetchpriority="high" decoding="async">
+                            </picture>
+                        </a>
+                    </figure>
+                </div>
+            </div>
+        </section>
+        <section class="academic-section" id="projects" aria-labelledby="projects-subtitle">
+            <div class="academic-container">
+                <header class="academic-section-heading"><h2 id="projects-subtitle">{% if is_en %}Research{% else %}研究项目{% endif %}</h2></header>
+                <div class="main-body" id="projects-md">
+                    {% if is_en %}{% include home-section.html path="contents/en/projects.md" %}{% else %}{% include home-section.html path="contents/projects.md" %}{% endif %}
+                </div>
+            </div>
+        </section>
+        <section class="academic-section" id="publications" aria-labelledby="publications-subtitle">
+            <div class="academic-container">
+                <header class="academic-section-heading"><h2 id="publications-subtitle">{% if is_en %}Publications{% else %}论文{% endif %}</h2></header>
+                <div class="main-body" id="publications-md">
+                    {% if is_en %}{% include home-section.html path="contents/en/publications.md" %}{% else %}{% include home-section.html path="contents/publications.md" %}{% endif %}
+                </div>
+            </div>
+        </section>
+        <section class="academic-section" id="news" aria-labelledby="news-subtitle">
+            <div class="academic-container">
+                <header class="academic-section-heading"><h2 id="news-subtitle">{% if is_en %}Recent news{% else %}近期动态{% endif %}</h2></header>
+                <div class="main-body" id="news-md">
+                    {% if is_en %}{% include home-section.html path="contents/en/news.md" %}{% else %}{% include home-section.html path="contents/news.md" %}{% endif %}
+                </div>
+            </div>
+        </section>
+        <section class="academic-section academic-background" id="awards" aria-labelledby="awards-subtitle">
+            <div class="academic-container">
+                <header class="academic-section-heading"><h2 id="awards-subtitle">{% if is_en %}Education &amp; honors{% else %}教育与荣誉{% endif %}</h2></header>
+                <div class="main-body" id="awards-md">
+                    {% if is_en %}{% include home-section.html path="contents/en/awards.md" %}{% else %}{% include home-section.html path="contents/awards.md" %}{% endif %}
+                </div>
+            </div>
+        </section>
+    </main>
+    <dialog class="research-video-dialog" id="research-video-dialog" aria-labelledby="research-video-title">
+        <div class="research-video-header"><h2 id="research-video-title"></h2><button type="button" data-video-close aria-label="{% if is_en %}Close video{% else %}关闭视频{% endif %}">×</button></div>
+        <div class="research-video-frame" id="research-video-frame"></div>
+        <p><a id="research-video-source" target="_blank" rel="noopener noreferrer">{% if is_en %}Open on Bilibili ↗{% else %}在 B 站打开 ↗{% endif %}</a></p>
+    </dialog>
+    <footer class="academic-footer">
+        <div class="academic-container">
+            <div class="academic-footer-main">
+                <div id="copyright-text">© Zhongzheng Li 2022–<span id="copyright-year">{{ site.time | date: '%Y' }}</span>. All Rights Reserved.</div>
+                <div class="academic-footer-links"><a href="mailto:878954714@qq.com">Email</a><a id="github-link" href="https://github.com/zhongzhengli13" target="_blank" rel="noopener noreferrer">GitHub</a><a href="{{ '/journal/' | relative_url }}{% if is_en %}?lang=en{% endif %}">{% if is_en %}Journal{% else %}随笔{% endif %}</a><a href="{{ '/feed.xml' | relative_url }}">RSS</a><a id="license-link" href="https://github.com/zhongzhengli13/zhongzhengli13.github.io/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a></div>
+            </div>
+            <details class="academic-visitors" id="visitor-map-details">
+                <summary>{% if is_en %}Visitor map{% else %}访客足迹{% endif %}</summary>
+                <div class="academic-visitor-map">
+                    <script id="mapmyvisitors" async src="https://mapmyvisitors.com/map.js?cl=080808&amp;w=292&amp;t=tt&amp;d=g4A50Suh3Js4J9r0BiD_QS-N1bzpbXUPVJRvB4aQ-lQ&amp;co=ffffff&amp;cmo=3acc3a&amp;cmn=ff5353&amp;ct=808080"></script>
+                </div>
+            </details>
+        </div>
+    </footer>
+</body>
+</html>
